@@ -121,8 +121,10 @@ def landscape_step(state, surface, count, batch, rng, replay_rng, settings, pers
         sample.append({"axes": axes.tolist(), "old_codes": origin[axes].tolist(), "codes": codes.tolist(),
                        "loss": y, "delta_error": error, "proposal_seconds": proposal_seconds,
                        "fit_seconds": perf_counter() - start})
+    start_replay = perf_counter()
     if persistent:
         surface.replay(replay_rng, settings["replay"])
+    replay_seconds = perf_counter() - start_replay
     best = min(sample, key=lambda row: row["loss"])
     if best["loss"] < anchor:
         state.set(best["axes"], best["codes"], accepted=True)
@@ -136,7 +138,7 @@ def landscape_step(state, surface, count, batch, rng, replay_rng, settings, pers
     if fixed:
         state.cached_loss = min(anchor, best["loss"])
     return {"anchor": anchor, "loss": min(anchor, best["loss"]), "forwards": forwards,
-            "backwards": 0, "accepted_axes": accepted, "candidates": sample}
+            "backwards": 0, "accepted_axes": accepted, "candidates": sample, "replay_seconds": replay_seconds}
 
 
 def components(method, integer, config):
@@ -307,6 +309,7 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--steps", type=int)
+    parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--methods", nargs="+")
     parser.add_argument("--modes", nargs="+", choices=("fixed", "minibatch", "clock"), default=["fixed", "minibatch"])
     args = parser.parse_args()
@@ -323,6 +326,8 @@ def main():
         plan["forward_budgets"] = [15]
     elif args.pilot:
         config.update(seeds=[0])
+    if args.seeds is not None:
+        config["seeds"] = args.seeds
     if plan["probe_size"] != config["batch_size"]:
         raise ValueError("Fixed and changing batches must have the same number of tokens")
     torch.set_num_threads(reference["cpu_threads"])

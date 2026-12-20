@@ -1,7 +1,8 @@
 {
   "e501_config": "configs/experiments/E501.json",
   "pilot_methods": ["fp32","qat","random","coordinate","rbf","uniform32","reset2","reset32","persistent1","persistent2","persistent8","persistent32","persistent128","pairs32","width4_32"],
-  "main_methods": ["fp32","qat","random","coordinate","rbf","uniform32","reset32","persistent32","pairs32"],
+  "main_methods": ["fp32","qat","rbf","uniform32","reset32","persistent32","pairs32","uniform128","reset128","persistent128"],
+  "long_methods": ["fp32","qat","rbf","uniform128","reset128","persistent128"],
   "pilot_steps": 128,
   "main_steps": 512,
   "checkpoints": [128, 512, 2048],
