@@ -4,9 +4,10 @@ import numpy as np
 
 
 class FullSurface:
-    def __init__(self, axes, width, rate, damping, pair_weight=0.0):
-        self.values = np.zeros((axes, 16), dtype=np.float32)
-        distance = np.arange(16)[:, None] - np.arange(16)[None, :]
+    def __init__(self, axes, width, rate, damping, pair_weight=0.0, *, coordinates=None):
+        coordinates = np.arange(16) if coordinates is None else np.asarray(coordinates)
+        self.values = np.zeros((axes, len(coordinates)), dtype=np.float32)
+        distance = coordinates[:, None] - coordinates[None, :]
         self.kernel = np.exp(-(distance ** 2) / (2 * width**2)).astype(np.float32)
         self.rate = rate
         self.damping = damping
@@ -49,7 +50,7 @@ class FullSurface:
         self.values[axes] += amount * (self.kernel[codes] - self.kernel[old])
         self.changed_rows.update(map(int, axes))
         for first, (a, b, c, d) in pairs.items():
-            row = self.pairs.setdefault(first, np.zeros((16, 16), dtype=np.float32))
+            row = self.pairs.setdefault(first, np.zeros(self.kernel.shape, dtype=np.float32))
             row += (amount*self.pair_weight) * (np.outer(self.kernel[c], self.kernel[d])
                                                - np.outer(self.kernel[a], self.kernel[b]))
         return float(residual)

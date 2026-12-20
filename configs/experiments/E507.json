@@ -1,0 +1,9 @@
+{
+  "e501_config": "configs/experiments/E501.json",
+  "surface_config": "configs/experiments/E505.json",
+  "precisions": {"int8": 256, "int4": 16, "int2": 4, "ternary": 3},
+  "radius_in_int4_units": 7.0,
+  "code_checkpoints": [0, 128, 512],
+  "diagnostic_axes_per_matrix": 3,
+  "proposal_count": 128
+}
