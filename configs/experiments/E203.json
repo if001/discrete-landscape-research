@@ -1,0 +1,18 @@
+{
+  "surface_run": "20261220T092300Z_seed20321_736d7595",
+  "surface_sha256": "30f5c4fc25af62199d42a7c3066f3f4522cc3c0d8ce7fedc4d4602871a70569b",
+  "tuning_seeds": [0],
+  "evaluation_seeds": [1, 2],
+  "tuning_masks": [20411, 20412, 20413],
+  "evaluation_masks": [20421, 20422, 20423, 20424, 20425, 20426],
+  "budgets": [4, 8, 13, 26],
+  "primary_budget": 8,
+  "low_fraction": 0.1,
+  "low_band": 4,
+  "bands": [4, 8, 16],
+  "ridges": [0.000001, 0.001, 0.05],
+  "residual_lengths": [1.5, 3.0],
+  "residual_ridges": [0.001, 0.05],
+  "rbf_length": 12.0,
+  "rbf_ridge": 0.000001
+}

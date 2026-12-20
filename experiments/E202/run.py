@@ -10,7 +10,6 @@ import subprocess
 import sys
 import uuid
 import zipfile
-from collections import defaultdict
 from datetime import datetime, timezone
 from itertools import product
 from pathlib import Path
@@ -23,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from landscape.baseline import Decoder, DiscreteWeights, periodic_data
 from landscape.paired import measure_section, shuffle_targets
-from landscape.reconstruction import fit_columns, sparse_cosine, spectral_features
-from landscape.surrogate import evaluate_prediction, grid_kernel, predict_grid
+from landscape.reconstruction import compare_reconstructions, fit_columns, sparse_cosine, spectral_features
+from landscape.surrogate import grid_kernel, predict_grid
 
 
 def sha(data):
@@ -117,60 +116,6 @@ def make_methods(config, size):
     }
 
 
-def compare(config, surfaces, directory):
-    size = next(iter(surfaces.values())).shape[0]
-    methods = make_methods(config, size)
-    tuning, testing = {}, {}
-    for key, grid in surfaces.items():
-        seed = int(key.split("_", 1)[0][1:])
-        (tuning if seed in config["tuning_seeds"] else testing)[key] = grid.ravel()
-    assert not set(tuning) & set(testing)
-    masks = {
-        mask: np.random.default_rng(mask).permutation(size * size)
-        for mask in config["tuning_masks"] + config["evaluation_masks"]
-    }
-    np.savez_compressed(directory / "masks.npz", **{str(k): v for k, v in masks.items()})
-    choices = {}
-    with (directory / "tuning.jsonl").open("x", buffering=1) as log:
-        for (method, (candidates, fit)), budget in product(methods.items(), config["budgets"]):
-            trials = []
-            for parameters in candidates:
-                errors = []
-                for truth, mask in product(tuning.values(), config["tuning_masks"]):
-                    obs, held = masks[mask][:budget], masks[mask][budget:]
-                    pred = fit(obs, truth[obs], parameters)
-                    rmse = np.sqrt(np.mean((pred[held] - truth[held])**2))
-                    scale = float(truth[held].std())
-                    errors.append(rmse / scale if scale else rmse)
-                record = {"method": method, "budget": budget, "parameters": parameters, "validation_nrmse": float(np.mean(errors))}
-                log.write(json.dumps(record, allow_nan=False) + "\n")
-                trials.append(record)
-            choices[method, budget] = min(trials, key=lambda row: row["validation_nrmse"])
-    result = defaultdict(list)
-    with (directory / "evaluations.jsonl").open("x", buffering=1) as log:
-        for (key, truth), mask in product(testing.items(), config["evaluation_masks"]):
-            for (method, budget), parameters in choices.items():
-                obs = masks[mask][:budget]
-                start = perf_counter()
-                prediction = methods[method][1](obs, truth[obs], parameters["parameters"])
-                elapsed = perf_counter() - start
-                row = evaluate_prediction(truth, prediction, obs, (size, size), config["low_fraction"])
-                row.update(surface=key, mask=mask, method=method, budget=budget, fit_predict_seconds=elapsed)
-                result[method, budget].append(row)
-                log.write(json.dumps(row, allow_nan=False) + "\n")
-    metrics = ("rmse", "nrmse", "rank_correlation", "low_loss_recall", "regret", "observed_only_regret", "fit_predict_seconds")
-    return {
-        "tuning_surfaces": len(tuning), "testing_surfaces": len(testing),
-        "evaluation_cases": sum(map(len, result.values())),
-        "results": {method: {
-            budget: {"cases": len(result[method, budget]), "choice": choices[method, budget],
-                     **{metric: float(np.mean(values)) if values else None
-                        for metric in metrics
-                        for values in [[row[metric] for row in result[method, budget] if row[metric] is not None]]}}
-            for budget in config["budgets"]} for method in methods},
-    }
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-archive", type=Path, required=True)
@@ -203,7 +148,8 @@ def main():
     try:
         surfaces, setup = collect(config, source, args.seed0_checkpoints, directory, args.smoke)
         write_json(directory / "surface-setup.json", setup)
-        results = compare(config, surfaces, directory)
+        methods = make_methods(config, next(iter(surfaces.values())).shape[0])
+        results = compare_reconstructions(config, surfaces, directory, methods)
         write_json(directory / "summary.json", {
             **setup, **results, "elapsed_seconds": perf_counter() - start,
             "process_peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

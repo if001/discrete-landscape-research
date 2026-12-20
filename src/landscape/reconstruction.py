@@ -1,6 +1,11 @@
+import json
+from collections import defaultdict
 from itertools import product
+from time import perf_counter
 
 import numpy as np
+
+from landscape.surrogate import evaluate_prediction
 
 
 def spectral_features(size, family):
@@ -48,3 +53,58 @@ def sparse_cosine(features, observed, values, count, ridge):
         prediction = fit_columns(features[:, selected], observed, values, ridge)
         residual = values - prediction[observed]
     return prediction
+
+
+def compare_reconstructions(config, surfaces, directory, methods):
+    """Tune on separate surfaces, then score predictions on hidden points."""
+    size = next(iter(surfaces.values())).shape[0]
+    tuning, testing = {}, {}
+    for key, grid in surfaces.items():
+        seed = int(key.split("_", 1)[0][1:])
+        (tuning if seed in config["tuning_seeds"] else testing)[key] = grid.ravel()
+    if not tuning or not testing or set(tuning) & set(testing):
+        raise ValueError("Expected disjoint, nonempty tuning and evaluation surfaces")
+    masks = {
+        mask: np.random.default_rng(mask).permutation(size * size)
+        for mask in config["tuning_masks"] + config["evaluation_masks"]
+    }
+    np.savez_compressed(directory / "masks.npz", **{str(k): v for k, v in masks.items()})
+    choices = {}
+    with (directory / "tuning.jsonl").open("x", buffering=1) as log:
+        for (method, (candidates, fit)), budget in product(methods.items(), config["budgets"]):
+            trials = []
+            for parameters in candidates:
+                errors = []
+                for truth, mask in product(tuning.values(), config["tuning_masks"]):
+                    obs, held = masks[mask][:budget], masks[mask][budget:]
+                    pred = fit(obs, truth[obs], parameters)
+                    rmse = np.sqrt(np.mean((pred[held] - truth[held])**2))
+                    scale = float(truth[held].std())
+                    errors.append(rmse / scale if scale else rmse)
+                record = {"method": method, "budget": budget, "parameters": parameters, "validation_nrmse": float(np.mean(errors))}
+                log.write(json.dumps(record, allow_nan=False) + "\n")
+                trials.append(record)
+            choices[method, budget] = min(trials, key=lambda row: row["validation_nrmse"])
+    result = defaultdict(list)
+    with (directory / "evaluations.jsonl").open("x", buffering=1) as log:
+        for (key, truth), mask in product(testing.items(), config["evaluation_masks"]):
+            for (method, budget), parameters in choices.items():
+                obs = masks[mask][:budget]
+                start = perf_counter()
+                prediction = methods[method][1](obs, truth[obs], parameters["parameters"])
+                elapsed = perf_counter() - start
+                row = evaluate_prediction(truth, prediction, obs, (size, size), config["low_fraction"])
+                row.update(surface=key, mask=mask, method=method, budget=budget, fit_predict_seconds=elapsed)
+                result[method, budget].append(row)
+                log.write(json.dumps(row, allow_nan=False) + "\n")
+    metrics = ("rmse", "nrmse", "rank_correlation", "low_loss_recall", "regret", "observed_only_regret", "fit_predict_seconds")
+    return {
+        "tuning_surfaces": len(tuning), "testing_surfaces": len(testing),
+        "evaluation_cases": sum(map(len, result.values())),
+        "results": {method: {
+            budget: {"cases": len(result[method, budget]), "choice": choices[method, budget],
+                     **{metric: float(np.mean(values)) if values else None
+                        for metric in metrics
+                        for values in [[row[metric] for row in result[method, budget] if row[metric] is not None]]}}
+            for budget in config["budgets"]} for method in methods},
+    }
