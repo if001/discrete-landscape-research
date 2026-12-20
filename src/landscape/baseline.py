@@ -61,10 +61,15 @@ def evaluate(model, data, batch_size):
 
 
 class DiscreteWeights:
-    def __init__(self, model, minimum, maximum):
+    def __init__(self, model, minimum, maximum, *, scales=None):
         self.parameters = {
             name: param for name, param in model.named_parameters() if param.ndim == 2
         }
+        if scales is not None and (
+            scales.keys() != self.parameters.keys()
+            or not all(math.isfinite(scale) and scale > 0 for scale in scales.values())
+        ):
+            raise ValueError("Fixed scales must be positive and cover every discrete matrix")
         self.minimum = minimum
         self.maximum = maximum
         self.scales = {}
@@ -73,7 +78,7 @@ class DiscreteWeights:
         count = 0
         for name, param in self.parameters.items():
             values = param.detach()
-            scale = values.abs().max().item() / maximum or 1.0
+            scale = (values.abs().max().item() / maximum or 1.0) if scales is None else scales[name]
             self.scales[name] = scale
             rounded = (values / scale).round()
             self.clipped += ((rounded < minimum) | (rounded > maximum)).sum().item()

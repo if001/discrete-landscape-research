@@ -14,15 +14,12 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from landscape.baseline import Decoder, DiscreteWeights, evaluate, loss_grid, periodic_data, token_loss
+from landscape.baseline import Decoder, DiscreteWeights, evaluate, loss_grid, periodic_data
+from landscape.training import train_reference
 
 
 def save_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
-
-
-def checkpoint(model, path, step):
-    torch.save({"step": step, "model": model.state_dict()}, path)
 
 
 def git_output(*args):
@@ -53,33 +50,10 @@ def run(config, device, directory):
     observation = datasets["train"][selected.to(device)]
     batch_size = config["batch_size"]
     steps = config["steps"]
-    milestones = sorted({0, steps // 2, steps})
-    optimizer = torch.optim.AdamW(model.parameters(), lr=config["learning_rate"])
-    batch_rng = torch.Generator().manual_seed(seeds["training_batches"])
+    milestones, validation, tokens = train_reference(
+        model, config, datasets, directory, seeds["training_batches"]
+    )
     checkpoints = directory / "checkpoints"
-    checkpoints.mkdir()
-    validation = {}
-    tokens = 0
-
-    with (directory / "metrics.jsonl").open("x", buffering=1) as log:
-        for step in range(steps + 1):
-            metrics = {"step": step, "training_tokens": tokens}
-            if step:
-                indices = torch.randint(data["train"], (batch_size,), generator=batch_rng)
-                batch = datasets["train"][indices.to(device)]
-                optimizer.zero_grad(set_to_none=True)
-                loss = token_loss(model, batch)
-                loss.backward()
-                optimizer.step()
-                tokens += batch_size * context
-                metrics.update(train_loss=loss.item(), training_tokens=tokens)
-
-            if step in milestones:
-                validation[step] = evaluate(model, datasets["validation"], batch_size)
-                metrics["validation_loss"] = validation[step]
-                checkpoint(model, checkpoints / f"step-{step}.pt", step)
-            print(json.dumps(metrics, allow_nan=False), file=log)
-
     baseline = evaluate(model, observation, batch_size)
     reloaded = Decoder(**config["model"]).to(device=device, dtype=torch.float32)
     saved = torch.load(checkpoints / f"step-{steps}.pt", map_location=device, weights_only=True)

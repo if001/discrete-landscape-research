@@ -1,0 +1,11 @@
+{
+  "seeds": [0, 1, 2],
+  "reference_observation": "configs/experiments/E101.json",
+  "shuffle_seed": 10401,
+  "stages": [0, 100, 200],
+  "seed0_checkpoint_sha256": {
+    "0": "964afb5145bf0933be705a91d5994329997b60efce4a36bac1130796d64edfb9",
+    "100": "5d7d7855473ab0e00357831ea276ef4057ed5e80ebc51d9f4132ff8a1059331b",
+    "200": "62b9a5a832c8f4f05562d5e6c4c67f84aef5393d3901c23c3d4b004fa421d808"
+  }
+}
