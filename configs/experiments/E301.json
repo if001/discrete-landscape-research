@@ -1,0 +1,16 @@
+{
+  "surfaces_sha256": "30f5c4fc25af62199d42a7c3066f3f4522cc3c0d8ce7fedc4d4602871a70569b",
+  "source_run": "20261220T092300Z_seed20321_736d7595",
+  "checkpoint_archive_sha256": "26af26a6ebf44acf332fe7050b085cc6ab495696bc4822538386915c8872060e",
+  "checkpoint_run": "20261220T083216Z_seed0_199c4572",
+  "seed_set": [1, 2],
+  "episode_seeds": [30101, 30102, 30103, 30104, 30105, 30106],
+  "initial_count": 4,
+  "budgets": [8, 16, 32, 64],
+  "primary_budget": 16,
+  "range_fraction_target": 0.01,
+  "rbf_length": 12.0,
+  "rbf_ridge": 0.000001,
+  "live_atol": 0.000001,
+  "methods": ["uniform", "coordinate", "rbf_greedy"]
+}
