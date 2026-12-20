@@ -1,0 +1,17 @@
+{
+  "seed": 0,
+  "reference_config": "configs/experiments/E000.json",
+  "reference_run": "20261220T072923Z_seed0_80596e09",
+  "checkpoint_sha256": "62b9a5a832c8f4f05562d5e6c4c67f84aef5393d3901c23c3d4b004fa421d808",
+  "reference_loss": 0.014511373825371265,
+  "formats": {"int4": [-8, 7], "ternary": [-1, 1]},
+  "coordinates": {
+    "output_0": ["output.weight", [0, 0]],
+    "output_1": ["output.weight", [0, 1]],
+    "ffn_0": ["blocks.0.linear2.weight", [0, 0]]
+  },
+  "pairs": {
+    "same_matrix": ["output_0", "output_1"],
+    "different_matrix": ["output_0", "ffn_0"]
+  }
+}
