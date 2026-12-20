@@ -1,0 +1,6 @@
+{
+  "seed": 0,
+  "reference_observation": "configs/experiments/E101.json",
+  "shuffle_seeds": [10401, 10402, 10403],
+  "expected_int4_d1_loss": 0.017019176855683327
+}
