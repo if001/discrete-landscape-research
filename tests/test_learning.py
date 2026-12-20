@@ -67,6 +67,16 @@ class LearningTest(unittest.TestCase):
         self.assertEqual(stats["oracle_loss"], oracle["loss"])
         self.assertEqual(stats["chosen_loss_gap"], rbf["loss"] - oracle["loss"])
 
+    def test_affine_codes_keep_normalization_center(self):
+        name = next(name for name, p in self.model.named_parameters() if name.endswith("weight") and p.ndim == 1)
+        center = {name: 1.0}
+        scale = {name: 0.03125}
+        rounding = Quantized(copy.deepcopy(self.model), scale, (-8, 7), center)
+        integer = IntegerState(copy.deepcopy(self.model), rounding.codes(), scale, (-8, 7), center)
+        torch.testing.assert_close(rounding(self.tokens[:, :-1]), integer.model(self.tokens[:, :-1]))
+        integer.commit([(name, 0)], [-8])
+        self.assertEqual(integer.params[name][0].item(), 0.75)
+
 
 if __name__ == "__main__":
     unittest.main()
