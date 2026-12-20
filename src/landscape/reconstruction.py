@@ -57,7 +57,10 @@ def sparse_cosine(features, observed, values, count, ridge):
 
 def compare_reconstructions(config, surfaces, directory, methods):
     """Tune on separate surfaces, then score predictions on hidden points."""
-    size = next(iter(surfaces.values())).shape[0]
+    shape = next(iter(surfaces.values())).shape
+    if any(grid.shape != shape for grid in surfaces.values()):
+        raise ValueError("All reconstruction surfaces must have the same shape")
+    size = int(np.prod(shape))
     tuning, testing = {}, {}
     for key, grid in surfaces.items():
         seed = int(key.split("_", 1)[0][1:])
@@ -65,7 +68,7 @@ def compare_reconstructions(config, surfaces, directory, methods):
     if not tuning or not testing or set(tuning) & set(testing):
         raise ValueError("Expected disjoint, nonempty tuning and evaluation surfaces")
     masks = {
-        mask: np.random.default_rng(mask).permutation(size * size)
+        mask: np.random.default_rng(mask).permutation(size)
         for mask in config["tuning_masks"] + config["evaluation_masks"]
     }
     np.savez_compressed(directory / "masks.npz", **{str(k): v for k, v in masks.items()})
@@ -93,7 +96,7 @@ def compare_reconstructions(config, surfaces, directory, methods):
                 start = perf_counter()
                 prediction = methods[method][1](obs, truth[obs], parameters["parameters"])
                 elapsed = perf_counter() - start
-                row = evaluate_prediction(truth, prediction, obs, (size, size), config["low_fraction"])
+                row = evaluate_prediction(truth, prediction, obs, shape, config["low_fraction"])
                 row.update(surface=key, mask=mask, method=method, budget=budget, fit_predict_seconds=elapsed)
                 result[method, budget].append(row)
                 log.write(json.dumps(row, allow_nan=False) + "\n")
