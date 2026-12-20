@@ -1,0 +1,13 @@
+{
+  "base_panels": "configs/experiments/E401.json",
+  "surface_run": "20261220T102615Z_seed40121_64129c98",
+  "surface_sha256": "9aa24d5c70d390df53ace4523ae5b541af157f09cccd3e57b034a3fe43ac1b71",
+  "panel_setup_sha256": "09f7a565a5336113132ab50caa710e1f499eee6ff1c3d5c596537e181c8bbf50",
+  "budgets": [16, 24, 32],
+  "primary_budget": 24,
+  "retain_axes": 2,
+  "rbf_length_codes": 12.0,
+  "rbf_ridge": 0.000001,
+  "live_atol": 0.000001,
+  "methods": ["full", "fixed", "zero", "marginal_two"]
+}
