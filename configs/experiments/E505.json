@@ -1,0 +1,16 @@
+{
+  "e501_config": "configs/experiments/E501.json",
+  "pilot_methods": ["fp32","qat","random","coordinate","rbf","uniform32","reset2","reset32","persistent1","persistent2","persistent8","persistent32","persistent128","pairs32","width4_32"],
+  "main_methods": ["fp32","qat","random","coordinate","rbf","uniform32","reset32","persistent32","pairs32"],
+  "pilot_steps": 128,
+  "main_steps": 512,
+  "checkpoints": [128, 512, 2048],
+  "forward_budgets": [160, 640, 2560, 10240],
+  "clock_seconds": 1.0,
+  "probe_size": 8,
+  "width": 12.0,
+  "rate": 0.35,
+  "damping": 0.05,
+  "replay": 4,
+  "pair_weight": 0.25
+}
