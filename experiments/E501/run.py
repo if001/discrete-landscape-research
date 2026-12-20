@@ -106,7 +106,7 @@ def train_step(method, model, integer, optimizer, batch, axis_rng, policy_rng, c
 
 
 def trial(method, mode, seed, initial, scales, dataset, config, reference, device, directory):
-    directory.mkdir()
+    directory.mkdir(parents=True)
     model, integer, optimizer = arm(method, initial, scales, config, reference, device)
     assessor = copy.deepcopy(initial).to(device)
     batch_gen = torch.Generator().manual_seed(config["data_seed"] + 100 + seed)
