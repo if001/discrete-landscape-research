@@ -1,0 +1,13 @@
+{
+  "base_panels": "configs/experiments/E401.json",
+  "episode_seeds": [40321, 40322],
+  "budget": 24,
+  "primary_budget": 16,
+  "report_budgets": [8, 16, 24],
+  "initial_count": 4,
+  "rbf_length_codes": 12.0,
+  "rbf_ridge": 0.000001,
+  "families": ["qk", "ffn"],
+  "methods": ["single", "aligned", "mixed", "hybrid"],
+  "live_atol": 0.000001
+}
