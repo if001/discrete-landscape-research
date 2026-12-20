@@ -1,0 +1,15 @@
+{
+  "base_search": "configs/experiments/E301.json",
+  "episode_seeds": [30221, 30222, 30223, 30224, 30225, 30226],
+  "calibration_seeds": [30211, 30212, 30213, 30214, 30215, 30216],
+  "calibration_id": 0,
+  "initial_count": 4,
+  "budgets": [6, 8, 12, 16],
+  "primary_budget": 8,
+  "coverage": 0.9,
+  "coverage_prefixes": [4, 8, 12, 16],
+  "near_distance": 2,
+  "coarse_until": 8,
+  "coarse_stride": 4,
+  "methods": ["uniform", "near", "rbf_greedy", "calibrated_lcb", "coarse_to_fine"]
+}

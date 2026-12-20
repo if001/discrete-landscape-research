@@ -14,6 +14,8 @@ from landscape.paired import shuffle_targets
 
 def verify(args):
     config = json.loads((ROOT / "configs/experiments/E301.json").read_text())
+    if args.overrides:
+        config.update(json.loads(args.overrides.read_text()))
     reference = json.loads((ROOT / "configs/experiments/E000.json").read_text())
     sections = json.loads((ROOT / "configs/experiments/E202.json").read_text())["sections"]
     trace = args.run / "trajectories.npz"
@@ -84,6 +86,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--checkpoint-archive", type=Path, required=True)
+    parser.add_argument("--overrides", type=Path)
     args = parser.parse_args()
     write(args.run / "live-verification.json", verify(args))
 
