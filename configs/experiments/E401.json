@@ -1,0 +1,24 @@
+{
+  "checkpoint_archive_sha256": "26af26a6ebf44acf332fe7050b085cc6ab495696bc4822538386915c8872060e",
+  "checkpoint_run": "20261220T083216Z_seed0_199c4572",
+  "seeds": [0, 1, 2],
+  "step": 200,
+  "shuffle_seed": 10401,
+  "datasets": ["d1", "d0_control"],
+  "groups": {
+    "qk_l0": [["blocks.0.self_attn.in_proj_weight", [0, 0]], ["blocks.0.self_attn.in_proj_weight", [64, 0]], ["blocks.0.self_attn.in_proj_weight", [1, 0]], ["blocks.0.self_attn.in_proj_weight", [65, 0]]],
+    "qk_l1": [["blocks.1.self_attn.in_proj_weight", [0, 0]], ["blocks.1.self_attn.in_proj_weight", [64, 0]], ["blocks.1.self_attn.in_proj_weight", [1, 0]], ["blocks.1.self_attn.in_proj_weight", [65, 0]]],
+    "ffn_l0": [["blocks.0.linear1.weight", [0, 0]], ["blocks.0.linear2.weight", [0, 0]], ["blocks.0.linear1.weight", [0, 1]], ["blocks.0.linear2.weight", [1, 0]]],
+    "ffn_l1": [["blocks.1.linear1.weight", [0, 0]], ["blocks.1.linear2.weight", [0, 0]], ["blocks.1.linear1.weight", [0, 1]], ["blocks.1.linear2.weight", [1, 0]]]
+  },
+  "axes": [2, 3, 4],
+  "codes": [-8, 7],
+  "budgets": [6, 8, 16, 24, 32],
+  "primary_budget": 8,
+  "episode_seeds": [40121, 40122, 40123, 40124, 40125, 40126],
+  "initial_count": 4,
+  "rbf_length_codes": 12.0,
+  "rbf_ridge": 0.000001,
+  "range_fraction_target": 0.01,
+  "live_atol": 0.000001
+}
