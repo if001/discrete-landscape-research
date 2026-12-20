@@ -1,0 +1,6 @@
+{
+  "seed": 0,
+  "reference_observation": "configs/experiments/E101.json",
+  "centers_per_layer_and_matrix": 4,
+  "interaction_floor": 1e-8
+}
