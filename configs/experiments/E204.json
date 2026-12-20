@@ -1,0 +1,17 @@
+{
+  "surface_run": "20261220T092300Z_seed20321_736d7595",
+  "surface_sha256": "30f5c4fc25af62199d42a7c3066f3f4522cc3c0d8ce7fedc4d4602871a70569b",
+  "source_seed": 0,
+  "tuning_seed": 1,
+  "evaluation_seed": 2,
+  "tuning_masks": [20511, 20512, 20513, 20514],
+  "evaluation_masks": [20521, 20522, 20523, 20524, 20525, 20526],
+  "budgets": [4, 8, 13, 26],
+  "primary_budget": 8,
+  "low_fraction": 0.1,
+  "length_scale": 12.0,
+  "basis_count": 32,
+  "blend_weights": [0.25, 0.75],
+  "ridges": [0.000001, 0.001, 0.05],
+  "nominal_coverage": 0.9
+}

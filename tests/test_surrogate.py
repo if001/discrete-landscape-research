@@ -6,6 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from landscape.surrogate import evaluate_prediction, grid_kernel, predict_grid
+from landscape.uncertainty import condition_gaussian
 
 
 class SurrogateTest(unittest.TestCase):
@@ -28,6 +29,17 @@ class SurrogateTest(unittest.TestCase):
         self.assertEqual(result["regret"], 0)
         constant = predict_grid(grid_kernel((2, 2), 1, 0), observed, truth[observed], 1e-3)
         np.testing.assert_array_equal(constant, np.zeros(4))
+
+    def test_gaussian_prediction_is_equivariant_to_loss_offset_and_scale(self):
+        kernel = grid_kernel((4, 4), 2, 0)
+        observed = np.array([0, 1, 4, 5])
+        values = np.array([0.5, 0.8, 0.2, 0.6])
+        mean, std = condition_gaussian(kernel, observed, values, 1e-6)
+        mean2, std2 = condition_gaussian(kernel, observed, 3 * values + 4, 1e-6)
+        np.testing.assert_allclose(mean[observed], values, atol=1e-4)
+        np.testing.assert_allclose(mean2, 3 * mean + 4)
+        np.testing.assert_allclose(std2, 3 * std)
+        self.assertGreater(std[-1], max(std[observed]))
 
 
 if __name__ == "__main__":
