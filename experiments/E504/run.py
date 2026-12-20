@@ -119,12 +119,59 @@ def calibrated_width(config, conditions):
     return min(scores, key=scores.get), scores
 
 
+def context_comparison(config, path, smoke):
+    records = json.loads(path.read_text())
+    panels = {}
+    for row in records:
+        key = row["condition"]
+        if key.startswith("s0_"):
+            continue
+        if "held_out" in row:
+            panels[key] = row, []
+        else:
+            panels[key][1].append(row)
+    if smoke:
+        panels = dict(list(panels.items())[:1])
+    rows = []
+    methods = list(map(str, config["widths"])) + ["mixture", "wide_first", "narrow_first", "adaptive"]
+    for key, (setup, phases) in panels.items():
+        test = [tuple(point) for point in setup["held_out"]]
+        observed = {point: loss for phase in phases for point, loss in
+                    zip(map(tuple, phase["points"]), phase["losses"], strict=True)}
+        if not set(test).isdisjoint(observed):
+            raise ValueError("Reserved states appeared in observations")
+        points = np.asarray([*observed, *test])
+        arcs = np.asarray(setup["codes"])[np.arange(points.shape[1]), points]
+        differences = np.abs(arcs[:, None, :] - arcs[None, :, :])
+        counts = np.stack([np.count_nonzero(differences == d, axis=2) for d in range(16)])
+        kernels = {width: np.einsum("k,kij->ij", np.exp(-np.arange(16)**2 / (2 * width**2)), counts)
+                   / points.shape[1] for width in config["widths"]}
+        values = np.asarray([*observed.values(), *setup["held_out_losses"]])
+        reserved = np.arange(len(observed), len(values))
+        indices = {point: i for i, point in enumerate(observed)}
+        for stage, budget in enumerate(config["budgets"], 1):
+            count = (len(phases) * stage + len(config["budgets"]) - 1)//len(config["budgets"])
+            known = list(dict.fromkeys(indices[tuple(point)] for phase in phases[:count] for point in phase["points"]))
+            for method in methods:
+                start = perf_counter()
+                pred, weights = predictions(method, config, kernels, values, known, budget)
+                seconds = perf_counter() - start
+                held = pred[reserved]
+                truth = values[reserved]
+                delta = (held[1::2] - held[::2]) - (truth[1::2] - truth[::2])
+                rows.append({"panel": key, "stage": stage, "method": method, "seconds": seconds,
+                             "dimension": points.shape[1], "observations": len(known), "weights": weights,
+                             "delta_mae": float(np.abs(delta).mean()), **score(truth, held)})
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("two-axis", "four-axis", "panel-setup"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--output-root", type=Path, default=ROOT / "runs")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--context-observations", type=Path)
     args = parser.parse_args()
     config = json.loads((ROOT / "configs/experiments/E504.json").read_text())
     setup = json.loads(args.panel_setup.read_text())["panels"]
@@ -158,7 +205,12 @@ def main():
                 search.extend(search_comparison(config, name, values, points, kernels, search_methods, seed))
         write_json(output / "restoration.json", static)
         write_json(output / "search.json", search)
+        context = context_comparison(config, args.context_observations, args.smoke) if args.context_observations else []
+        if context:
+            write_json(output / "context-width.json", context)
+            meta["inputs_sha256"]["context_observations"] = sha256(args.context_observations.read_bytes())
         write_json(output / "summary.json", {"restoration_rows": len(static), "search_rows": len(search),
+                                             "context_rows": len(context),
                                              "calibrated_width": width, "tuning_nrmse": tuning,
                                              "elapsed_seconds": perf_counter() - start, "transformer_forwards": 0})
         meta["status"] = "completed"
