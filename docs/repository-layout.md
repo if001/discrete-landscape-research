@@ -115,7 +115,7 @@ notes.mdは追記型とする。日時、run-id、事実、解釈、TODOを区�
 
 ## 5. Colabでの運用
 
-1. リポジトリをclone、または作業ファイルを配置する。
+1. リポジトリを clone し、対象の実験ブランチをチェックアウトして pull する。[実験ブランチと Colab での実行](experiment-plan.md#10-実験ブランチと-colab-での実行)を参照する。
 2. 依存関係をセットアップする。
 3. CPU/CUDAを実行設定で選ぶ。
 4. 共通のCLIから実験IDと設定を指定して起動する。
@@ -123,16 +123,8 @@ notes.mdは追記型とする。日時、run-id、事実、解釈、TODOを区�
 
 ノートブックに実験の本体を持たせない。ローカルからも同じ実験スクリプトを起動できるようにする。
 
-コマンドの設計例（未実装）：
-
-```bash
-python experiments/E101/run.py \
-  --config configs/experiments/E101.yaml \
-  --device auto \
-  --output-root /content/drive/MyDrive/discrete-landscape/runs
-```
-
-Google Driveの利用は任意。利用しない場合はColab終了前に結果を退避する。小量の結果はローカルに保存してからまとめて転送してもよい。
+保持する成果物は Google Drive の `/MyDrive/discrete-landscape-research` に保存する。
+Colab でのマウント方法、run-id ごとの構成、再起動時の扱いは [Google Drive 保存](drive-storage.md) を参照する。
 
 ## 6. Git管理
 

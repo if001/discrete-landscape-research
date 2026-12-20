@@ -1,0 +1,76 @@
+# Colab 実験成果物の Google Drive 保存
+
+Colab のランタイムが切断または再起動すると、ランタイム側の `/content` に置いた実験成果物は失われる。
+スクリプト、設定、実験計画、レポートはこのプロジェクトの Git を正本とする。
+再起動をまたいで保持する必要がある Git 管理対象外のデータは My Drive の `/MyDrive/discrete-landscape-research` に保存する。
+Colab で `/content/drive` に Google Drive をマウントしたときのパスは `/content/drive/MyDrive/discrete-landscape-research` となる。
+
+## ディレクトリ構成
+
+```text
+MyDrive/discrete-landscape-research/
+├── data/                              # 必要なデータセットがある場合のみ作成
+│   └── <data-id>/<version>/
+└── runs/
+    ├── E000/
+    │   └── <run-id>/
+    │       ├── metadata.json          # 実行環境、状態、Git と設定の参照
+    │       ├── metrics.jsonl          # 学習と評価の時系列
+    │       ├── observations.npz       # 観測インデックスと確認用の三値格子
+    │       ├── summary.json           # 結果、評価回数、量子化スケール
+    │       └── checkpoints/
+    │           └── step-<step>.pt      # 初期、中間、学習後の重み
+    └── E101/
+        └── <run-id>/
+            ├── metadata.json
+            ├── metrics.jsonl
+            ├── observations/          # 途中保存する場合の観測チャンク
+            ├── observations.npz       # 集約した座標、状態、Loss、観測マスク
+            └── summary.json
+```
+
+実験 ID と run-id を保存単位にする。
+E101 のディレクトリは実行時に作成する。
+保存が必要な実行ログや追加のチェックポイントは生成した run に置く。
+既存の E000 の `source-provenance.json` は、実行時のソースの由来だけを記録している。
+Drive の実行メタデータには、Git コミット、設定のリポジトリ内パスと検証用ハッシュ、実行オプションなど、実行条件をたどるための情報を記録する。
+Git 管理のレポートに Drive 上のパスと参照する run-id を記載する。
+
+## 実験計画に沿った保存対象
+
+| 実験 | 保存するデータ |
+|---|---|
+| E000 | 初期、中間、学習後のチェックポイント、観測集合のインデックス、Loss の再現確認に必要な指標 |
+| E101〜E105 | 断面の基準チェックポイントの参照元、対象パラメータ、座標軸とコード、量子化スケール、データ ID、評価条件、算出した Loss と完了済み座標 |
+| E200〜E399 | 元の全格子を指す run-id、公開する観測点のマスク、評価予算と履歴、結果。未公開の Loss は評価側に保持し、推定器や探索器には公開点だけを渡す |
+| E400〜E599 | 部分空間や集団の定義、学習と評価の履歴、離散状態、必要なチェックポイントと再開状態 |
+
+D1 のように Git 上の設定と seed から再生成できるデータは、必要な観測集合のインデックスを run に保存する。
+再生成できない入力が必要な場合は、`data/<data-id>/<version>/` を作り、由来、分割と検証用ハッシュを記録する。
+認証情報は成果物に含めない。
+
+## 実行と再起動後の確認
+
+Colab で Drive をマウントする。
+
+```python
+from google.colab import drive
+
+drive.mount("/content/drive")
+```
+
+保存が必要な場合は、Git から取得した E000 を Colab の作業ディレクトリに配置し、Drive の `runs` を出力先に指定する。
+`--no-config-copy` を指定すると、設定ファイルのパスとハッシュが実行メタデータに記録される。
+初期、中間、学習後のチェックポイントは、ランナーが各時点でこの保存先へ書き込む。
+
+```bash
+python experiments/E000/run.py --device cpu --no-config-copy \
+  --output-root /content/drive/MyDrive/discrete-landscape-research/runs
+```
+
+長い格子観測では、完了済み座標を含むチャンクが閉じた時点で Drive に保存する。
+途中終了した run を再開できる実装では、同じ設定と基準チェックポイントを確認し、読み取れた完了済み座標を飛ばす。
+観測チャンクからの再開は E101 以降で実装する。
+現行の E000 チェックポイントはモデルの読込用なので、学習を再実行する場合は新しい run-id を使う。
+切断後は Drive を再マウントし、`metadata.json` の実行状態と必要ファイルを確認する。
+終了処理より前に切断された run では、実行状態に `running` が残る場合がある。

@@ -1,0 +1,10 @@
+{
+  "seed": 0,
+  "model": {"layers": 2, "width": 64, "heads": 4, "ff_width": 128, "context": 32, "vocab": 32},
+  "data": {"id": "D1", "train": 512, "validation": 128, "test": 128, "observation": 16},
+  "batch_size": 16,
+  "steps": 200,
+  "learning_rate": 0.001,
+  "cpu_threads": 2,
+  "replay_atol": 0.000001
+}
