@@ -1,0 +1,7 @@
+{
+  "e501_config": "configs/experiments/E501.json",
+  "methods": ["random", "coordinate", "rbf", "oracle"],
+  "step_checkpoints": [128, 512, 2048],
+  "forward_checkpoints": [630, 2520, 10215],
+  "audit_period": 64
+}
