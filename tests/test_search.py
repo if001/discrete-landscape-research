@@ -6,6 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from landscape.search import budgeted_oracle, episode, neighbors_table
+from landscape.transitions import transition_episode, transition_masks
 
 
 class SearchTest(unittest.TestCase):
@@ -31,6 +32,19 @@ class SearchTest(unittest.TestCase):
         oracle(0)
         with self.assertRaises(ValueError):
             oracle(0)
+
+    def test_groups_and_evaluated_restarts(self):
+        masks = transition_masks((2, 2))
+        self.assertEqual(np.flatnonzero(masks["local"][0]).tolist(), [1, 2])
+        self.assertEqual(np.flatnonzero(masks["paired_jump"][0]).tolist(), [3])
+        truth = np.array([0., 2., 1., 3.])
+        result = transition_episode([0], 4, budgeted_oracle(truth, 4),
+                                    lambda points, losses: np.arange(4), masks["local"],
+                                    np.random.default_rng(1))
+        self.assertEqual(result["point"].tolist(), [0, 1, 2, 3])
+        self.assertEqual(result["state_point"].tolist(), [0, 0, 0, 3])
+        self.assertEqual(result["restart"].tolist(), [False, False, False, True])
+        self.assertFalse(result["uphill"].any())
 
 
 if __name__ == "__main__":

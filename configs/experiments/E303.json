@@ -1,0 +1,9 @@
+{
+  "base_search": "configs/experiments/E301.json",
+  "episode_seeds": [30321, 30322, 30323, 30324, 30325, 30326],
+  "initial_count": 4,
+  "budgets": [8, 16, 32],
+  "primary_budget": 8,
+  "temperature_fraction_of_initial_range": 0.25,
+  "methods": ["local", "axis_jump", "paired_jump", "local_metropolis", "unrestricted"]
+}
