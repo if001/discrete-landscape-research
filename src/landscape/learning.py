@@ -44,11 +44,12 @@ def datasets_for(kind, config, reference):
 class Quantized(nn.Module):
     """Dequantized forward with a projected floating master for QAT only."""
 
-    def __init__(self, model, scales, bounds):
+    def __init__(self, model, scales, bounds, centers=None):
         super().__init__()
         self.model = model
         self.scales = scales
         self.bounds = bounds
+        self.centers = centers or {}
         for name, parameter in model.named_parameters():
             parameter.requires_grad_(name in scales)
 
@@ -58,7 +59,10 @@ class Quantized(nn.Module):
         for name, param in self.model.named_parameters():
             if name in self.scales:
                 scale = self.scales[name]
-                rounded = (param / scale).round().clamp(low, high) * scale
+                center = self.centers.get(name, 0.0)
+                rounded = ((param - center) / scale).round().clamp(low, high) * scale + center if center else (
+                    (param / scale).round().clamp(low, high) * scale
+                )
                 replacements[name] = rounded.detach() + (param - param.detach())
         return functional_call(self.model, replacements, (inputs,), strict=False)
 
@@ -68,31 +72,35 @@ class Quantized(nn.Module):
         for name, param in self.model.named_parameters():
             if name in self.scales:
                 scale = self.scales[name]
-                param.clamp_(low * scale, high * scale)
+                center = self.centers.get(name, 0.0)
+                param.clamp_(low * scale + center, high * scale + center)
 
     @torch.no_grad()
     def codes(self):
         low, high = self.bounds
-        return {name: (p / self.scales[name]).round().clamp(low, high).to(torch.int8)
+        return {name: ((p - self.centers.get(name, 0.0)) / self.scales[name]).round().clamp(low, high).to(torch.int8)
                 for name, p in self.model.named_parameters() if name in self.scales}
 
 
 class IntegerState:
     """Retain integer weights and an FP32 forward representation, without a master update."""
 
-    def __init__(self, model, codes, scales, bounds):
+    def __init__(self, model, codes, scales, bounds, centers=None):
         self.model = model
         self.model.requires_grad_(False)
         self.model.eval()
         self.codes = {name: codes[name].clone() for name in scales}
         self.scales = scales
         self.bounds = bounds
+        self.centers = centers or {}
         self.params = {name: param for name, param in model.named_parameters() if name in scales}
         self.names = list(self.params)
         self.ends = np.cumsum([self.params[name].numel() for name in self.names])
         with torch.no_grad():
             for name, param in self.params.items():
                 param.copy_(self.codes[name].to(param.dtype) * scales[name])
+                if name in self.centers:
+                    param.add_(self.centers[name])
 
     def location(self, index):
         slot = int(np.searchsorted(self.ends, index, side="right"))
@@ -111,7 +119,8 @@ class IntegerState:
         for (name, index), code in zip(locations, values, strict=True):
             self.codes[name].view(-1)[index] = code
             param = self.params[name]
-            param.view(-1)[index] = self.codes[name].view(-1)[index].to(param.dtype) * self.scales[name]
+            value = self.codes[name].view(-1)[index].to(param.dtype) * self.scales[name]
+            param.view(-1)[index] = value + self.centers[name] if name in self.centers else value
 
     @contextmanager
     @torch.no_grad()

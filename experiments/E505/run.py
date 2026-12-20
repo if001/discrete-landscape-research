@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from experiments.E501 import run as old
 from landscape.full_surface import FullSurface
-from landscape.learning import datasets_for
+from landscape.learning import IntegerState, Quantized, datasets_for
 from landscape.panels import write_json, sha256
 
 
@@ -43,7 +43,10 @@ class MutableCodes:
             replacement = torch.from_numpy(codes[use].astype(np.int8) - 8)
             self.integer.codes[name].view(-1)[indices] = replacement
             parameter = self.integer.params[name]
-            parameter.view(-1)[indices] = replacement.to(parameter.dtype) * self.integer.scales[name]
+            weight = replacement.to(parameter.dtype) * self.integer.scales[name]
+            if name in self.integer.centers:
+                weight += self.integer.centers[name]
+            parameter.view(-1)[indices] = weight
         if accepted:
             self.current[axes] = codes
 
@@ -153,9 +156,31 @@ def components(method, integer, config):
     return mutable, surface, number
 
 
-def train_case(plan, config, reference, initial, scales, data, method, kind, mode, seed, limit, directory):
+def build_arm(method, initial, scales, centers, config, reference):
+    if not centers or method == "fp32":
+        return old.arm(method, initial, scales, config, reference, "cpu")
+    model = copy.deepcopy(initial)
+    low, high = config["int4_bounds"]
+    codes = {name: ((p.detach() - centers.get(name, 0.0)) / scales[name]).round().clamp(low, high).to(torch.int8)
+             for name, p in model.named_parameters() if name in scales}
+    integer = IntegerState(model, codes, scales, (low, high), centers)
+    if method != "qat":
+        return model, integer, None
+    qat = Quantized(model, scales, (low, high), centers)
+    return qat, integer, torch.optim.AdamW(qat.parameters(), lr=reference["learning_rate"])
+
+
+def assess_codes(method, initial, state, scales, centers, bounds, data, batch_size):
+    replica = copy.deepcopy(initial)
+    if not centers or method == "fp32":
+        return old.observe_snapshot(method, replica, state, scales, bounds, data, batch_size)
+    integer = IntegerState(replica, state, scales, bounds, centers)
+    return old.metrics(integer.model, data, batch_size)
+
+
+def train_case(plan, config, reference, initial, scales, centers, data, method, kind, mode, seed, limit, directory):
     directory.mkdir(parents=True)
-    model, integer, optimizer = old.arm(method, initial, scales, config, reference, "cpu")
+    model, integer, optimizer = build_arm(method, initial, scales, centers, config, reference)
     bounds = config["int4_bounds"]
     mutable, surface, count = components(method, integer, plan)
     fixed = mode == "fixed"
@@ -189,7 +214,7 @@ def train_case(plan, config, reference, initial, scales, data, method, kind, mod
         if validation and validation[-1]["step"] == steps:
             validation[-1]["forward_caps"].extend(labels)
             return
-        scores = old.observe_snapshot(method, copy.deepcopy(initial), state, scales, bounds, data["validation"], batch_size)
+        scores = assess_codes(method, initial, state, scales, centers, bounds, data["validation"], batch_size)
         row = {"step": steps, "forwards": forwards, "backwards": backwards, "presented_tokens": steps * batch_tokens,
                "forward_tokens": forwards * batch_tokens, "elapsed": elapsed, "unique_examined": len(examined),
                "unique_changed": len(updated), "changes": changed, "accepted": accepted, "forward_caps": list(labels),
@@ -275,7 +300,7 @@ def train_case(plan, config, reference, initial, scales, data, method, kind, mod
             resume["optimizer"] = optimizer.state_dict()
             resume["forward_model"] = model.state_dict()
         torch.save(resume, directory / "end-state.pt")
-    test = old.observe_snapshot(method, copy.deepcopy(initial), selected_state, scales, bounds, data["test"], batch_size)
+    test = assess_codes(method, initial, selected_state, scales, centers, bounds, data["test"], batch_size)
     return {"dataset": kind, "mode": mode, "method": method, "seed": seed, "validation": validation,
             "fixed_indices": fixed_indices.tolist(), "fixed_delta_checks": curve_checks,
             "probe_forwards": probe_forwards, "training_forwards": forwards, "training_backwards": backwards,
@@ -284,9 +309,17 @@ def train_case(plan, config, reference, initial, scales, data, method, kind, mod
 
 def run(config, plan, reference, args, root):
     torch.manual_seed(0)
-    scales = old.DiscreteWeights(old.Decoder(**reference["model"]), *config["int4_bounds"]).scales
+    calibration = old.Decoder(**reference["model"])
+    scales = old.DiscreteWeights(calibration, *config["int4_bounds"]).scales
+    centers = {}
+    if args.all_parameters:
+        for name, parameter in calibration.named_parameters():
+            if name not in scales:
+                is_norm_weight = name.endswith("weight") and parameter.ndim == 1
+                scales[name] = 1.0 / 32 if is_norm_weight else 1.0 / 64
+                centers[name] = 1.0 if is_norm_weight else 0.0
     data = {kind: datasets_for(kind, config, reference) for kind in config["datasets"]}
-    write_json(root / "lattice.json", {"scales": scales, "bounds": config["int4_bounds"]})
+    write_json(root / "lattice.json", {"scales": scales, "bounds": config["int4_bounds"], "centers": centers})
     outputs = []
     for seed in config["seeds"]:
         torch.manual_seed(seed)
@@ -295,7 +328,7 @@ def run(config, plan, reference, args, root):
         torch.save(fixed_params, root / f"seed-{seed}-fixed.pt")
         for kind, mode, method in itertools.product(data, args.modes, args.methods):
             directory = root / kind / mode / f"seed-{seed}" / method
-            result = train_case(plan, config, reference, initial, scales, data[kind], method, kind, mode, seed,
+            result = train_case(plan, config, reference, initial, scales, centers, data[kind], method, kind, mode, seed,
                                 args.steps, directory)
             write_json(directory / "result.json", result)
             outputs.append(result)
@@ -308,6 +341,7 @@ def main():
     parser.add_argument("--output-root", type=Path, default=ROOT / "runs")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--all-parameters", action="store_true")
     parser.add_argument("--steps", type=int)
     parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--methods", nargs="+")
@@ -336,7 +370,8 @@ def main():
     root = args.output_root / "E505" / f"{now:%Y%m%dT%H%M%SZ}_{uuid.uuid4().hex[:8]}"
     root.mkdir(parents=True)
     write_json(root / "config.json", {"experiment": plan, "e501": config, "reference": reference,
-                                      "methods": args.methods, "steps": args.steps, "modes": args.modes})
+                                      "methods": args.methods, "steps": args.steps, "modes": args.modes,
+                                      "all_parameters": args.all_parameters})
     meta = {"status": "running", "smoke": args.smoke, "pilot": args.pilot, "started_at": now.isoformat(),
             "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "platform": platform.platform(), "numpy": np.__version__, "torch": torch.__version__, "device": "cpu"}
