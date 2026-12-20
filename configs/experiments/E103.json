@@ -1,0 +1,9 @@
+{
+  "seed": 0,
+  "reference_observation": "configs/experiments/E101.json",
+  "reference_e102_run": "20261220T080219Z_seed0_3b0a3af5",
+  "reference_e102_observations_sha256": "377841aa357a9c5885a386b02dcbbd16c8b6773ff03dedddaff714bc7dce738e",
+  "reference_int4_loss": 0.017019176855683327,
+  "loss_tolerances": [0.000001, 0.00001, 0.0001],
+  "primary_loss_tolerance": 0.00001
+}
