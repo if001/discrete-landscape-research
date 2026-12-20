@@ -49,6 +49,21 @@ def verify(args):
                     if key in queries and queries[key] != float(values[pick]):
                         raise RuntimeError("Repeated lookup disagrees across trajectories")
                     queries[key] = float(values[pick])
+            if f"{method}_state_point" in traces:
+                for surface, points, values, states, state_losses in zip(
+                    traces["surface_keys"], traces[f"{method}_point"], traces[f"{method}_loss"],
+                    traces[f"{method}_state_point"], traces[f"{method}_state_loss"], strict=True
+                ):
+                    for budget in config["budgets"]:
+                        index = int(states[budget - 1])
+                        matches = np.flatnonzero(points[:budget] == index)
+                        if matches.size != 1 or values[matches[0]] != state_losses[budget - 1]:
+                            raise RuntimeError("Accepted state was not evaluated at the recorded Loss")
+                        key = str(surface), index
+                        recorded = float(state_losses[budget - 1])
+                        if key in queries and queries[key] != recorded:
+                            raise RuntimeError("Accepted state disagrees with prior lookup")
+                        queries[key] = recorded
 
     records = []
     prefix = config["checkpoint_run"]
