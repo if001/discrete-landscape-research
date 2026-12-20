@@ -1,0 +1,17 @@
+{
+  "source_run": "20261220T083216Z_seed0_199c4572",
+  "source_archive_sha256": "26af26a6ebf44acf332fe7050b085cc6ab495696bc4822538386915c8872060e",
+  "sections": ["same_matrix", "different_matrix"],
+  "tuning_seeds": [0],
+  "tuning_steps": [100, 200],
+  "evaluation_seeds": [1, 2],
+  "evaluation_steps": [0, 100, 200],
+  "tuning_mask_seeds": [20101, 20102, 20103, 20104],
+  "evaluation_mask_seeds": [20201, 20202, 20203, 20204, 20205, 20206, 20207, 20208],
+  "budgets": [13, 26, 64, 128],
+  "primary_budget": 26,
+  "periodic_weights": {"ordinary": 0.0, "mixed": 0.5, "periodic": 1.0},
+  "length_scales": [0.75, 1.5, 3.0, 6.0, 12.0],
+  "ridges": [0.000001, 0.001, 0.05],
+  "low_loss_fraction": 0.1
+}
