@@ -49,6 +49,24 @@ class LearningTest(unittest.TestCase):
         for rows in noisy.values():
             self.assertLessEqual(set(((rows[:, 1:] - rows[:, :-1]) % 16).flatten().tolist()), {1, 3})
 
+    def test_local_oracle_and_audit_preserve_the_rbf_decision(self):
+        outcomes = []
+        for method, audit in (("rbf", False), ("rbf", True), ("oracle", False)):
+            state = IntegerState(copy.deepcopy(self.model), self.lattice.codes, self.lattice.scales, (-8, 7))
+            axes = [state.location(0), state.location(3)]
+            outcome = discrete_step(state, self.tokens, method, axes, np.random.default_rng(0),
+                                    {"candidates_per_step": 5, "rbf_length": 12, "rbf_ridge": 1e-6},
+                                    audit=audit)
+            outcomes.append((outcome, [state.code(axis) for axis in axes]))
+        (rbf, rbf_codes), (audited, audited_codes), (oracle, _) = outcomes
+        stats = audited.pop("oracle_audit")
+        self.assertEqual((rbf, rbf_codes), (audited, audited_codes))
+        self.assertEqual(stats["extra_forwards"], 4)
+        self.assertEqual(oracle["forwards"], 9)
+        self.assertEqual(len({tuple(c["codes"]) for c in oracle["candidates"]}), 9)
+        self.assertEqual(stats["oracle_loss"], oracle["loss"])
+        self.assertEqual(stats["chosen_loss_gap"], rbf["loss"] - oracle["loss"])
+
 
 if __name__ == "__main__":
     unittest.main()

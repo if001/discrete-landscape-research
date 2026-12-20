@@ -128,25 +128,36 @@ def sample_subspace(state, rng):
     return tuple(state.location(i) for i in rng.choice(state.ends[-1], 2, replace=False))
 
 
-def discrete_step(state, batch, method, locations, rng, config):
+def discrete_step(state, batch, method, locations, rng, config, *, audit=False):
     anchor = tuple(state.code(location) for location in locations)
     axes = [three_codes(code, state.bounds) for code in anchor]
     states = list(product(*axes))
-    if not 3 <= config["candidates_per_step"] <= len(states):
+    budget = len(states) if method == "oracle" else config["candidates_per_step"]
+    if not 3 <= budget <= len(states):
         raise ValueError("Candidate budget must fit the subspace")
     chosen = [anchor]
     for axis, choices in enumerate(axes):
         proposal = list(anchor)
         proposal[axis] = int(rng.choice([v for v in choices if v != proposal[axis]]))
         chosen.append(tuple(proposal))
+    def evaluate(point):
+        with state.patch(locations, point):
+            logits = state.model(batch[:, :-1])
+            return float(F.cross_entropy(logits.flatten(0, 1), batch[:, 1:].reshape(-1)).item())
+
     values = []
+    proposals = []
     initial = len(chosen)
-    for i in range(config["candidates_per_step"]):
+    for i in range(budget):
         if i >= initial:
             unseen = [point for point in states if point not in chosen]
             if method == "rbf":
                 predictions = rbf_candidates(chosen, np.asarray(values), unseen, config["rbf_length"], config["rbf_ridge"])
                 point = unseen[int(predictions.argmin())]
+                if audit:
+                    proposals.append(point)
+            elif method == "oracle":
+                point = unseen[0]
             else:
                 if method == "coordinate":
                     best = chosen[int(np.argmin(values))]
@@ -154,10 +165,20 @@ def discrete_step(state, batch, method, locations, rng, config):
                     unseen = near or unseen
                 point = unseen[int(rng.integers(len(unseen)))]
             chosen.append(point)
-        with state.patch(locations, chosen[i]):
-            logits = state.model(batch[:, :-1])
-            values.append(float(F.cross_entropy(logits.flatten(0, 1), batch[:, 1:].reshape(-1)).item()))
+        values.append(evaluate(chosen[i]))
     best = int(np.argmin(values))
+    diagnostics = {}
+    if audit:
+        grid = dict(zip(chosen, values, strict=True))
+        missing = [point for point in states if point not in grid]
+        grid.update((point, evaluate(point)) for point in missing)
+        optimum = min(grid.values())
+        diagnostics["oracle_audit"] = {
+            "extra_forwards": len(missing),
+            "oracle_loss": optimum,
+            "chosen_loss_gap": values[best] - optimum,
+            "proposal_ranks": [1 + sum(loss < grid[point] for loss in grid.values()) for point in proposals],
+        }
     if values[best] < values[0]:
         state.commit(locations, chosen[best])
         changed = sum(a != b for a, b in zip(anchor, chosen[best], strict=True))
@@ -172,4 +193,5 @@ def discrete_step(state, batch, method, locations, rng, config):
         "backwards": 0,
         "candidates": [{"codes": list(p), "loss": v} for p, v in zip(chosen, values, strict=True)],
         "locations": locations,
+        **diagnostics,
     }
