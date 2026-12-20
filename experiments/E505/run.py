@@ -26,7 +26,10 @@ from landscape.panels import write_json, sha256
 class MutableCodes:
     def __init__(self, integer):
         self.integer = integer
-        self.current = np.concatenate([integer.codes[name].numpy().ravel() for name in integer.names]).astype(np.int8) + 8
+        low, high = integer.bounds
+        self.levels = high - low + 1
+        codes = np.concatenate([integer.codes[name].numpy().ravel() for name in integer.names])
+        self.current = codes.astype(np.int16) - low
         self.cached_loss = None
         self.best_gain = np.zeros(len(self.current), dtype=np.float32)
         self.best_code = self.current.copy()
@@ -40,7 +43,7 @@ class MutableCodes:
             use = slots == slot
             offset = self.integer.ends[slot - 1] if slot else 0
             indices = torch.from_numpy(axes[use] - offset)
-            replacement = torch.from_numpy(codes[use].astype(np.int8) - 8)
+            replacement = torch.from_numpy((codes[use].astype(np.int16) + self.integer.bounds[0]).astype(np.int8))
             self.integer.codes[name].view(-1)[indices] = replacement
             parameter = self.integer.params[name]
             weight = replacement.to(parameter.dtype) * self.integer.scales[name]
@@ -70,7 +73,7 @@ class MutableCodes:
         self.best_code[indices] = best
 
 
-def random_move(origin, count, rng, paired):
+def random_move(origin, count, rng, paired, levels=16):
     if paired and count > 1:
         half = rng.choice(len(origin)//2, count//2, replace=False) * 2
         axes = np.sort(np.concatenate((half, half + 1)))
@@ -78,8 +81,8 @@ def random_move(origin, count, rng, paired):
         axes = np.sort(rng.choice(len(origin), count, replace=False))
     if len(axes) != count:
         raise ValueError("Paired proposals require an even update size")
-    codes = (origin[axes] + rng.integers(1, 16, len(axes))) % 16
-    return axes, codes.astype(np.int8)
+    codes = (origin[axes] + rng.integers(1, levels, len(axes))) % levels
+    return axes, codes.astype(np.int16)
 
 
 def guided(state, count, rng, used, global_scope):
@@ -92,7 +95,7 @@ def guided(state, count, rng, used, global_scope):
     best = np.sort(best[state.best_gain[best] < -1e-9])
     proposal = best, state.best_code[best]
     if not len(best) or (tuple(best), tuple(proposal[1])) in used:
-        proposal = random_move(origin, count, rng, False)
+        proposal = random_move(origin, count, rng, False, state.levels)
     return proposal
 
 
@@ -114,7 +117,7 @@ def landscape_step(state, surface, count, batch, rng, replay_rng, settings, pers
             state.refresh(surface)
             move = guided(state, count, rng, used, global_scope=index == 3)
         else:
-            move = random_move(origin, count, rng, paired=index == 1 and count % 2 == 0)
+            move = random_move(origin, count, rng, paired=index == 1 and count % 2 == 0, levels=state.levels)
         axes, codes = move
         used.add((tuple(axes), tuple(codes)))
         proposal_seconds = perf_counter() - start
