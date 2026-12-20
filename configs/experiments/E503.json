@@ -1,0 +1,15 @@
+{
+  "e401_config": "configs/experiments/E401.json",
+  "seeds": [0, 1, 2],
+  "fixed_mask_seeds": [50301, 50302, 50303],
+  "fixed_observations_per_round": 6,
+  "fixed_rounds": 4,
+  "kernel_width": 12.0,
+  "kernel_ridge": 0.000001,
+  "context_dimensions": [4, 8, 16, 64],
+  "context_rounds": 16,
+  "context_test_groups": 12,
+  "context_seed": 50321,
+  "context_ridge": 0.001,
+  "live_grid_atol": 0.000001
+}
