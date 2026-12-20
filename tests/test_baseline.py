@@ -1,12 +1,14 @@
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from landscape.baseline import Decoder, DiscreteWeights, evaluate, loss_grid, periodic_data
+from landscape.training import train_reference
 
 
 class BaselineTest(unittest.TestCase):
@@ -38,6 +40,21 @@ class BaselineTest(unittest.TestCase):
                 pass
         for name, param in self.model.named_parameters():
             self.assertTrue(torch.equal(param, before[name]))
+
+    def test_fixed_scales_are_reused_after_reference_training(self):
+        before = DiscreteWeights(self.model, -8, 7)
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            config = {"batch_size": 2, "steps": 2, "learning_rate": 0.001}
+            data = {"train": self.data, "validation": self.data}
+            milestones, validation, tokens = train_reference(self.model, config, data, directory, 0)
+            self.assertEqual(milestones, [0, 1, 2])
+            self.assertEqual(tokens, 16)
+            saved = torch.load(directory / "checkpoints/step-2.pt", weights_only=True)
+            self.model.load_state_dict(saved["model"])
+            self.assertAlmostEqual(validation[2], evaluate(self.model, self.data, 2))
+        fixed = DiscreteWeights(self.model, -8, 7, scales=before.scales)
+        self.assertEqual(fixed.scales, before.scales)
 
 
 if __name__ == "__main__":
