@@ -1,0 +1,15 @@
+{
+  "e501_config": "configs/experiments/E501.json",
+  "e505_config": "configs/experiments/E505.json",
+  "e503_run": "20261220T141959Z_30c7e427",
+  "e503_sha256": "e0d2bcec7f74669120c08824dd23199edfa6ada38db9c368314e59b2b054cb4c",
+  "pilot_methods": ["rbf","fixed4","fixed24","fixed32","wide_narrow","narrow_wide","mixed","staged","staged_slow","staged_norm","fixed24_norm"],
+  "main_methods": ["rbf","fixed24","wide_narrow","narrow_wide","mixed","staged","staged_slow"],
+  "smoke_methods": ["rbf","wide_narrow","mixed","staged","staged_slow"],
+  "probe_count": 32,
+  "pilot_steps": 128,
+  "main_steps": 512,
+  "checkpoints": [128, 512, 2048],
+  "forward_budgets": [160, 640, 2560, 10240],
+  "epsilon": 0.000001
+}
