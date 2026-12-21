@@ -88,7 +88,7 @@ def diagnose(state, surface, batch, count, seed, eps):
 
 
 def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind, method, limit, directory, clock,
-               *, factory=surface_for, schedule=None):
+               *, factory=surface_for, schedule=None, stepper=None):
     directory.mkdir(parents=True)
     model, integer, optimizer = legacy.build_arm(method, initial, scales, {}, config, ref)
     mutable = None if integer is None else StudyCodes(integer)
@@ -121,12 +121,14 @@ def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind
 
     def assess(state, labels=()):
         nonlocal selected, selected_state, probe_forwards
+        scores = legacy.assess_codes(method, initial, state, scales, {}, config["int4_bounds"],
+                                     dataset["validation"], batch_size)
+        eval_forwards = scores.pop("forwards")
         row = {"step": steps, "forwards": forwards, "backwards": backwards, "forward_tokens": forwards*batch_tokens,
                "presented_tokens": steps*batch_tokens, "elapsed": elapsed, "forward_caps": list(labels),
                "surface_bytes": surface.bytes() if surface is not None else None,
                "examined_axes": len(observed_axes), "changed_axes": len(changed_axes), "changes": changes,
-               **legacy.assess_codes(method, initial, state, scales, {}, config["int4_bounds"],
-                                     dataset["validation"], batch_size)}
+               "validation_forwards": eval_forwards, **scores}
         if validation and validation[-1]["step"] == steps:
             validation[-1]["forward_caps"].extend(labels)
             return
@@ -160,6 +162,8 @@ def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind
             batch = dataset["train"][torch.randint(len(dataset["train"]), (batch_size,), generator=batches)]
             if method in REF_METHODS:
                 result = legacy.old.train_step(method, model, integer, optimizer, batch, axis_rng, rng, config)
+            elif stepper is not None:
+                result = stepper(legacy, mutable, surface, method, batch, rng, replay, settings)
             else:
                 result = legacy.landscape_step(mutable, surface, 128, batch, rng, replay, settings, persistent, False)
             duration = perf_counter() - start
@@ -194,6 +198,9 @@ def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind
         checkpoint = {"state": legacy.old.snapshot(method, model, integer), "batches": batches.get_state()}
         if surface is not None:
             checkpoint["surface"] = {k: torch.from_numpy(v) for k, v in surface.state_dict().items()}
+        if mutable is not None and hasattr(mutable, "visits"):
+            checkpoint["policy"] = {"visits": torch.from_numpy(mutable.visits),
+                                    "residuals": torch.from_numpy(mutable.residuals)}
         if optimizer is not None:
             checkpoint["optimizer"] = optimizer.state_dict()
             checkpoint["forward_model"] = model.state_dict()
@@ -269,7 +276,7 @@ def offline(plan, settings, path, methods, smoke, *, factory=surface_for, schedu
     return rows
 
 
-def main(experiment="E508", *, factory=surface_for, schedule=None):
+def main(experiment="E508", *, factory=surface_for, schedule=None, stepper=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-root", type=Path, default=ROOT/"runs")
     parser.add_argument("--archive", type=Path)
@@ -324,7 +331,7 @@ def main(experiment="E508", *, factory=surface_for, schedule=None):
                 for kind, method in itertools.product(datasets, methods):
                     arm = directory/kind/f"seed-{seed}"/method
                     row = train_case(plan, settings, ref, config, initial, scales, datasets[kind], seed, kind, method,
-                                     limit, arm, args.clock, factory=factory, schedule=schedule)
+                                     limit, arm, args.clock, factory=factory, schedule=schedule, stepper=stepper)
                     write_json(arm/"result.json", row)
                     rows.append(row)
                     print(f"Completed {kind} seed {seed} {method}", flush=True)
