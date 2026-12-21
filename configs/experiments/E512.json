@@ -1,0 +1,15 @@
+{
+  "e501_config": "configs/experiments/E501.json",
+  "e505_config": "configs/experiments/E505.json",
+  "precisions": {
+    "int2": [4], "int4": [16], "int8": [256], "ternary": [3],
+    "2-4": [4,16], "2-4-8": [4,16,256], "2-8": [4,256], "2-4-reset": [4,16],
+    "qat2": [4], "qat4": [16], "qat8": [256]
+  },
+  "main_methods": ["int2","int4","int8","2-4","2-4-8","2-8","2-4-reset","qat2","qat4","qat8"],
+  "radius": 7.0,
+  "proposal_axes": 128,
+  "checkpoint_steps": [128,512,1024,2048],
+  "forward_targets": [640,2560,10240],
+  "comparison_tolerance": 0.000001
+}
