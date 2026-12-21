@@ -79,8 +79,15 @@ def main():
                     predicted=np.array([model.predict_delta(points[anchor],axes,points[j]) for j in hold])
                     actual=values[hold]-values[anchor]
                     scores=error_scores(predicted,actual,plan["epsilon"])
+                    distance=np.linalg.norm(points[hold,None]-points[sorted(known)][None,:],axis=2).min(axis=1)
+                    median=float(np.median(distance))
+                    near=distance<=median
+                    errors=np.abs(predicted-actual)
                     results.append({"surface":name,"mask_seed":seed,"stage":step,"method":method,
                                     "nrmse":scores["rmse"]/float(actual.std()) if actual.std() else None,
+                                    "near_mae":float(errors[near].mean()),
+                                    "far_mae":float(errors[~near].mean()) if (~near).any() else None,
+                                    "median_distance":median,
                                     "transition":event,"seconds":elapsed,**scores})
         write_json(out/"summary.json",{"results":results,"elapsed_seconds":perf_counter()-start,"forwards":0})
         meta["status"]="completed"
