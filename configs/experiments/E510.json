@@ -1,0 +1,16 @@
+{
+  "e501_config": "configs/experiments/E501.json",
+  "e505_config": "configs/experiments/E505.json",
+  "pilot_methods": ["rbf","random-32-4","random-128-4","random-256-4","random-512-4","random-1024-4",
+    "symmetric-128-4","symmetric-256-4","orthogonal-128-4","orthogonal-256-4","coverage-256-4",
+    "error-256-4","direct-256-4","orthogonal-256-2","orthogonal-256-8","linear-128-4","linear-256-4"],
+  "main_methods": ["rbf","random-256-4","orthogonal-256-4","symmetric-256-4","coverage-256-4",
+    "error-256-4","direct-256-4","orthogonal-256-2","orthogonal-256-8","qat"],
+  "smoke_methods": ["rbf","random-32-4","symmetric-128-4","orthogonal-256-2","coverage-256-4","error-256-4","direct-256-4"],
+  "probe_count": 32,
+  "pilot_steps": 128,
+  "main_steps": 512,
+  "checkpoints": [128, 512, 2048],
+  "forward_budgets": [225, 630, 2520, 10215],
+  "epsilon": 0.000001
+}
