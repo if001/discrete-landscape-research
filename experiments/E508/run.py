@@ -87,11 +87,12 @@ def diagnose(state, surface, batch, count, seed, eps):
     return results, 1 + 3*count
 
 
-def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind, method, limit, directory, clock):
+def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind, method, limit, directory, clock,
+               *, factory=surface_for, schedule=None):
     directory.mkdir(parents=True)
     model, integer, optimizer = legacy.build_arm(method, initial, scales, {}, config, ref)
     mutable = None if integer is None else StudyCodes(integer)
-    surface = surface_for(method, len(mutable.current) if mutable else 0, settings)
+    surface = factory(method, len(mutable.current) if mutable else 0, settings)
     persistent = surface is not None and method != "rbf_reset"
     settings = dict(settings, replay=0 if method in {"rbf_reset", "rbf_no_replay"} else settings["replay"])
     batch_size = config["batch_size"]
@@ -113,6 +114,7 @@ def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind
     steps = forwards = backwards = 0
     overflow = None
     costs = {"proposal": 0., "fit": 0., "replay": 0.}
+    transitions = []
     limits = set(plan["checkpoints"]) | {limit}
     time_points = iter((.25, .5, .75))
     next_time = next(time_points, None)
@@ -151,6 +153,10 @@ def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind
     with gzip.open(directory/"observations.jsonl.gz", "xt", compresslevel=3) as trace:
         for step in range(1, limit + 1):
             start = perf_counter()
+            if schedule is not None and surface is not None:
+                event = schedule(surface, method, step, limit)
+                if event is not None:
+                    transitions.append({"step": step, "seconds": perf_counter()-start, **event})
             batch = dataset["train"][torch.randint(len(dataset["train"]), (batch_size,), generator=batches)]
             if method in REF_METHODS:
                 result = legacy.old.train_step(method, model, integer, optimizer, batch, axis_rng, rng, config)
@@ -201,13 +207,13 @@ def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind
     return {"dataset": kind, "seed": seed, "method": method, "validation": validation,
             "selected": selected, "test": metrics, "costs": costs, "overflow": overflow, "probe_forwards": probe_forwards,
             "forwards": forwards, "backwards": backwards, "checkpoint_sha256": sha256(final.read_bytes()),
-            "damping": surface.damping if surface is not None else None,
+            "damping": surface.damping if surface is not None else None, "transitions": transitions,
             "logical_model_bytes": sum(p.numel()*p.element_size() for p in (model.model if method == "qat" else model).parameters())
             if method in REF_METHODS else sum(p.numel()*p.element_size() for p in integer.codes.values()),
             "optimizer_bytes": legacy.old.optimizer_bytes(optimizer) if optimizer is not None else 0}
 
 
-def offline(plan, settings, path, methods, smoke):
+def offline(plan, settings, path, methods, smoke, *, factory=surface_for, schedule=None):
     raw = path.read_bytes()
     if sha256(raw) != plan["e503_sha256"]:
         raise ValueError("E503 archive checksum mismatch")
@@ -232,10 +238,11 @@ def offline(plan, settings, path, methods, smoke):
         for method in methods:
             if method in REF_METHODS or method=="uniform":
                 continue
-            model = surface_for(method, dim, settings)
+            model = factory(method, dim, settings)
             seen = set()
             for phase in phases:
                 t = perf_counter()
+                event = schedule(model, method, phase["round"], len(phases)) if schedule is not None else None
                 if method == "rbf_reset":
                     model.reset()
                     seen.clear()
@@ -257,11 +264,12 @@ def offline(plan, settings, path, methods, smoke):
                     predictions.append(model.predict_delta(left, axes, right[axes]))
                 rows.append({"condition": key, "method": method, "round": phase["round"], "dimension": dim,
                              "observed": len(seen), "seconds": elapsed, "state_bytes": model.bytes(),
+                             "transition": event,
                              **error_scores(predictions, truth, plan["epsilon"])})
     return rows
 
 
-def main():
+def main(experiment="E508", *, factory=surface_for, schedule=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-root", type=Path, default=ROOT/"runs")
     parser.add_argument("--archive", type=Path)
@@ -272,7 +280,7 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--clock", action="store_true")
     args = parser.parse_args()
-    plan = json.loads((ROOT/"configs/experiments/E508.json").read_text())
+    plan = json.loads((ROOT/f"configs/experiments/{experiment}.json").read_text())
     settings = json.loads((ROOT/plan["e505_config"]).read_text())
     config = json.loads((ROOT/plan["e501_config"]).read_text())
     ref = json.loads((ROOT/config["reference_config"]).read_text())
@@ -280,7 +288,7 @@ def main():
     if args.smoke:
         config.update(seeds=[0], datasets=["D1"])
         plan["probe_count"] = 2
-        methods = ["rbf", "linear", "dct4", "table", "rbf_reset","rbf_no_replay","uniform","qat"]
+        methods = plan.get("smoke_methods", ["rbf", "linear", "dct4", "table", "rbf_reset","rbf_no_replay","uniform","qat"])
     elif args.seeds:
         config["seeds"] = args.seeds
     elif args.pilot:
@@ -289,7 +297,7 @@ def main():
     torch.set_num_threads(ref["cpu_threads"])
     torch.set_float32_matmul_precision("highest")
     now = datetime.now(timezone.utc)
-    directory = args.output_root/"E508"/f"{now:%Y%m%dT%H%M%SZ}_{uuid.uuid4().hex[:8]}"
+    directory = args.output_root/experiment/f"{now:%Y%m%dT%H%M%SZ}_{uuid.uuid4().hex[:8]}"
     directory.mkdir(parents=True)
     meta = {"run_id": directory.name, "status": "running", "started_at": now.isoformat(),
             "commit": subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip(),
@@ -301,7 +309,7 @@ def main():
     start = perf_counter()
     try:
         if args.archive:
-            rows = offline(plan, settings, args.archive, methods, args.smoke)
+            rows = offline(plan, settings, args.archive, methods, args.smoke, factory=factory, schedule=schedule)
         else:
             torch.manual_seed(0)
             scales = legacy.old.DiscreteWeights(legacy.old.Decoder(**ref["model"]), *config["int4_bounds"]).scales
@@ -316,7 +324,7 @@ def main():
                 for kind, method in itertools.product(datasets, methods):
                     arm = directory/kind/f"seed-{seed}"/method
                     row = train_case(plan, settings, ref, config, initial, scales, datasets[kind], seed, kind, method,
-                                     limit, arm, args.clock)
+                                     limit, arm, args.clock, factory=factory, schedule=schedule)
                     write_json(arm/"result.json", row)
                     rows.append(row)
                     print(f"Completed {kind} seed {seed} {method}", flush=True)
