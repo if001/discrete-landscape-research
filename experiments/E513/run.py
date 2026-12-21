@@ -41,12 +41,14 @@ def scoped_metrics(loss, matches, tags):
             "distance":groups,"depth":by_depth,"distance_ge_4":score(distance>=4) if (distance>=4).any() else None}
 
 
-def ngram(training,rows,flags,width,vocab):
+def ngram(training,rows,flags,width,vocab,training_mask=None):
     counts=defaultdict(lambda:np.zeros(vocab))
-    for row in training:
+    for b,row in enumerate(training):
         for i in range(1,len(row)):
-            counts[tuple(row[max(0,i-width):i])][row[i]]+=1
-    marginal=np.bincount(training[:,1:].ravel(),minlength=vocab)+.5
+            if training_mask is None or training_mask[b,i]:
+                counts[tuple(row[max(0,i-width):i])][row[i]]+=1
+    targets=training[:,1:].ravel() if training_mask is None else training[training_mask]
+    marginal=np.bincount(targets,minlength=vocab)+.5
     marginal=marginal/marginal.sum()
     loss=np.empty(rows[:,1:].shape)
     matches=np.zeros(rows[:,1:].shape,dtype=bool)
@@ -134,8 +136,12 @@ def main():
             np.savez_compressed(out/(name+"-data.npz"),**{k+suffix:items[i] for k,items in splits.items()
                                                         for i,suffix in enumerate(("_tokens","_labels"))})
             for width in plan["ngram_contexts"]:
-                controls[name][str(width)]={key:ngram(splits["train"][0],*splits[key],width,vocab)
-                                              for key in ("validation","test")}
+                controls[name][str(width)]={
+                    key: {"all_token_fit":ngram(splits["train"][0],*splits[key],width,vocab),
+                          "dependent_fit":ngram(splits["train"][0],*splits[key],width,vocab,
+                                                splits["train"][1][:,:,0]>0)}
+                    for key in ("validation","test")
+                }
         write_json(out/"short-context.json",controls)
         for seed in config["seeds"]:
             torch.manual_seed(seed)

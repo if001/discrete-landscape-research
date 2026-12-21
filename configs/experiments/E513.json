@@ -4,7 +4,7 @@
   "datasets": ["D3","D4"],
   "data_seed": 51353,
   "pilot_methods": ["fp32","qat","rbf","uniform"],
-  "main_methods": ["fp32","qat","rbf","uniform","linear-128-4"],
+  "main_methods": ["fp32","qat","rbf","uniform","orthogonal-256-8"],
   "checkpoints": [128,512,2048,8192],
   "forward_budgets": [640,2560,10240],
   "probe_count": 32,
