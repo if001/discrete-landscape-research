@@ -1,0 +1,20 @@
+{
+  "e501_config": "configs/experiments/E501.json",
+  "e505_config": "configs/experiments/E505.json",
+  "e503_run": "20261220T141959Z_30c7e427",
+  "e503_sha256": "e0d2bcec7f74669120c08824dd23199edfa6ada38db9c368314e59b2b054cb4c",
+  "seeds": [0,1,2],
+  "pairs_per_class": 24,
+  "code_offset": 4,
+  "ridge": 0.001,
+  "reserve_pairs_per_axis": 0.25,
+  "pilot_methods": ["rbf","existing_pair","centered_pair"],
+  "main_methods": ["rbf","existing_pair","centered_pair"],
+  "smoke_methods": ["rbf","existing_pair","centered_pair"],
+  "probe_count": 32,
+  "pilot_steps": 128,
+  "main_steps": 512,
+  "checkpoints": [128,512],
+  "forward_budgets": [160,640,2560],
+  "epsilon": 0.000001
+}
