@@ -6,6 +6,7 @@
     "error-256-4","direct-256-4","orthogonal-256-2","orthogonal-256-8","linear-128-4","linear-256-4"],
   "main_methods": ["rbf","random-256-4","orthogonal-256-4","symmetric-256-4","coverage-256-4",
     "error-256-4","direct-256-4","orthogonal-256-2","orthogonal-256-8","qat"],
+  "long_methods": ["rbf","random-512-4","orthogonal-256-8"],
   "smoke_methods": ["rbf","random-32-4","symmetric-128-4","orthogonal-256-2","coverage-256-4","error-256-4","direct-256-4"],
   "probe_count": 32,
   "pilot_steps": 128,
