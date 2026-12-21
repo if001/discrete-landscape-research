@@ -123,12 +123,14 @@ def train_case(plan, settings, ref, config, initial, scales, dataset, seed, kind
 
     def assess(state, labels=()):
         nonlocal selected, selected_state, probe_forwards
+        scores = legacy.assess_codes(method, initial, state, scales, {}, config["int4_bounds"],
+                                     dataset["validation"], batch_size)
+        eval_forwards = scores.pop("forwards")
         row = {"step": steps, "forwards": forwards, "backwards": backwards, "forward_tokens": forwards*batch_tokens,
                "presented_tokens": steps*batch_tokens, "elapsed": elapsed, "forward_caps": list(labels),
                "surface_bytes": surface.bytes() if surface is not None else None,
                "examined_axes": len(observed_axes), "changed_axes": len(changed_axes), "changes": changes,
-               **legacy.assess_codes(method, initial, state, scales, {}, config["int4_bounds"],
-                                     dataset["validation"], batch_size)}
+               "validation_forwards": eval_forwards, **scores}
         if validation and validation[-1]["step"] == steps:
             validation[-1]["forward_caps"].extend(labels)
             return
