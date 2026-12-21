@@ -139,13 +139,16 @@ def run_case(plan,settings,ref,config,initial,scales4,data,kind,seed,method,args
             positions=np.concatenate([codes[name].numpy().ravel() for name in integer.names]).astype(np.int16)
             positions-=integer.bounds[0]
         score=legacy.old.metrics(model_for_scores,data["validation"],batch_size)
+        validation_forwards=score.pop("forwards")
         real=np.linspace(-radius,radius,state.levels)[positions]
         entry={"step":step,"levels":state.levels,"forwards":forward,"backwards":backward,
                "elapsed":elapsed,"seen":int((seen>0).sum()),"unique_changed":int((moved>0).sum()),
                "changes":int(moved.sum()),"absolute_displacement_int4_units":float(np.mean(np.abs(real-origin_real))),
                "cumulative_movement_int4_units":float(movement.mean()),
                "endpoint_fraction":float(((positions==0)|(positions==state.levels-1)).mean()),
-               "surface_bytes":surface.bytes() if surface is not None else None,**score}
+               "surface_bytes":surface.bytes() if surface is not None else None,
+               "validation_forwards":validation_forwards,"forward_tokens":forward*batch_size*ref["model"]["context"],
+               **score}
         validation.append(entry)
         if state.levels==schedule[-1] and (selected is None or entry["nll"]<selected["nll"]):
             selected=entry
