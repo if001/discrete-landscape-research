@@ -32,10 +32,12 @@ REF_METHODS = {"fp32", "qat"}
 class StudyCodes(legacy.MutableCodes):
     def refresh(self, surface, updated=()):
         items = surface.changed_rows.union(updated)
+        if hasattr(surface, "paired_axes"):
+            items.update(surface.paired_axes(items))
         if not items:
             return
         indices = np.fromiter(items, dtype=np.intp)
-        rows = surface.rows(indices)
+        rows = surface.context_rows(indices, self.current) if hasattr(surface, "context_rows") else surface.rows(indices)
         argmin = rows.argmin(axis=1)
         self.best_gain[indices] = rows[np.arange(len(indices)), argmin] - rows[np.arange(len(indices)),
                                                                                self.current[indices]]
