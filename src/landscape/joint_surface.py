@@ -143,9 +143,16 @@ class JointSurface:
         base, axes, codes = observation.base, observation.axes, observation.codes
         if not len(axes) or np.array_equal(base[axes], codes):
             return observation.delta
-        prediction, norm, pairs, changes, modes = self._components(base, axes, codes)
+        components = self._components(base, axes, codes)
+        prediction, norm = components[:2]
         residual = observation.delta - prediction
         amount = self.rate * residual / (max(norm, 0.) + self.damping)
+        self._apply_update(observation, components, amount)
+        return residual
+
+    def _apply_update(self, observation, components, amount):
+        base, axes, codes = observation.base, observation.axes, observation.codes
+        _, _, pairs, changes, modes = components
         old = base[axes]
         if self.additive == "rbf":
             self.values[axes] += amount * (self.kernel[codes] - self.kernel[old])
@@ -163,7 +170,6 @@ class JointSurface:
             candidate[axes] = codes
             for point, coefficient in ((base, -amount), (candidate, amount)):
                 self._append_center(point, coefficient * self.coupling)
-        return residual
 
     def _append_center(self, point, coefficient):
         matches = np.flatnonzero(np.all(self.centers == point, axis=1))
