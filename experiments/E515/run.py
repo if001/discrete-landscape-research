@@ -63,6 +63,7 @@ def collect(state, sequences, config, budget, regime, rng):
     probe_batch = sequences[validation_idx] if regime == "minibatch" else fixed
     available = np.setdiff1d(available, validation_idx)
     rounds = []
+    batch_indices = []
     forwards = 0
     for round_index in range(config["rounds"]):
         widths = (1, min(8, dimension), min(32, dimension))
@@ -72,10 +73,9 @@ def collect(state, sequences, config, budget, regime, rng):
         forwards += len(hold) + 1
         observed = []
         for _ in range(budget // (config["rounds"] * 4)):
-            if regime == "minibatch":
-                batch = sequences[rng.choice(available, train_count, replace=False)]
-            else:
-                batch = fixed
+            indices = rng.choice(available, train_count, replace=False) if regime == "minibatch" else train_idx
+            batch_indices.append(indices)
+            batch = sequences[indices]
             proposals = []
             for count in (2, 4, 8, 16):
                 proposal = move(base, rng, count)
@@ -89,7 +89,7 @@ def collect(state, sequences, config, budget, regime, rng):
         base = base.copy()
         base[next_axes] = next_codes
     state.set(relevant, state.current[relevant])
-    return rounds, forwards, relevant, train_idx, validation_idx
+    return rounds, forwards, relevant, train_idx, validation_idx, np.stack(batch_indices)
 
 
 def predict(field, records):
@@ -193,8 +193,11 @@ def live(config, integer, sequences, validation, steps, seed, checkpoint_dir):
         relevant = np.arange(len(state.current))
         baseline = state.current.copy()
         rng = np.random.default_rng(seed + 51590)
+        calibration = np.random.default_rng(seed + 51590)
+        first_pool = [move(baseline, calibration, 128) for _ in range(8)]
+        width = float(np.median([np.linalg.norm(codes - baseline[axes]) / 7.5 for axes, codes in first_pool]))
         history, forwards = [], 0
-        field = MultiScaleField(len(relevant), () if method == "additive" else (4.,),
+        field = MultiScaleField(len(relevant), () if method == "additive" else (width,),
                                config["all_state_budget"], rate=config["rate"], damping_ratio=config["damping_ratio"])
         field.activate(range(len(field.widths)))
         start = perf_counter()
@@ -219,13 +222,13 @@ def live(config, integer, sequences, validation, steps, seed, checkpoint_dir):
                     "rng": rng.bit_generator.state, "forwards": forwards}, checkpoint_dir / f"{method}.pt")
         progress = {"method": method, "steps": steps, "forwards": forwards, "state_bytes": field.bytes(),
                     "seconds": elapsed, "accepted": sum(r["accepted"] for r in history), "history": history,
-                    "validation": scores}
+                    "validation": scores, "widths": field.widths}
         results.append(progress)
         state.set(relevant, baseline, accepted=True)
     return results
 
 
-def pack_rounds(rounds, axes, train_idx, validation_idx, path):
+def pack_rounds(rounds, axes, train_idx, validation_idx, batch_indices, path):
     rows = {key: [] for key in ("base", "round", "held", "axes", "codes", "offsets", "delta")}
     rows["offsets"].append(0)
     for r, groups in enumerate(rounds):
@@ -238,7 +241,8 @@ def pack_rounds(rounds, axes, train_idx, validation_idx, path):
                 rows["codes"].extend(obs.codes)
                 rows["offsets"].append(len(rows["axes"]))
                 rows["delta"].append(obs.delta)
-    np.savez_compressed(path, mapping=axes, train_indices=train_idx, validation_indices=validation_idx, **rows)
+    np.savez_compressed(path, mapping=axes, train_indices=train_idx, validation_indices=validation_idx,
+                        observed_batch_indices=batch_indices, **rows)
 
 
 def main():
@@ -277,8 +281,9 @@ def main():
             data = datasets[name]["train"]
             for budget, regime in itertools.product(budgets, ("fixed", "minibatch")):
                 rng = np.random.default_rng([seed, int(name[-1]), budget])
-                records, forwards, axes, train_idx, validation_idx = collect(legacy.MutableCodes(integer), data, config, budget, regime, rng)
-                pack_rounds(records, axes, train_idx, validation_idx, out / f"{name}-s{seed}-{budget}-{regime}.npz")
+                records, forwards, axes, train_idx, validation_idx, batches = collect(
+                    legacy.MutableCodes(integer), data, config, budget, regime, rng)
+                pack_rounds(records, axes, train_idx, validation_idx, batches, out / f"{name}-s{seed}-{budget}-{regime}.npz")
                 rows.extend(offline(config, records, budget, {"seed": seed, "dataset": name, "regime": regime,
                                                                "diagnostic_forwards": forwards}))
                 print(f"Completed {name} seed {seed} {budget} {regime}", flush=True)
