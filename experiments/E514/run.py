@@ -78,7 +78,7 @@ def field(method, dim, plan, rng, width, *, oracle=None, blocks=None):
     return JointSurface(dim, **kwargs)
 
 
-def synthetic_panel(dim, rng, held_count, max_observations, regime):
+def synthetic_panel(dim, rng, held_count, max_observations, regime, upper=False):
     choices = np.arange(16, dtype=np.int8) if dim not in (4, 6) else np.array([2, 8, 13], np.int8)
     grid = None
     if dim <= 6:
@@ -122,6 +122,8 @@ def synthetic_panel(dim, rng, held_count, max_observations, regime):
         available = np.array([row for row in ordered if row.tobytes() not in reserved])
         train_count = min(max_observations, len(available) - held_count)
         seen, held = available[:train_count], available[train_count:]
+        if upper:
+            seen, held = np.concatenate((seen, held[held_count:])), held[:held_count]
     else:
         rows = []
         while len(rows) < max_observations + held_count:
@@ -188,16 +190,27 @@ def evaluate(plan, panel, summary, identity, methods, budgets, projection_seed, 
 
 
 def run_synthetic(args, plan, out, summary):
+    upper = args.source == "synthetic-upper"
     dimensions = [2, 16] if args.smoke else plan["synthetic_dimensions"]
+    if upper:
+        dimensions = [dim for dim in dimensions if dim <= 6]
     budgets = [8] if args.smoke else plan["budgets"]
     regimes = ["additive", "strong"] if args.smoke else ["additive", "weak", "strong", "nonlinear"]
     methods = ["rbf", "pair", "joint", "mode8", "oracle"] if args.smoke else plan["methods"] + ["oracle"]
+    if upper:
+        methods = ["rbf", "pair", "joint", "mode8", "oracle"]
+    panels = out / "panels"
+    panels.mkdir()
     for seed, dim, regime in itertools.product(args.seeds, dimensions, regimes):
         count = 8 if args.smoke else 64 if dim <= 6 else max(budgets)
         panel = synthetic_panel(dim, np.random.default_rng([seed, dim, regimes.index(regime)]),
-                                16 if args.smoke else plan["held_out_points"], count, regime)
-        evaluate(plan, panel, summary, {"seed": seed, "dimension": dim, "regime": regime, "source": "synthetic"},
-                 methods, budgets, seed + 1001)
+                                16 if args.smoke else plan["held_out_points"], count, regime, upper=upper)
+        base, seen, observed, held, expected, quartets, values, latent = panel
+        np.savez_compressed(panels / f"s{seed}-d{dim}-{regime}.npz", base=base, seen=seen, observed_delta=observed,
+                            held=held, held_delta=expected, quartets=quartets, quartet_nll=values,
+                            oracle_directions=latent)
+        evaluate(plan, panel, summary, {"seed": seed, "dimension": dim, "regime": regime, "source": args.source},
+                 methods, [len(seen)] if upper else budgets, seed + 1001)
         write_json(out / "summary.json", summary)
         print(f"Completed synthetic {seed} {dim} {regime}", flush=True)
 
@@ -208,18 +221,21 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--seeds", type=int, nargs="+")
-    parser.add_argument("--source", choices=["synthetic", "contexts", "live"], default="synthetic")
+    parser.add_argument("--source", choices=["synthetic", "synthetic-upper", "contexts", "live", "interactions"], default="synthetic")
     parser.add_argument("--datasets", choices=["D1", "D2"], nargs="+", default=["D1", "D2"])
     parser.add_argument("--stages", choices=[0, 512, 2048], type=int, nargs="+", default=[0, 512, 2048])
     parser.add_argument("--dimensions", choices=[4, 8, 16, 64, 256, 69632], type=int, nargs="+")
     parser.add_argument("--context-archive", type=Path)
     parser.add_argument("--checkpoint-archive", type=Path)
+    parser.add_argument("--interaction-archive", type=Path)
     parser.add_argument("--output-root", type=Path, default=ROOT / "runs")
     args = parser.parse_args()
     if args.source == "contexts" and not args.context_archive:
         parser.error("--source contexts requires --context-archive")
     if args.source == "live" and not (args.pilot or args.smoke or args.checkpoint_archive):
         parser.error("--source live requires --checkpoint-archive for confirmation")
+    if args.source == "interactions" and not (args.checkpoint_archive and args.interaction_archive):
+        parser.error("--source interactions requires checkpoint and interaction archives")
     plan = json.loads((ROOT / "configs/experiments/E514.json").read_text())
     args.seeds = args.seeds or ([plan["pilot_seed"]] if args.smoke or args.pilot else plan["seeds"])
     now = datetime.now(timezone.utc)
@@ -233,7 +249,7 @@ def main():
     write_json(out / "metadata.json", meta)
     summary = []
     try:
-        if args.source == "synthetic":
+        if args.source.startswith("synthetic"):
             run_synthetic(args, plan, out, summary)
         else:
             from experiments.E514.live import run_live

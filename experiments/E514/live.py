@@ -168,6 +168,71 @@ def model_panel(state, batch, dim, rng, plan, smoke):
     return (base, seen, observed, held, expected, quartets, quartet_labels, None), relevant, group_names, [block for block in blocks if len(block)], anchor
 
 
+def replay_interactions(args, plan, out, summary, ref, learning, scales):
+    if digest(args.interaction_archive) != plan["e511_sha256"]:
+        raise ValueError("E511 interaction archive SHA-256 mismatch")
+    if digest(args.checkpoint_archive) != plan["e508_sha256"]:
+        raise ValueError("E508 checkpoint archive SHA-256 mismatch")
+    with zipfile.ZipFile(args.interaction_archive) as archive:
+        records = json.loads(archive.read(plan["e511_run"] + "/interactions.json"))
+    cases = {}
+    for row in records:
+        key = row["dataset"], row["seed"], row["stage"]
+        cases.setdefault(key, []).append(row)
+    for (dataset, seed, stage), rows in cases.items():
+        torch.manual_seed(seed)
+        reference = legacy.old.Decoder(**ref["model"])
+        step = {"initial": 0, "middle": 512, "late": 2048}[stage]
+        if step:
+            with zipfile.ZipFile(args.checkpoint_archive) as archive:
+                codes, prefix, sha = read_codes(archive, step, dataset, seed)
+            integer = IntegerState(reference, codes, scales, learning["int4_bounds"])
+        else:
+            _, integer, _ = legacy.build_arm("rbf", reference, scales, {}, learning, ref)
+            prefix, sha = None, None
+        base = legacy.MutableCodes(integer).current.astype(np.int8)
+        rng = np.random.default_rng([514, seed, step, int(dataset[-1])])
+        disclosed = {}
+        reserved = []
+        hidden_keys = set()
+        for index, row in enumerate(rng.permutation(rows)):
+            axes = np.asarray(row["pair"], dtype=np.intp)
+            codes = np.asarray(row["new"], dtype=np.int8)
+            if not np.array_equal(base[axes], row["old"]):
+                raise ValueError("E511 saved old codes differ from the recovered checkpoint")
+            deltas = np.asarray([row["loss_i"], row["loss_j"], row["loss_both"]]) - row["anchor"]
+            quartet = []
+            for indices, values in ((axes[:1], codes[:1]), (axes[1:], codes[1:]), (axes, codes)):
+                quartet.append(tuple(zip(map(int, indices), map(int, values), strict=True)))
+            if index < 24:
+                reserved.append((quartet, row["interaction"]))
+                hidden_keys.update(quartet)
+            else:
+                disclosed.update(zip(quartet, deltas, strict=True))
+        shared = set(disclosed) & hidden_keys
+        for key in shared:
+            del disclosed[key]
+
+        def estimate(model, move):
+            indices, values = zip(*move, strict=True)
+            return model.predict_delta(base, np.asarray(indices), np.asarray(values, dtype=np.int8))
+
+        for method in ("rbf", "pair", "joint", "mode8"):
+            model = field(method, len(base), plan, np.random.default_rng(seed + 1001), 4 / 7.5)
+            for move, delta in disclosed.items():
+                indices, values = zip(*move, strict=True)
+                model.update(Observation(base, np.asarray(indices), np.asarray(values, dtype=np.int8), float(delta)))
+            predicted = np.array([estimate(model, moves[2]) - estimate(model, moves[0]) - estimate(model, moves[1])
+                                  for moves, _ in reserved])
+            true = np.asarray([label for _, label in reserved])
+            summary.append({"source": "E511", "dataset": dataset, "seed": seed, "step": step, "method": method,
+                            "checkpoint_member": prefix, "checkpoint_sha256": sha, "observations": len(disclosed),
+                            "n_reserved": len(reserved), "diagnostic_forwards": 0, "state_bytes": model.bytes(),
+                            "removed_repeated_states": len(shared), **metrics(predicted, true)})
+        write_json(out / "summary.json", summary)
+        print(f"Completed E511 replay {dataset} seed {seed} {stage}", flush=True)
+
+
 def run_live(args, plan, out, summary):
     root = Path(__file__).resolve().parents[2]
     ref = json.loads((root / plan["reference"]).read_text())
@@ -179,6 +244,9 @@ def run_live(args, plan, out, summary):
         return
     torch.manual_seed(0)
     scales = legacy.old.DiscreteWeights(legacy.old.Decoder(**ref["model"]), *learning["int4_bounds"]).scales
+    if args.source == "interactions":
+        replay_interactions(args, plan, out, summary, ref, learning, scales)
+        return
     datasets = {name: datasets_for(name, learning, ref) for name in args.datasets}
     panel_dir = out / "panels"
     panel_dir.mkdir()
