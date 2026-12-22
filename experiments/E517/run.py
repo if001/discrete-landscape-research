@@ -42,13 +42,15 @@ def grid_case(config, field_plan, seed, dim, regime, smoke, pilot):
     reserve = lookup[1 + config["initial_observations"]:]
     base = grid[anchor]
     rows = []
+    temperature_scale = None
     for method in ("rbf", "joint", "mode8"):
         surface = field(method, dim, field_plan, np.random.default_rng(seed + 113), 1.)
         for i in train:
             surface.update(difference(base, grid[i], energies[i] - energies[anchor]))
         predicted = predictions(surface, base, grid)
         estimate, actual = predicted[reserve], energies[reserve] - energies[anchor]
-        temperature_scale = temperature(predicted, 1.)
+        if temperature_scale is None:
+            temperature_scale = temperature(predicted, 1.)
         distribution = distribution_metrics(predicted, energies, temperature_scale)
         rows.append({"diagnostic": "distribution", "field": method, "seed": seed, "dimension": dim, "regime": regime,
                      "observations": len(train), "state_bytes": surface.bytes(), **distribution,
