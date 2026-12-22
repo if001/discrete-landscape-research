@@ -1,0 +1,19 @@
+{
+  "reference": "configs/experiments/E000.json",
+  "learning": "configs/experiments/E501.json",
+  "surface": "configs/experiments/E505.json",
+  "data_seed": 51353,
+  "pilot_seed": 519,
+  "seeds": [0, 1, 2],
+  "datasets": ["D3", "D4"],
+  "probe_count": 32,
+  "epsilon": 0.000001,
+  "checkpoints": [128, 512, 2048, 8192],
+  "forward_budgets": [2520, 10215],
+  "pool_size": 32,
+  "joint_width": 4.0,
+  "state_budget": 8388608,
+  "ngram_contexts": [1, 2, 4],
+  "reference_methods": ["rbf", "orthogonal-256-8", "qat", "fp32"],
+  "group_methods": ["pooled-scalar-widths", "pooled-group-widths"]
+}
