@@ -6,10 +6,26 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from landscape.field_observations import MultiScaleField
-from landscape.joint_surface import Observation
+from landscape.joint_surface import JointSurface, Observation
 
 
 class MultiScaleTests(unittest.TestCase):
+    def test_fixed_group_ratios_preserve_linear_updates(self):
+        single = JointSurface(4)
+        groups = [JointSurface(4), JointSurface(4)]
+        weights = np.asarray([.25, .75])
+        base = np.array([3, 5, 7, 9], np.int8)
+        for axis, labels in enumerate(([.2, .3], [-.2, .3], [.1, -.1], [-.4, .6])):
+            axes = np.array([axis])
+            codes = np.array([base[axis] + 1], np.int8)
+            single.update(Observation(base, axes, codes, weights @ labels))
+            for group, delta in zip(groups, labels, strict=True):
+                group.update(Observation(base, axes, codes, delta))
+        axes = np.arange(4)
+        codes = base + 1
+        self.assertAlmostEqual(single.predict_delta(base, axes, codes),
+                               weights @ [g.predict_delta(base, axes, codes) for g in groups], places=7)
+
     def test_concurrent_components_share_one_correction(self):
         field = MultiScaleField(4, (.4, 1.2), 64 * 1024, rate=.35, damping_ratio=.05)
         field.activate([0])

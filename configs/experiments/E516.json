@@ -1,0 +1,16 @@
+{
+  "reference": "configs/experiments/E000.json",
+  "learning": "configs/experiments/E501.json",
+  "seeds": [0, 1, 2],
+  "datasets": ["D1", "D2", "D3", "D4"],
+  "pilot_seed": 516,
+  "directions": ["uniform128", "uniform512", "orthogonal256", "mode256", "mixed256"],
+  "direction_candidates": [4, 8],
+  "direction_steps": 128,
+  "target_axes": 64,
+  "group_observations": 128,
+  "group_probes": 48,
+  "partial_candidates": [16, 64],
+  "time_budget_seconds": 0.12,
+  "tolerance_nll": 0.00001
+}
