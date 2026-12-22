@@ -108,7 +108,10 @@ def run(args, plan, ref, learning, settings, methods, seeds, out):
             write_json(out / "fixed-diagnostics.json", fixed_diagnosis)
             for method in methods:
                 directory = out / kind / f"seed-{seed}" / method
-                row = train_case(plan, settings, ref, learning, initial, scales, tensors, seed, kind, method, args.steps,
+                case_plan = plan
+                if method in ("fp32", "qat"):
+                    case_plan = plan | {"checkpoints": [*plan["checkpoints"], *plan["reference_checkpoints"]]}
+                row = train_case(case_plan, settings, ref, learning, initial, scales, tensors, seed, kind, method, args.steps,
                                  directory, False, factory=factory, stepper=stepper)
                 state = torch.load(directory / "selected.pt", weights_only=True)
                 model = copy.deepcopy(initial)

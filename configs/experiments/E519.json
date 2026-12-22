@@ -9,6 +9,7 @@
   "probe_count": 32,
   "epsilon": 0.000001,
   "checkpoints": [128, 512, 2048, 8192],
+  "reference_checkpoints": [640],
   "forward_budgets": [2520, 10215],
   "pool_size": 32,
   "joint_width": 4.0,
