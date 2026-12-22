@@ -99,6 +99,7 @@ def sampled_panel(base, eligible, rng, observations, count, pair_count):
         count = min(count, 16)
     training_axes = eligible[:-max(1, len(eligible)//8)]
     unseen_axes = eligible[len(training_axes):]
+    unseen_count = min(count, 5**min(len(unseen_axes), 3) - 1)
     seen_width = min(64, len(training_axes))
     occupied = {base.tobytes()}
 
@@ -133,8 +134,8 @@ def sampled_panel(base, eligible, rng, observations, count, pair_count):
         "single": distinct(lambda: candidate(rng, base, training_axes, 1, [-4, -2, 2, 4]), min(count, len(training_axes))),
         "multi": distinct(lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), [-4, -2, 2, 4]), count),
         "outside_direction": distinct(lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), [-7, -5, 5, 7]), count),
-        "new_axes": distinct(lambda: candidate(rng, base, unseen_axes, min(4, len(unseen_axes)), [-7, -5, -4, -2, 2, 4, 5, 7]),
-                             min(count, len(unseen_axes) + 1) if len(unseen_axes) == 1 else count),
+        "new_axes": distinct(lambda: candidate(rng, base, unseen_axes, rng.integers(1, min(4, len(unseen_axes)) + 1),
+                                               [-7, -5, -4, -2, 2, 4, 5, 7]), unseen_count),
     }
     training_offsets = [-6, -4, -3, -2, -1, 1, 2, 3, 4, 6]
     seen = distinct(lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), training_offsets), observations)
