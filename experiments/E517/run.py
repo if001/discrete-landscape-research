@@ -36,6 +36,8 @@ def grid_case(config, field_plan, seed, dim, regime, smoke, pilot):
     optimum = rng.choice(choices, dim)
     latent = directions(dim, min(dim, 4), rng)
     energies = artificial_energy(grid, optimum, latent, regime)
+    grid_min = float(energies.min())
+    grid_range = float(energies.max() - grid_min)
     lookup = rng.permutation(len(grid))
     anchor = lookup[0]
     train = lookup[1:1 + config["initial_observations"]]
@@ -62,9 +64,10 @@ def grid_case(config, field_plan, seed, dim, regime, smoke, pilot):
                 selected = choose(predicted[pool], query, policy, np.random.default_rng(seed + 437), factor,
                                   config["exploration_fraction"])
                 measured = energies[pool[selected]]
+                best = float(measured.min())
                 rows.append({"diagnostic": "query", "field": method, "seed": seed, "dimension": dim, "regime": regime,
                              "policy": policy, "factor": factor, "pool": len(pool), "queries": query,
-                             "best_loss": float(measured.min()),
+                             "best_loss": best, "normalized_grid_regret": (best - grid_min) / grid_range if grid_range else 0.,
                              "within_pool_regret": float(measured.min() - energies[pool].min()),
                              "state_bytes": surface.bytes(), "selected_indices": pool[selected].tolist()})
     return rows
