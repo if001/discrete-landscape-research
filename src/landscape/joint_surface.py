@@ -38,11 +38,11 @@ class JointSurface:
 
     def __init__(self, size, *, additive="rbf", pairs=(), projection=None, projection_width=None,
                  projection_centers=8, joint_width=None, center_limit=512, max_bytes=None,
-                 rate=.35, damping=.05, coupling=1.):
+                 rate=.35, damping=.05, coupling=1., additive_width=12.):
         self.size = size
         self.rate, self.damping, self.coupling = rate, damping, coupling
         coordinates = np.arange(16, dtype=np.float32)
-        self.kernel = np.exp(-((coordinates[:, None] - coordinates)**2) / (2 * 12.**2))
+        self.kernel = np.exp(-((coordinates[:, None] - coordinates)**2) / (2 * additive_width**2))
         self.additive = additive
         self.linear = basis_for("linear", 16)[:, 0]
         self.values = np.zeros((size, {"rbf": 16, "linear": 1, "none": 0}[additive]), np.float32)
