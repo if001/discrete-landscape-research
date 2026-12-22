@@ -1,0 +1,15 @@
+{
+  "reference": "configs/experiments/E000.json",
+  "learning": "configs/experiments/E501.json",
+  "seeds": [0, 1, 2],
+  "pilot_seed": 514,
+  "synthetic_dimensions": [2, 3, 4, 6, 16, 64, 256],
+  "model_dimensions": [4, 8, 16, 64, 256, 69632],
+  "budgets": [8, 16, 32, 64, 128, 256, 512],
+  "probe_size": 8,
+  "held_out_points": 128,
+  "state_budgets": {"partial": 262144, "all": 8388608},
+  "methods": ["linear", "rbf", "pair", "joint-only", "joint", "mode8", "mode32", "mode64", "mode-rbf8"],
+  "e503_archive": "E503-20261220T141959Z_30c7e427.zip",
+  "e503_sha256": "e0d2bcec7f74669120c08824dd23199edfa6ada38db9c368314e59b2b054cb4c"
+}
