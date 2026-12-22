@@ -13,6 +13,7 @@ import torch
 
 from experiments.E505 import run as legacy
 from experiments.E514.run import difference, evaluate, field, metrics, predictions, write_json
+from landscape.joint_surface import Observation
 from landscape.learning import IntegerState, datasets_for
 
 
