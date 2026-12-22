@@ -104,7 +104,7 @@ def sampled_panel(base, eligible, rng, observations, count, pair_count):
     seen_width = min(64, len(training_axes))
     occupied = {base.tobytes()}
 
-    def distinct(draw, n):
+    def distinct(draw, n, *, require_count=True):
         rows = []
         for _ in range(1000 * n):
             row = draw()
@@ -113,7 +113,9 @@ def sampled_panel(base, eligible, rng, observations, count, pair_count):
                 rows.append(row)
                 if len(rows) == n:
                     return np.stack(rows)
-        raise ValueError(f"Could not reserve {n} distinct states in a {dim}-axis panel")
+        if require_count or not rows:
+            raise ValueError(f"Could not reserve {n} distinct states in a {dim}-axis panel")
+        return np.stack(rows)
 
     quartets = []
     for _ in range(pair_count):
@@ -132,11 +134,15 @@ def sampled_panel(base, eligible, rng, observations, count, pair_count):
                 break
 
     groups = {
-        "single": distinct(lambda: candidate(rng, base, training_axes, 1, [-4, -2, 2, 4]), min(count, len(training_axes))),
-        "multi": distinct(lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), [-4, -2, 2, 4]), count),
-        "outside_direction": distinct(lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), [-7, -5, 5, 7]), count),
+        "single": distinct(lambda: candidate(rng, base, training_axes, 1, [-4, -2, 2, 4]),
+                           min(count, len(training_axes)), require_count=False),
+        "multi": distinct(lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), [-4, -2, 2, 4]),
+                          count, require_count=False),
+        "outside_direction": distinct(
+            lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), [-7, -5, 5, 7]),
+            count, require_count=False),
         "new_axes": distinct(lambda: candidate(rng, base, unseen_axes, rng.integers(1, min(4, len(unseen_axes)) + 1),
-                                               [-7, -5, -4, -2, 2, 4, 5, 7]), unseen_count),
+                                               [-7, -5, -4, -2, 2, 4, 5, 7]), unseen_count, require_count=False),
     }
     training_offsets = [-6, -4, -3, -2, -1, 1, 2, 3, 4, 6]
     seen = distinct(lambda: candidate(rng, base, training_axes, rng.integers(2, seen_width + 1), training_offsets), observations)
