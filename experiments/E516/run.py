@@ -260,7 +260,7 @@ def group_panel(integer, data, tags, kind, config, learning, seed, smoke, equal,
         hold_batch = probe if variable else train
     anchor, weights = score(hold_batch, None)
     forwards += 1
-    hold_values = np.row_stack([score(hold_batch, cand)[0] - anchor for cand in hold])
+    hold_values = np.stack([score(hold_batch, cand)[0] - anchor for cand in hold])
     forwards += len(hold)
     truth = hold_values @ weights
     out = []
@@ -269,8 +269,9 @@ def group_panel(integer, data, tags, kind, config, learning, seed, smoke, equal,
         separate = np.column_stack([np.asarray([field.predict_delta(base, *cand) for cand in hold]) for field in group_fields])
         combined = separate @ weights if len(group_fields) == 2 else separate[:, 0]
         predictions[name] = combined
+        group_prediction = separate if grouped else combined[:, None]
         entry = {"method": name, "state_bytes": sum(f.bytes() for f in group_fields),
-                 "group_mae": np.mean(np.abs(separate - hold_values), axis=0).tolist() if grouped else None,
+                 "group_mae": np.mean(np.abs(group_prediction - hold_values), axis=0).tolist(),
                  **metrics(combined, truth)}
         out.append(entry)
     if equal:
