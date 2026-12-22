@@ -96,10 +96,13 @@ def synthetic_panel(dim, rng, held_count, max_observations, regime):
         return np.mean(relative**2, axis=1) + coupling * np.mean(interaction, axis=1)
 
     anchor = rng.choice(choices, dim)
-    held_count = min(held_count, len(grid)//2 if grid is not None else held_count)
+    quartet_count = min(16, max(1, held_count // 4))
+    if grid is not None:
+        held_count = min(held_count, max(8, len(grid) - max_observations - 5))
+        quartet_count = min(quartet_count, max(1, (len(grid) - 1 - max_observations - held_count) // 4))
     quartets = []
     reserved = {anchor.tobytes()}
-    for _ in range(min(16, held_count // 4)):
+    for _ in range(quartet_count):
         for attempt in range(100):
             center = rng.choice(choices, dim)
             axes = rng.choice(dim, 2, replace=False)
@@ -163,6 +166,8 @@ def evaluate(plan, panel, summary, identity, methods, budgets, projection_seed, 
     # Width uses only disclosed observation coordinates. Reuse one width for all methods.
     width = max(float(np.median(np.linalg.norm(seen[:min(8, len(seen))].astype(float) - base, axis=1)) / 7.5), .1)
     budgets = sorted(set(budget for budget in budgets if budget <= len(seen)))
+    if not budgets:
+        raise ValueError("No observation budget fits the panel")
     for method in methods:
         model = field(method, dim, plan, np.random.default_rng(projection_seed), width, oracle=oracle, blocks=blocks)
         start = perf_counter()
