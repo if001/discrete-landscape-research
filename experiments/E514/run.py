@@ -139,17 +139,25 @@ def predictions(surface, base, points):
     return np.asarray([surface.predict_delta(row.base, row.axes, row.codes) for row in records])
 
 
-def score_panel(surface, base, held, held_delta, quartets, quartet_labels):
+def score_panel(surface, base, held, held_delta, quartets, quartet_labels, groups):
     predicted = predictions(surface, base, held)
     interactions = []
+    new_base_prediction = []
     for origin, left, right, both in quartets:
         pred = predictions(surface, origin, [left, right, both])
         interactions.append(pred[2] - pred[0] - pred[1])
+        new_base_prediction.extend(pred)
+    new_base_actual = (quartet_labels[:, 1:] - quartet_labels[:, :1]).reshape(-1)
     actual = quartet_labels[:, 3] - quartet_labels[:, 1] - quartet_labels[:, 2] + quartet_labels[:, 0]
-    return {**metrics(predicted, held_delta), "interaction_mae": float(np.mean(np.abs(interactions - actual)))}
+    result = {**metrics(predicted, held_delta), "interaction_mae": float(np.mean(np.abs(interactions - actual))),
+              "new_base_mae": float(np.mean(np.abs(np.asarray(new_base_prediction) - new_base_actual)))}
+    if groups is not None:
+        result["group_scores"] = {str(group): metrics(predicted[groups == group], held_delta[groups == group])
+                                  for group in np.unique(groups)}
+    return result
 
 
-def evaluate(plan, panel, summary, identity, methods, budgets, projection_seed, blocks=None):
+def evaluate(plan, panel, summary, identity, methods, budgets, projection_seed, blocks=None, groups=None):
     base, seen, labels, held, held_delta, quartets, quartet_labels, oracle = panel
     dim = len(base)
     # Width uses only disclosed observation coordinates. Reuse one width for all methods.
@@ -159,13 +167,13 @@ def evaluate(plan, panel, summary, identity, methods, budgets, projection_seed, 
         model = field(method, dim, plan, np.random.default_rng(projection_seed), width, oracle=oracle, blocks=blocks)
         start = perf_counter()
         update_time = 0.
-        for i, (point, measured) in enumerate(zip(seen[:max(budgets)], labels, strict=False), 1):
+        for i, (point, measured) in enumerate(zip(seen[:max(budgets)], labels[:max(budgets)], strict=True), 1):
             t = perf_counter()
             model.update(difference(base, point, measured))
             update_time += perf_counter() - t
             if i in budgets:
                 t = perf_counter()
-                scores = score_panel(model, base, held, held_delta, quartets, quartet_labels)
+                scores = score_panel(model, base, held, held_delta, quartets, quartet_labels, groups)
                 summary.append({**identity, "method": method, "observations": i, "width": width,
                                 "state_bytes": model.bytes(), "centers": len(model.centers),
                                 "held_out": len(held), "interaction_checks": len(quartets),
@@ -195,21 +203,37 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--seeds", type=int, nargs="+")
+    parser.add_argument("--source", choices=["synthetic", "contexts", "live"], default="synthetic")
+    parser.add_argument("--datasets", choices=["D1", "D2"], nargs="+", default=["D1", "D2"])
+    parser.add_argument("--stages", choices=[0, 512, 2048], type=int, nargs="+", default=[0, 512, 2048])
+    parser.add_argument("--dimensions", choices=[4, 8, 16, 64, 256, 69632], type=int, nargs="+")
+    parser.add_argument("--context-archive", type=Path)
+    parser.add_argument("--checkpoint-archive", type=Path)
     parser.add_argument("--output-root", type=Path, default=ROOT / "runs")
     args = parser.parse_args()
+    if args.source == "contexts" and not args.context_archive:
+        parser.error("--source contexts requires --context-archive")
+    if args.source == "live" and not (args.pilot or args.smoke or args.checkpoint_archive):
+        parser.error("--source live requires --checkpoint-archive for confirmation")
     plan = json.loads((ROOT / "configs/experiments/E514.json").read_text())
     args.seeds = args.seeds or ([plan["pilot_seed"]] if args.smoke or args.pilot else plan["seeds"])
     now = datetime.now(timezone.utc)
     out = args.output_root / "E514" / f"{now:%Y%m%dT%H%M%SZ}_{uuid.uuid4().hex[:8]}"
     out.mkdir(parents=True)
-    write_json(out / "config.json", {"plan": plan, "seeds": args.seeds, "smoke": args.smoke, "pilot": args.pilot})
+    write_json(out / "config.json", {"plan": plan, "arguments": vars(args) | {
+        key: str(value) for key, value in vars(args).items() if isinstance(value, Path)}})
     meta = {"status": "running", "started_at": now.isoformat(), "device": args.device, "numpy": np.__version__,
             "platform": platform.platform(),
             "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()}
     write_json(out / "metadata.json", meta)
     summary = []
     try:
-        run_synthetic(args, plan, out, summary)
+        if args.source == "synthetic":
+            run_synthetic(args, plan, out, summary)
+        else:
+            from experiments.E514.live import run_live
+
+            run_live(args, plan, out, summary)
         meta["status"] = "completed"
     except BaseException as error:
         meta.update(status="failed", error=repr(error))

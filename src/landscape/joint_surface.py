@@ -58,11 +58,16 @@ class JointSurface:
         self.joint_width = joint_width
         self.centers = np.empty((0, size), np.int8)
         self.weights = np.empty(0, np.float64)
+        self.cached_base = np.empty(0, np.int8)
+        self.cached_squared = np.empty(0, np.int64)
+        self.cached_projection = np.empty(0, np.float32)
         self.center_limit = center_limit
         if max_bytes is not None:
-            if self.bytes() > max_bytes:
+            cache_bytes = size + 4 * self.projection.shape[1] if joint_width is not None or self.projection.size else 0
+            remaining = max_bytes - self.bytes() - cache_bytes
+            if remaining < 0:
                 raise ValueError("Fixed field state exceeds the logical state budget")
-            self.center_limit = min(center_limit, (max_bytes - self.bytes()) // (size + 8))
+            self.center_limit = min(center_limit, remaining // (size + 16))
         if joint_width is not None and self.center_limit < 2:
             raise ValueError("The joint kernel requires room for at least two centers")
 
@@ -71,10 +76,20 @@ class JointSurface:
             return coordinates[:, None]**2
         return np.exp(-((coordinates[:, None] - self.knots) / self.projection_width)**2 / 2)
 
+    def _prepare_base(self, base):
+        if np.array_equal(self.cached_base, base):
+            return
+        self.cached_base = base.copy()
+        if self.joint_width is not None:
+            differences = base - self.centers
+            self.cached_squared = np.einsum("ij,ij->i", differences, differences, dtype=np.int64)
+        if self.projection.size:
+            self.cached_projection = (base.astype(np.float32) / 7.5 - 1) @ self.projection
+
     def _kernel_values(self, base, axes, codes):
-        old = base - self.centers
-        old_squared = np.einsum("ij,ij->i", old, old, dtype=np.int64)
-        previous = old[:, axes].astype(np.int32)
+        self._prepare_base(base)
+        old_squared = self.cached_squared
+        previous = (base[axes] - self.centers[:, axes]).astype(np.int32)
         moved = (codes - self.centers[:, axes]).astype(np.int32)
         change = np.sum(moved**2 - previous**2, axis=1)
         scale = 2 * (7.5 * self.joint_width)**2
@@ -109,7 +124,8 @@ class JointSurface:
             norm += self.coupling * float(np.sum(distances, dtype=np.float64))
             pair_changes = (a, b, c, d)
         if self.projection.shape[1]:
-            before = (base.astype(np.float32) / 7.5 - 1) @ self.projection
+            self._prepare_base(base)
+            before = self.cached_projection
             after = before + ((codes.astype(np.float32) - old) / 7.5) @ self.projection[axes]
             mode_change = self._mode_features(after) - self._mode_features(before)
             prediction += float(np.sum(self.mode_weights * mode_change, dtype=np.float64))
@@ -157,10 +173,13 @@ class JointSurface:
         keep = self.center_limit - 1
         self.centers = np.concatenate((self.centers[-keep:], point[None, :]))
         self.weights = np.append(self.weights[-keep:], coefficient)
+        difference = self.cached_base - point
+        self.cached_squared = np.append(self.cached_squared[-keep:], np.sum(difference.astype(np.int64)**2))
 
     def _arrays(self):
         return ("kernel", "linear", "values", "pairs", "pair_kernel", "pair_tables",
-                "projection", "knots", "mode_weights", "centers", "weights")
+                "projection", "knots", "mode_weights", "centers", "weights",
+                "cached_base", "cached_squared", "cached_projection")
 
     def bytes(self):
         return sum(getattr(self, name).nbytes for name in self._arrays())

@@ -38,7 +38,7 @@ class JointSurfaceTests(unittest.TestCase):
 
     def test_bounded_center_storage(self):
         empty = JointSurface(3, joint_width=.2)
-        upper = empty.bytes() + 3 * (3 + 8)
+        upper = empty.bytes() + 3 + 3 * (3 + 16)
         model = JointSurface(3, joint_width=.2, max_bytes=upper)
         base = np.zeros(3, np.int8)
         for point in (3, 6, 12, 15):
