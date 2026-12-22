@@ -1,0 +1,15 @@
+{
+  "reference": "configs/experiments/E000.json",
+  "learning": "configs/experiments/E501.json",
+  "fields": "configs/experiments/E514.json",
+  "seeds": [0, 1, 2],
+  "pilot_seed": 517,
+  "datasets": ["D1", "D2"],
+  "lattice_dimensions": [2, 4, 6],
+  "initial_observations": 32,
+  "temperature_factors": [0.25, 1.0, 4.0],
+  "exploration_fraction": 0.2,
+  "candidate_budgets": [[32, 4], [128, 8]],
+  "steps": 128,
+  "policies": ["minimum", "uniform", "gibbs", "gibbs-mix"]
+}
