@@ -78,6 +78,16 @@ def field(method, dim, plan, rng, width, *, oracle=None, blocks=None):
     return JointSurface(dim, **kwargs)
 
 
+def artificial_energy(points, optimum, latent, regime):
+    coupling = {"additive": 0., "weak": .35, "strong": 2., "nonlinear": 2.}[regime]
+    relative = (points.astype(np.float64) - optimum) / 7.5
+    projected = relative @ latent
+    interaction = projected**2
+    if regime == "nonlinear":
+        interaction += .7 * (1 - np.cos(3 * projected))
+    return np.mean(relative**2, axis=1) + coupling * np.mean(interaction, axis=1)
+
+
 def synthetic_panel(dim, rng, held_count, max_observations, regime, upper=False):
     choices = np.arange(16, dtype=np.int8) if dim not in (4, 6) else np.array([2, 8, 13], np.int8)
     grid = None
@@ -85,15 +95,9 @@ def synthetic_panel(dim, rng, held_count, max_observations, regime, upper=False)
         grid = np.asarray(list(itertools.product(choices, repeat=dim)), dtype=np.int8)
     optimum = rng.choice(choices, dim)
     latent = directions(dim, min(dim, 4), rng)
-    coupling = {"additive": 0., "weak": .35, "strong": 2., "nonlinear": 2.}[regime]
 
     def energy(points):
-        relative = (points.astype(np.float64) - optimum) / 7.5
-        projected = relative @ latent
-        interaction = projected**2
-        if regime == "nonlinear":
-            interaction += .7 * (1 - np.cos(3 * projected))
-        return np.mean(relative**2, axis=1) + coupling * np.mean(interaction, axis=1)
+        return artificial_energy(points, optimum, latent, regime)
 
     anchor = rng.choice(choices, dim)
     quartet_count = min(16, max(1, held_count // 4))
