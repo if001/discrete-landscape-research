@@ -1,0 +1,18 @@
+{
+  "reference": "configs/experiments/E000.json",
+  "learning": "configs/experiments/E501.json",
+  "seeds": [0, 1, 2],
+  "pilot_seed": 515,
+  "datasets": ["D1", "D2"],
+  "observation_budgets": [128, 512],
+  "rounds": 4,
+  "fixed_dimension": 64,
+  "pilot_steps": 32,
+  "validation_batch_size": 8,
+  "probes": 24,
+  "rate": 0.35,
+  "damping_ratio": 0.05,
+  "replay_draws": 4,
+  "partial_state_budget": 262144,
+  "all_state_budget": 8388608
+}
