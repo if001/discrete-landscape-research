@@ -1,0 +1,11 @@
+{
+  "seeds": [0, 1, 2],
+  "pilot_seed": 530,
+  "widths": [0.85, 0.45, 0.22],
+  "budgets": [0, 128, 512, 2048],
+  "durability_observations": 8192,
+  "center_count": 24,
+  "projection_rank": 2,
+  "range_probe_count": 256,
+  "source_archive": ["E523-retention-20261223T050642Z_e06b12d1.zip", "370202b8f1abe8b56355694abab7141c43cf9cb0a7d9c4161d5cf8fd0ca7a193"]
+}
