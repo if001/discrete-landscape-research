@@ -1,0 +1,20 @@
+{
+ "seeds": [0,1,2],
+ "pilot_seed": 525,
+ "datasets": ["D1","D2","D3","D4"],
+ "pilot_steps": {"D1":128,"D2":128,"D3":512,"D4":512},
+ "checkpoints": [0,128,512,2048],
+ "reference_checkpoints": [640],
+ "forward_budgets": [2520,10215],
+ "probe_count": 32,
+ "pool_size": 32,
+ "joint_width": 4.0,
+ "state_budget": 8388608,
+ "compact_ratio": 1.0,
+ "scales": [0.9,0.45,0.18],
+ "methods": ["orthogonal-256-8","pool-gibbs","pool-joint-gibbs","fp32","qat",
+             "compact-additive-gibbs","compact-joint-gibbs","compact-joint-greedy","compact-joint-uniform",
+             "compact-joint-signal-gibbs","compact-joint-signal-staged-gibbs",
+             "compact-joint-signal-staged-gibbs-reset"],
+ "context_methods": ["group-legacy","group-composed"]
+}
