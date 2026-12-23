@@ -18,6 +18,7 @@ from experiments.E513.run import ngram,targeted
 from experiments.E514.run import write_json
 from experiments.E521.run import counterfactual_pair
 from experiments.E525.run import dataset_set
+from landscape.field_grouping import groups_for
 from landscape.learning import IntegerState
 from landscape.panels import sha256
 
@@ -92,6 +93,9 @@ def evaluate_directory(directory,allow_test=False):
             _, integer, _ = legacy.build_arm("rbf",initial,scales,centers,learning,ref)
             names=integer.names
             current=legacy.MutableCodes(integer).current.copy()
+            origin=current.copy()
+            changed=np.zeros(len(current),dtype=bool)
+            groups=groups_for(names,[integer.codes[n].numel() for n in names],"function")
             scale=np.concatenate([np.full(integer.codes[n].numel(),scales[n]) for n in names])
             l0,l2,queries,unchanged,accepted=0,0.,0,0,set()
         with gzip.open(case/"observations.jsonl.gz","rt") as log:
@@ -116,7 +120,10 @@ def evaluate_directory(directory,allow_test=False):
                 if method not in ("qat","fp32") and step["accepted_axes"]:
                     winner=min(step["candidates"],key=lambda candidate: candidate["delta"] if "delta" in candidate else candidate["loss"])
                     assert winner["axes"]==step["accepted_axes"],(case,i)
-                    current[np.asarray(winner["axes"],dtype=np.intp)]=np.asarray(winner["codes"],dtype=np.int16)
+                    axes=np.asarray(winner["axes"],dtype=np.intp)
+                    codes=np.asarray(winner["codes"],dtype=np.int16)
+                    changed[axes] |= current[axes]!=codes
+                    current[axes]=codes
                     accepted.update(winner["axes"])
         assert len(cumulative)==row["steps"]+1
         assert cumulative[row["steps"]]==(row["forwards"],row["backwards"])
@@ -133,7 +140,12 @@ def evaluate_directory(directory,allow_test=False):
                 assert sum(v.numel()*v.element_size() for v in end["field"].values())==row["field_bytes"]
             realized.append({"dataset":task,"seed":seed,"method":method,"candidate_count":queries,
                              "mean_l0":l0/max(queries,1),"mean_real_l2":l2/max(queries,1),
-                             "unchanged_candidates":unchanged,"end_codes_exact":True})
+                             "unchanged_candidates":unchanged,"end_codes_exact":True,
+                             "changed_axis_rate":float(changed.mean()),
+                             "end_displacement_axis_rate":float((current!=origin).mean()),
+                             "groups":{name:{"axis_count":len(axes),"changed_axis_rate":float(changed[axes].mean()),
+                                              "end_displacement_axis_rate":float((current[axes]!=origin[axes]).mean())}
+                                       for name,axes in groups.items()}})
         if allow_test:
             test=legacy.assess_codes(method,initial,state,scales,centers,bounds,data["test"],learning["batch_size"])
             result={"dataset":task,"seed":seed,"method":method,"selected_step":row["selected"]["step"],
