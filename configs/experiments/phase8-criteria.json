@@ -1,0 +1,10 @@
+{
+  "seeds_minimum": 3,
+  "seeds_in_same_direction_minimum": 2,
+  "median_improvement_required": true,
+  "holdout_relative_mae_gain": 0.10,
+  "matched_validation_nll_relative_gain": 0.05,
+  "distance_ge_4_validation_accuracy_gain": 0.05,
+  "primary_state_history_growth": "constant",
+  "partial_forward_float32_max_absolute_error": 0.00001
+}
