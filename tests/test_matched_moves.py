@@ -31,3 +31,12 @@ class MatchedMovesTests(unittest.TestCase):
         for axes, codes, _ in moves:
             self.assertTrue(((codes >= 0) & (codes <= 15)).all())
             self.assertTrue((codes != base[axes]).all())
+
+    def test_disjoint_support_is_orthogonal_in_real_coordinates(self):
+        scale = np.tile([.016, .032, .59, .023], 1024)
+        base = np.arange(len(scale), dtype=np.int16) % 16
+        moves, blocks = matched_pool(base, scale, 128, 3.3, 16, "disjoint", np.random.default_rng(4))
+        for offset in (0, 8):
+            supports = [a for a, _, _ in moves[offset:offset+8]]
+            self.assertEqual(len(set(np.concatenate(supports))), 8*128)
+        self.assertEqual([b["max_abs_cosine"] for b in blocks], [0., 0.])

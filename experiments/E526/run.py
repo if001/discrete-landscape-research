@@ -88,7 +88,7 @@ def records(base, moves, labels, **observations):
             for i, (a, q, norm) in enumerate(moves)]
 
 
-def fit_diagnostics(archive, task, seed, plan, learning, ref, settings, out):
+def fit_diagnostics(archive, task, seed, plan, learning, ref, settings, out, directions):
     state, states, reserved, historical, provenance = source_states(
         archive, task, seed, plan["source_method"], plan["checkpoint_steps"])
     data, _ = dataset_set(task, learning, ref)
@@ -112,7 +112,7 @@ def fit_diagnostics(archive, task, seed, plan, learning, ref, settings, out):
             for (a, q, _), delta in zip(fit, fit_delta, strict=True):
                 for field in fields.values():
                     update(field, base, a, q, delta)
-            for direction in ("iid", "orthogonal"):
+            for direction in directions:
                 moves, blocks = matched_pool(base, scales, size, target, plan["oracle_size"], direction,
                                              np.random.default_rng([seed, step, size, 52602]))
                 truth = observe(state, train[source_rows], moves)
@@ -154,6 +154,8 @@ def fit_diagnostics(archive, task, seed, plan, learning, ref, settings, out):
 ARMS = {
     "iid-uniform": ("iid", "zero", "uniform", "frozen"),
     "orthogonal-uniform": ("orthogonal", "zero", "uniform", "frozen"),
+    "disjoint-uniform": ("disjoint", "zero", "uniform", "frozen"),
+    "disjoint-gibbs": ("disjoint", "compact-joint", "gibbs", "keep"),
     "iid-gibbs": ("iid", "compact-joint", "gibbs", "keep"),
     "orthogonal-gibbs": ("orthogonal", "compact-joint", "gibbs", "keep"),
     "iid-gibbs-reset": ("iid", "compact-joint", "gibbs", "reset"),
@@ -245,6 +247,7 @@ def main():
     parser.add_argument("--sizes", type=int, nargs="+", choices=(128,256))
     parser.add_argument("--arms", nargs="+", choices=ARMS)
     parser.add_argument("--queries", type=int, nargs="+", choices=(4,8))
+    parser.add_argument("--directions", nargs="+", choices=("iid","orthogonal","disjoint"), default=["iid","orthogonal","disjoint"])
     args = parser.parse_args()
     plan, learning, ref, settings = files()
     torch.set_num_threads(ref["cpu_threads"])
@@ -271,7 +274,7 @@ def main():
                     raise ValueError(f"Unexpected source archive: {path}")
                 with ZipFile(path) as archive:
                     for task,seed in itertools.product(selected,seeds):
-                        rows.extend(fit_diagnostics(archive,task,seed,plan,learning,ref,settings,out))
+                        rows.extend(fit_diagnostics(archive,task,seed,plan,learning,ref,settings,out,args.directions))
                         write_json(out/"summary.json",rows)
                         print(f"Completed {task} {seed} fixed",flush=True)
         else:

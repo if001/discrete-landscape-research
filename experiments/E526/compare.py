@@ -9,7 +9,7 @@ from statistics import mean, median
 
 REFERENCE = "orthogonal-256-8"
 PHASE8_COMPACT = "compact-joint-gibbs"
-MATCHED_ARMS = ("orthogonal-uniform", "iid-gibbs")
+MATCHED_ARMS = ("disjoint-uniform", "iid-gibbs")
 
 
 def load_summary(path):
