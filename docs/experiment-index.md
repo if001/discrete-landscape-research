@@ -47,7 +47,7 @@
 | E524 | 候補Forwardの部分再計算 | 完了 | H36 | [レポート](../reports/E524/report.md)（168条件でlogits一致。最終層側の変更を高速化） |
 | E525 | 統合学習 | 完了 | H37 | [レポート](../reports/E525/report.md)（2,520 Forwardで固定容量方式は4タスクすべてで直交探索より検証 NLL が高かった。延長基準は未達） |
 | E526 | 探索条件を統一した再比較 | 完了 | H38 | [レポート](../reports/E526/report.md)（同一2,520 Forward・実変位統制で方式間の絶対NLL差は全8条件で79%以上縮小した） |
-| E527 | バッチに共通する変形と確信度 | 予定 | H39 | [Phase 9 計画](experiment-plan-phase9.md) |
+| E527 | バッチに共通する変形と確信度 | 完了 | H39 | [レポート](../reports/E527/report.md)（同数候補で後悔値が改善する条件あり。同Forwardの閉ループでは1バッチが有利） |
 | E528 | 方向信号とデータ由来の制約 | 予定 | H40、H41 | [Phase 9 計画](experiment-plan-phase9.md) |
 | E529 | 分布・エネルギー場と構造化方向 | 予定 | H41〜H43、H45 | [Phase 9 計画](experiment-plan-phase9.md) |
 | E530 | 実効的な変形範囲と累積 | 予定 | H44、H45 | [Phase 9 計画](experiment-plan-phase9.md) |
