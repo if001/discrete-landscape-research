@@ -14,7 +14,7 @@
  "scales": [0.9,0.45,0.18],
  "methods": ["orthogonal-256-8","pool-gibbs","pool-joint-gibbs","fp32","qat",
              "compact-additive-gibbs","compact-joint-gibbs","compact-joint-greedy","compact-joint-uniform",
-             "compact-joint-signal-gibbs","compact-joint-signal-staged-gibbs",
+             "compact-joint-signal-gibbs","compact-joint-signal-mixed-gibbs","compact-joint-signal-staged-gibbs",
              "compact-joint-signal-staged-gibbs-reset"],
  "context_methods": ["group-legacy","group-composed"]
 }

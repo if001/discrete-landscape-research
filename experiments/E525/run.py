@@ -135,9 +135,9 @@ def init_compact(method,integer,settings,seed):
     if "direction" in method:
         variant="dynamic"
     field=make_field(variant,partitions,settings["compact_ratio"],seed)
-    if "staged" in method:
-        # Reserve the same additive width groups before the first observation.
-        field.bandwidths=np.asarray(settings["scales"],dtype=np.float64)
+    # Keep one width in the reference and the same three width banks in mixed and staged.
+    widths=settings["scales"] if "staged" in method or "mixed" in method else [settings["scales"][1]]*3
+    field.bandwidths=np.asarray(widths,dtype=np.float64)
     groups=groups_for(integer.names,[integer.codes[key].numel() for key in integer.names],"function")
     return field,groups,group_index(groups,len(partitions["F1"])),np.zeros(len(groups),dtype=np.float64)
 
@@ -226,18 +226,27 @@ def compact_step(state,field,groups,labels,rolling,method,batch,task,rng,choice_
             "cache_bytes":0 if cache is None else cache.bytes(),"anchor":anchor}
 
 
-def fixed_probe(state,field,batch,seed,count):
+def fixed_probe(state,field,batch,seed,count,task):
     if state is None or field is None:
         return None,0
     rng=np.random.default_rng(seed)
     base=state.current.astype(np.int8)
     anchor=float(legacy.old.token_loss(state.integer.model,batch))
     rows=[]
-    for i in range(count):
-        axes,q=move(base,rng,1 if i%2==0 else 128)
-        predicted=field.predict_delta(base,axes,q)
-        actual=state.evaluate(batch,(axes,q))-anchor
-        rows.append({"axes":axes.tolist(),"codes":q.tolist(),"prediction":predicted,"actual":actual})
+    weights=None
+    if isinstance(field,GroupedSurface):
+        weights=field.weights
+        ratio=float(mask_for(task,batch).float().mean())
+        field.weights=np.array([1-ratio,ratio])
+    try:
+        for i in range(count):
+            axes,q=move(base,rng,1 if i%2==0 else 128)
+            predicted=field.predict_delta(base,axes,q)
+            actual=state.evaluate(batch,(axes,q))-anchor
+            rows.append({"axes":axes.tolist(),"codes":q.tolist(),"prediction":predicted,"actual":actual})
+    finally:
+        if weights is not None:
+            field.weights=weights
     return {"moves":rows,**metrics(np.asarray([r["prediction"] for r in rows]),np.asarray([r["actual"] for r in rows]))},count+1
 
 
@@ -291,7 +300,7 @@ def train(initial,scales,centers,learning,ref,settings,plan,data,tags,task,seed,
                     selected=info
                     torch.save(snapshot,out/"selected.pt")
                 if i in eval_steps and field is not None:
-                    check,n=fixed_probe(mutable,field,data["train"][locked_anchors],seed+52589,plan["probe_count"])
+                    check,n=fixed_probe(mutable,field,data["train"][locked_anchors],seed+52589,plan["probe_count"],task)
                     extra+=n
                     probe_rows.append({"step":i,**check})
             if i==steps:
