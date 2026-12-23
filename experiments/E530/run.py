@@ -24,7 +24,7 @@ from experiments.E515.run import move
 from experiments.E520.checkpoints import archive_digest
 from experiments.E529.artificial import make_truth
 from landscape.basis_field import BasisField
-from landscape.compact_field import CompactField
+from landscape.compact_field import CompactField, _hash
 from landscape.joint_surface import JointSurface,Observation
 from landscape.mixture_field import MixtureField
 from landscape.panels import write_json
@@ -130,15 +130,15 @@ def make_factory(rows,seed,config):
         if kind=="center-phase7":
             return JointSurface(n,joint_width=.45,center_limit=512,max_bytes=8*2**20)
         if kind=="center-same-cap":
-            cap=RangeField(projection,centers,[widths[1]]).state_bytes()
+            cap=RangeField(projection,centers,[widths[1]]*3).state_bytes()
             empty=JointSurface(n,additive="none",joint_width=.45)
             minimum=empty.bytes()+n+2*(n+16)
             return JointSurface(n,additive="none",joint_width=.45,center_limit=2048,max_bytes=max(cap,minimum))
         if kind=="range-compact":
-            return RangeField(projection,centers,[widths[1]],compact=True)
+            return RangeField(projection,centers,[widths[1]]*3,compact=True)
         if kind in ("range-mixed","range-staged"):
             return RangeField(projection,centers,widths)
-        return RangeField(projection,centers,[widths[1]])
+        return RangeField(projection,centers,[widths[1]]*3)
     return factory
 
 
@@ -227,9 +227,14 @@ def hash_spill(dim, seed, width):
     field.update(base,np.array([0]),np.array([11],dtype=np.int8),1.)
     axes=np.arange(1,min(dim,4097))
     leakage=np.abs([field.predict_delta(base,np.asarray([a]),np.array([11],dtype=np.int8)) for a in axes])
+    centers=(_hash(np.arange(dim,dtype=np.uint64))%16).astype(float)/7.5-1.
+    change=np.exp(-.5*((11/7.5-1.-centers)/width)**2)-np.exp(-.5*((8/7.5-1.-centers)/width)**2)
+    independent=np.zeros(dim)
+    independent[0]=change[0]/(change[0]**2+.05)
+    unshared=independent[axes]*change[axes]
     return {"tested_disjoint_axes":len(axes),"hashed_nonzero":int(np.count_nonzero(leakage>1e-12)),
-            "hashed_mean_abs":float(leakage.mean()),"unshared_nonzero":0,
-            "unshared_reason":"Unshared additive coordinate features cannot change the score of a different axis."}
+            "hashed_mean_abs":float(leakage.mean()),"unshared_nonzero":int(np.count_nonzero(unshared)),
+            "unshared_mean_abs":float(np.abs(unshared).mean())}
 
 
 def matrix_scales():
