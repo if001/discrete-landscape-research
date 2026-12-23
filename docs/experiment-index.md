@@ -40,7 +40,7 @@
 | E517 | 結合確率分布と候補選択 | 完了 | H23、H28 | [レポート](../reports/E517/report.md)（予測最小は固定診断で有利。逐次探索では確率選択が改善） |
 | E518 | 全対象重みの学習 | 完了 | H29 | [レポート](../reports/E518/report.md)（同じ10,215 Forwardで D1 の直交0.0680、加法 Gibbs 0.0437、結合 Gibbs 0.0419。D2 の改善は5%未満） |
 | E519 | 文脈依存規則の獲得 | 完了 | H27、H29 | [レポート](../reports/E519/report.md)（依存距離4以上で離散方式の最高平均は D3 15.7%、D4 14.3%。短文脈対照に対する改善基準は未達） |
-| E520 | 探索失敗の要因分解 | 実施中 | H30 | [Phase 8 計画](experiment-plan-phase8.md) |
+| E520 | 探索失敗の要因分解 | 完了 | H30 | [レポート](../reports/E520/report.md)（後半のD3では改善候補の約35%が別バッチでも改善） |
 | E521 | Forward由来の変形信号 | 予定 | H31 | [Phase 8 計画](experiment-plan-phase8.md) |
 | E522 | 固定容量の結合場と方向 | 予定 | H32、H33 | [Phase 8 計画](experiment-plan-phase8.md) |
 | E523 | 固定容量の累積と多重スケール | 予定 | H34、H35 | [Phase 8 計画](experiment-plan-phase8.md) |
