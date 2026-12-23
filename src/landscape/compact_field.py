@@ -22,7 +22,7 @@ class CompactField:
     """Hashed additive features and seeded group projections with optional interactions."""
 
     def __init__(self, axis_group, coefficient_count, *, seed=0, edges=(), joint=True, rank=2,
-                 dynamic_slots=0, direction_width=16, rate=.35, damping=.05):
+                 dynamic_slots=0, direction_width=16, rate=.35, damping=.05, bandwidths=None):
         self.axis_group=np.asarray(axis_group,dtype=np.int32)
         self.size=len(self.axis_group)
         self.n_groups=int(self.axis_group.max())+1
@@ -33,6 +33,9 @@ class CompactField:
         self.seed=int(seed)
         self.rate=float(rate)
         self.damping=float(damping)
+        self.bandwidths=np.asarray(bandwidths if bandwidths is not None else [],dtype=np.float64)
+        if len(self.bandwidths) and (self.bandwidths.shape!=(3,) or (self.bandwidths<=0).any()):
+            raise ValueError("Three positive bandwidths are required")
         self.directions=np.full((dynamic_slots,direction_width),-1,dtype=np.int32)
         self.direction_values=np.zeros((dynamic_slots,direction_width),dtype=np.float32)
         self.active=np.zeros(dynamic_slots,dtype=bool)
@@ -84,7 +87,14 @@ class CompactField:
         old=base[axes]
         dx=(codes.astype(float)-old)/self.midpoint
         h=self._hashed_indices(axes)
-        differences=(_basis(_coordinate(codes))-_basis(_coordinate(old)))*np.stack([
+        if len(self.bandwidths):
+            centers=np.array([_hash(np.asarray(axes,np.uint64)+i*191)%16 for i in range(3)])/7.5-1.
+            before=(_coordinate(old)-centers)/self.bandwidths[:,None]
+            after=(_coordinate(codes)-centers)/self.bandwidths[:,None]
+            raw=np.exp(-after**2/2)-np.exp(-before**2/2)
+        else:
+            raw=_basis(_coordinate(codes))-_basis(_coordinate(old))
+        differences=raw*np.stack([
             self._signed(axes,20+i) for i in range(3)])
         extras=[]
         if self.rank or len(self.active):
@@ -122,7 +132,10 @@ class CompactField:
         error=delta-float(self.coefficients[idx] @ d)
         weights=np.ones(len(idx)) if scale is None else (self.scale_ids[idx]==scale).astype(float)
         gated=weights*d
-        self.coefficients[idx]+=self.rate*error*gated/(d @ gated+self.damping)
+        norm=d @ gated
+        if norm:
+            denominator=norm*(1.+self.damping) if len(self.bandwidths) else norm+self.damping
+            self.coefficients[idx]+=self.rate*error*gated/denominator
         return error
 
     def add_direction(self,base,axes,codes):
@@ -155,7 +168,7 @@ class CompactField:
         return sum(a.nbytes for a in (self._base,self._projected,self._dynamic) if a is not None)
 
     def state_dict(self,copy=True):
-        names=("axis_group","group_norm","edges","directions","direction_values","active","coefficients","scale_ids")
+        names=("axis_group","group_norm","edges","directions","direction_values","active","coefficients","scale_ids","bandwidths")
         return {n:getattr(self,n).copy() if copy else getattr(self,n) for n in names}
 
     def load_state_dict(self,state):
