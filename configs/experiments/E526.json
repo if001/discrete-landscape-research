@@ -1,0 +1,22 @@
+{
+  "datasets": ["D1", "D2", "D3", "D4"],
+  "seeds": [0, 1, 2],
+  "pilot_seed": 526,
+  "source_method": "orthogonal-256-8",
+  "source_archives": {
+    "d12": ["E525-validation-d12-20261223T051850Z_410f7bbd.zip", "6a1f8a87a2777a19fed14fcf6bf435c45fff5230c53e1ced567fc37b82bd1a86"],
+    "d34": ["E525-validation-d34-20261223T052836Z_3c95a461.zip", "41c7682991acb0adf04beac245fc3d35b6ca6451ffc7ce5453c1cb333cab0610"]
+  },
+  "checkpoint_steps": [0, 128, 512],
+  "fixed_fit_count": 64,
+  "pool_size": 32,
+  "oracle_size": 128,
+  "queries": [4, 8],
+  "displacements": {"128": 3.3, "256": 7.3},
+  "relative_l2_tolerance": 0.10,
+  "minimum_paired_overlap": 0.90,
+  "median_gap_reduction": 0.25,
+  "minimum_agreeing_seeds": 2,
+  "pilot_steps": 128,
+  "confirm_forwards": 2520
+}
