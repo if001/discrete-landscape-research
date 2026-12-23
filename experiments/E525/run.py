@@ -29,7 +29,7 @@ from experiments.E514.run import metrics,write_json
 from experiments.E515.run import move
 from experiments.E517.run import candidate_pool
 from experiments.E518.run import factory,proposed_step
-from experiments.E519.groups import GroupedSurface
+from experiments.E519.groups import GroupedSurface,group_step
 from experiments.E520.run import ComposedRows,candidate_key
 from experiments.E521.run import mask_for
 from experiments.E522.run import dynamic_move,make_field,real_partitions
@@ -241,7 +241,7 @@ def fixed_probe(state,field,batch,seed,count):
     return {"moves":rows,**metrics(np.asarray([r["prediction"] for r in rows]),np.asarray([r["actual"] for r in rows]))},count+1
 
 
-def train(initial,scales,centers,learning,ref,settings,plan,data,tags,task,seed,method,steps,out,partial):
+def train(initial,scales,centers,learning,ref,settings,plan,data,tags,task,seed,method,steps,out,partial,historic=False):
     model,integer,optimizer=legacy.build_arm(method,initial,scales,centers,learning,ref)
     mutable=StudyCodes(integer) if integer is not None else None
     compact=method.startswith("compact-")
@@ -252,12 +252,13 @@ def train(initial,scales,centers,learning,ref,settings,plan,data,tags,task,seed,
         field=GroupedSurface(len(mutable.current))
     else:
         field=factory(method,len(mutable.current) if mutable is not None else 0,settings)
-    choices=np.random.default_rng(seed+52519)
-    rng=np.random.default_rng(seed+52517)
-    replay=np.random.default_rng(seed+52518)
+    choices=np.random.default_rng(seed+(50201 if historic else 52519))
+    rng=np.random.default_rng(seed+(50301 if historic else 52517))
+    replay=np.random.default_rng(seed+(50501 if historic else 52518))
     locked_anchors=np.random.default_rng(seed+52588).choice(len(data["train"]),learning["batch_size"],replace=False)
     training_rows=np.setdiff1d(np.arange(len(data["train"])),locked_anchors)
     batches=np.random.default_rng(seed+52520)
+    old_batches=torch.Generator().manual_seed(learning["data_seed"]+100+seed) if historic else None
     eval_steps=set(plan["checkpoints"])|{steps}
     if method in ("qat","fp32"):
         eval_steps.update(plan["reference_checkpoints"])
@@ -295,7 +296,10 @@ def train(initial,scales,centers,learning,ref,settings,plan,data,tags,task,seed,
                     probe_rows.append({"step":i,**check})
             if i==steps:
                 break
-            part=batches.choice(training_rows,learning["batch_size"],replace=False)
+            if historic:
+                part=torch.randint(len(data["train"]),(learning["batch_size"],),generator=old_batches).numpy()
+            else:
+                part=batches.choice(training_rows,learning["batch_size"],replace=False)
             batch=data["train"][part]
             t=perf_counter()
             if method in ("qat","fp32"):
@@ -303,6 +307,8 @@ def train(initial,scales,centers,learning,ref,settings,plan,data,tags,task,seed,
             elif compact:
                 row=compact_step(mutable,field,groups,labels,rolling,method,batch,task,rng,choices,settings,i,steps,
                                  partial and "signal" not in method)
+            elif method=="group-legacy" and historic:
+                row=group_step(task,mutable,field,"pooled-group-widths",batch,rng,settings)
             elif grouped:
                 row=group_observations(mutable,field,batch,rng,choices,settings,task,method=="group-composed")
             else:
@@ -320,6 +326,8 @@ def train(initial,scales,centers,learning,ref,settings,plan,data,tags,task,seed,
         state["field"]={key:torch.from_numpy(value) for key,value in field.state_dict().items()}
     if compact:
         state["signal"]=torch.from_numpy(rolling)
+    if historic:
+        state["historic_batch_rng"]=old_batches.get_state()
     if optimizer is not None:
         state["optimizer"]=optimizer.state_dict()
         state["trainable"]=model.state_dict()
@@ -387,7 +395,7 @@ def main():
             for method in methods:
                 path=out/task/f"seed-{seed}"/method
                 path.mkdir(parents=True)
-                result=train(initial,lattice,centers,learning,ref,settings,plan,data,tags,task,seed,method,steps,path,args.partial)
+                result=train(initial,lattice,centers,learning,ref,settings,plan,data,tags,task,seed,method,steps,path,args.partial,args.matrix)
                 results.append(result)
                 write_json(out/"summary.json",{"results":results,"test_evaluated":False})
                 print(f"Completed {task} {seed} {method}",flush=True)

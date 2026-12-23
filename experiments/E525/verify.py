@@ -57,7 +57,8 @@ def evaluate_directory(directory,allow_test=False):
             for i,line in enumerate(log,1):
                 step=json.loads(line)
                 assert i==step["step"]
-                assert set(step["batch"]).isdisjoint(row["locked_probe_indices"])
+                if not config["arguments"]["matrix"]:
+                    assert set(step["batch"]).isdisjoint(row["locked_probe_indices"])
                 cumulative[i]=tuple(previous+step[key] for previous,key in zip(cumulative[i-1],("forwards","backwards"),strict=True))
                 for c in step.get("candidates",[]):
                     observed.update(c["axes"])
