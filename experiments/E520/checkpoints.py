@@ -18,7 +18,9 @@ def archive_digest(path):
 
 def checkpoint_states(source, dataset, seed, method, initial, scales, learning, ref, wanted):
     suffix = f"/{dataset}/seed-{seed}/{method}/end-state.pt"
-    member, = [name for name in source.namelist() if name.endswith(suffix)]
+    eligible = [name for name in source.namelist() if name.endswith(suffix)]
+    configs = {name: json.loads(source.read(f"{name.split('/')[0]}/config.json")) for name in eligible}
+    member, = [name for name, config in configs.items() if config["steps"] == 2048 and not config.get("affine", False)]
     case = member.removesuffix("/end-state.pt")
     root = member.split("/")[0]
     lattice = json.loads(source.read(f"{root}/lattice.json"))
