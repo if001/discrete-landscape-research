@@ -42,7 +42,7 @@
 | E519 | 文脈依存規則の獲得 | 完了 | H27、H29 | [レポート](../reports/E519/report.md)（依存距離4以上で離散方式の最高平均は D3 15.7%、D4 14.3%。短文脈対照に対する改善基準は未達） |
 | E520 | 探索失敗の要因分解 | 完了 | H30 | [レポート](../reports/E520/report.md)（後半のD3では改善候補の約35%が別バッチでも改善） |
 | E521 | Forward由来の変形信号 | 完了 | H31 | [レポート](../reports/E521/report.md)（D4の候補生成で転移改善。共通候補での場更新は改善未確認） |
-| E522 | 固定容量の結合場と方向 | 予定 | H32、H33 | [Phase 8 計画](experiment-plan-phase8.md) |
+| E522 | 固定容量の結合場と方向 | 完了 | H32、H33 | [レポート](../reports/E522/report.md)（少数係数で近い予測。全軸で機能分割と動的方向の優位は未確認） |
 | E523 | 固定容量の累積と多重スケール | 予定 | H34、H35 | [Phase 8 計画](experiment-plan-phase8.md) |
 | E524 | 候補Forwardの部分再計算 | 予定 | H36 | [Phase 8 計画](experiment-plan-phase8.md) |
 | E525 | 統合学習 | 予定 | H37 | [Phase 8 計画](experiment-plan-phase8.md) |

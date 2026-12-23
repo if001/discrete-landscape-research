@@ -1,0 +1,14 @@
+{
+ "seeds": [0,1,2],
+ "pilot_seed": 522,
+ "synthetic_dimensions": [2,3,4,256],
+ "ratios": [0.01,0.1,0.5,1.0],
+ "matched_byte_ratios": [0.1,1.0],
+ "real_tasks": ["D1","D2","D3","D4"],
+ "real_checkpoint_step": 2048,
+ "observations": 128,
+ "reserved": 32,
+ "closed_steps": 32,
+ "source_archive": "E520-diagnosis-20261223T044709Z_946911be.zip",
+ "source_sha256": "beaea816a628692306debf1008e30bb66ada961ceff3ca169647fa5cc03e9756"
+}
