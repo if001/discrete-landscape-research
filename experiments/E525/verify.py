@@ -71,6 +71,7 @@ def evaluate_directory(directory,allow_test=False):
     splits={}
     short={}
     pairs={}
+    budgets=set(config["plan"]["forward_budgets"])
     for row in stored["results"]:
         method,seed,task=(row[k] for k in ("method","seed","dataset"))
         case=directory/task/f"seed-{seed}"/method
@@ -89,6 +90,7 @@ def evaluate_directory(directory,allow_test=False):
         assert error[-1]<1e-6 and replay["accuracy"]==row["selected"]["accuracy"],case
         cumulative={0:(0,0)}
         observed=set()
+        matched_codes={}
         if method not in ("qat","fp32"):
             _, integer, _ = legacy.build_arm("rbf",initial,scales,centers,learning,ref)
             names=integer.names
@@ -125,6 +127,8 @@ def evaluate_directory(directory,allow_test=False):
                     changed[axes] |= current[axes]!=codes
                     current[axes]=codes
                     accepted.update(winner["axes"])
+                if method not in ("qat","fp32") and cumulative[i][0] in budgets:
+                    matched_codes[cumulative[i][0]]=(i,current.copy())
         assert len(cumulative)==row["steps"]+1
         assert cumulative[row["steps"]]==(row["forwards"],row["backwards"])
         assert len(observed)==row["observed_axes"]
@@ -150,7 +154,21 @@ def evaluate_directory(directory,allow_test=False):
             test=legacy.assess_codes(method,initial,state,scales,centers,bounds,data["test"],learning["batch_size"])
             result={"dataset":task,"seed":seed,"method":method,"selected_step":row["selected"]["step"],
                     "training_forwards":row["forwards"],"matrix":config["arguments"]["matrix"],"test":test,
-                    "checkpoint_sha256":row["checkpoint_sha256"]}
+                    "checkpoint_sha256":row["checkpoint_sha256"],"matched_budget_test":[]}
+            for budget, (step, point) in matched_codes.items():
+                codes={name:torch.from_numpy((part+bounds[0]).astype(np.int8)).reshape_as(integer.codes[name])
+                       for name,part in zip(names,np.split(point,integer.ends[:-1]),strict=True)}
+                val=legacy.assess_codes(method,initial,codes,scales,centers,bounds,data["validation"],learning["batch_size"])
+                expected=next(item for item in row["validation"] if item["forwards"]==budget)
+                error.append(abs(val["nll"]-expected["nll"]))
+                assert error[-1]<1e-6 and val["accuracy"]==expected["accuracy"],(case,budget)
+                metrics=legacy.assess_codes(method,initial,codes,scales,centers,bounds,data["test"],learning["batch_size"])
+                if tags is not None:
+                    replica=IntegerState(initial,codes,scales,bounds,centers).model
+                    metrics["context"]=targeted(replica,data["test"],tags["test"],learning["batch_size"])
+                    metrics["context_forwards"]=(len(data["test"])+learning["batch_size"]-1)//learning["batch_size"]
+                result["matched_budget_test"].append({"training_forwards":budget,"step":step,
+                                                      "validation_recheck_forwards":val["forwards"],**metrics})
             if tags is not None:
                 if method=="fp32":
                     initial.load_state_dict(state)
@@ -174,7 +192,8 @@ def evaluate_directory(directory,allow_test=False):
         if dest.exists():
             raise FileExistsError(dest)
         write_json(dest,{"results":rows,"short_context":short})
-    audit={"run":directory.name,"confirmed":len(error),"max_validation_nll_difference":max(error,default=0.),
+    audit={"run":directory.name,"confirmed":len(stored["results"]),"matched_validation_checks":len(error)-len(stored["results"]),
+           "max_validation_nll_difference":max(error,default=0.),
            "evaluated_test":allow_test,"verified_traces":len(realized),"realized":realized}
     write_json(directory/("verified-final.json" if allow_test else "verified-validation.json"),audit)
     return {key:value for key,value in audit.items() if key!="realized"}
