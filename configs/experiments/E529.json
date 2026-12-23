@@ -1,0 +1,15 @@
+{
+  "seeds": [0, 1, 2],
+  "dimensions": [2, 3, 4, 16, 64, 256],
+  "scenarios": ["additive", "ridge", "modes", "wide_local", "sparse", "linear_constraint"],
+  "small_observations": 64,
+  "observations": 128,
+  "reserved": 32,
+  "quartets": 8,
+  "component_counts": [2, 4, 8],
+  "latent_dimensions": [2, 4, 8],
+  "real_capacity_ratios": [0.01, 0.1, 0.5, 1.0],
+  "relative_mae_gain": 0.10,
+  "relative_regret_gain": 0.10,
+  "state_cap_bytes": 8388608
+}
