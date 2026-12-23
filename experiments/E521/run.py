@@ -108,7 +108,6 @@ def proposals_for(base,groups,count,rng,axes,priorities=None,used=None):
 
 
 def feature_gates(row,grouping,axes,signal,dataset,rng):
-    selected=np.unique(grouping[axes])
     levels=np.asarray(row["local"])
     if signal=="shuffle":
         levels=levels[rng.permutation(len(levels))]
@@ -200,7 +199,7 @@ def counter_test(state,task,split,seed):
         lo,hi=(4,8) if task=="D3" else (0,8)
         old,new=before[position],after[position]
         logits_delta=float((scores[1,new]-scores[1,old])-(scores[0,new]-scores[0,old]))
-        result={"position":position,"followed":int(scores[1,lo:hi].argmax())+lo==new,
+        result={"position":position,"followed":bool(int(scores[1,lo:hi].argmax())+lo==new),
                 "relative_margin_change":logits_delta,"old":int(old),"new":int(new),
                 "before":before.tolist(),"after":after.tolist()}
         passed.append(result)
