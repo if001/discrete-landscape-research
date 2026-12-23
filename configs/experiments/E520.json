@@ -1,0 +1,22 @@
+{
+  "steps": [0, 512, 2048],
+  "seeds": [0, 1, 2],
+  "pilot_seed": 520,
+  "pilot_checkpoint_seed": 0,
+  "pool_sizes": [32, 128],
+  "proposal_axes": 128,
+  "fit_observations": 64,
+  "interaction_pairs": 8,
+  "query_budget": 4,
+  "closed_steps": 64,
+  "epsilon": 0.000001,
+  "context_seed": 51353,
+  "joint_width": 4.0,
+  "state_budget": 8388608,
+  "archives": {
+    "D1": ["E518", "E518-matched-2048-20261222T132519Z_f4f6c97d.zip", "a32ec50776220d533095947b82f0f3912697d91025f0beb1faaf25d37d0a7689", "pool-gibbs"],
+    "D2": ["E518", "E518-matched-2048-20261222T132519Z_f4f6c97d.zip", "a32ec50776220d533095947b82f0f3912697d91025f0beb1faaf25d37d0a7689", "pool-gibbs"],
+    "D3": ["E519", "E519-matched-2048-20261222T133541Z_820bfc82.zip", "97311f36776725deae10491b056d717214ebff516e929d4f5cf4bb54ab2de71f", "pooled-group-widths"],
+    "D4": ["E519", "E519-matched-2048-20261222T133541Z_820bfc82.zip", "97311f36776725deae10491b056d717214ebff516e929d4f5cf4bb54ab2de71f", "pooled-group-widths"]
+  }
+}
