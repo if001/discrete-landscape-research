@@ -45,10 +45,10 @@ def panel(dim, scenario, rng, plan):
                 axes=np.flatnonzero(candidate!=base)
                 rows.append((axes,candidate[axes],energy(candidate)-initial))
         return rows
-    seen=distinct(plan["small_observations"] if dim<=4 else plan["observations"])
-    held=distinct(plan["reserved"])
     quartets=[]
-    while len(quartets)<plan["quartets"]:
+    for _ in range(4096):
+        if len(quartets)==plan["quartets"]:
+            break
         axis=rng.choice(dim,2,replace=False)
         u=base.copy()
         v=base.copy()
@@ -61,6 +61,10 @@ def panel(dim, scenario, rng, plan):
             continue
         used.update(keys)
         quartets.append([(np.flatnonzero(point!=base),point[point!=base],energy(point)-initial) for point in (u,v,both)])
+    if len(quartets)!=plan["quartets"]:
+        raise ValueError("Cannot allocate disjoint interaction points")
+    seen=distinct(plan["small_observations"] if dim<=4 else plan["observations"])
+    held=distinct(plan["reserved"])
     return base,seen,held,quartets,true,training
 
 
