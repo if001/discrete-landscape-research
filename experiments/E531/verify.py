@@ -16,9 +16,16 @@ sys.path.insert(0,str(ROOT))
 from experiments.E505 import run as legacy
 from experiments.E513.probe_choices import diagnose
 from experiments.E513.run import ngram,targeted
-from experiments.E525.run import dataset_set,lattice_for
+from experiments.E514.run import metrics
+from experiments.E525.run import dataset_set,init_compact,lattice_for
 from experiments.E525.verify import locked_pairs,pair_following
-from experiments.E531.run import query_cost
+from experiments.E526.run import files,observe,scores
+from experiments.E529.closed import candidates
+from experiments.E529.real import structured_directions
+from experiments.E531.run import constraints_delta,output_coords,query_cost
+from landscape.basis_field import BasisField
+from landscape.constraint_field import QuadraticConstraint
+from landscape.field_grouping import groups_for
 from landscape.learning import IntegerState
 from landscape.panels import sha256,write_json
 
@@ -28,6 +35,38 @@ def context_for(task,model,data,tags,batch_size,pairs):
     bounds=(4,8) if task=="D3" else (0,8)
     return {"context":targeted(model,data,tags,batch_size),"choices":diagnose(model,data,tags,bounds,batch_size),
             "paired_reference":pair_following(model,pairs,bounds,batch_size)}
+
+
+def probe_field(row,state_data,initial,scales,centers,bounds,training,settings,plan):
+    field_data=state_data["field"]
+    method=row["method"]
+    if method not in ("phase8","matched-field","direction-field","direction-greedy","direction-combined") or field_data is None:
+        return None
+    from copy import deepcopy
+    integer=IntegerState(deepcopy(initial),state_data["codes"],scales,bounds,centers)
+    state=legacy.MutableCodes(integer)
+    if row["field_variant"]=="basis" and method!="phase8":
+        field=BasisField(structured_directions(integer,2))
+    else:
+        _,_,_,default=files()
+        use=default if method=="phase8" else settings|{"compact_ratio":plan["compact_ratio"]}
+        field=init_compact("compact-joint-gibbs",integer,use,row["seed"])[0]
+    field.load_state_dict({k:v.numpy() for k,v in field_data.items()})
+    groups=groups_for(integer.names,[integer.codes[n].numel() for n in integer.names],"function")
+    base=state.current.astype(np.int8)
+    moves=candidates(base,list(groups.values()),np.random.default_rng([row["seed"],53191]))
+    held=observe(state,training[row["reserved"]],moves)
+    prediction=scores(field,base,moves)
+    if method=="direction-combined":
+        head=integer.model.output
+        constraint=QuadraticConstraint(head.in_features,head.out_features,diagonal=True)
+        constraint.load_state_dict({k:v.numpy() for k,v in state_data["constraint"].items()})
+        region,weight_scale=output_coords(integer)
+        c=constraints_delta(constraint,head.weight.detach().numpy(),base,moves,region,weight_scale)
+        slope=state_data["calibrator"].numpy()
+        prediction+=c*slope[0]/max(slope[1],1e-16)
+    return {"forwards":len(moves)+1,"rmae":float(np.abs(prediction-held).mean()/max(np.abs(held).mean(),1e-10)),
+            **metrics(prediction,held)}
 
 
 def evaluate(path,manifest):
@@ -89,12 +128,17 @@ def evaluate(path,manifest):
                         exact[forwards]=current.copy()
         assert (forwards,backwards,interventions)==(row["forwards"],row["backwards"],row["intervention_forwards"])
         if discrete:
-            saved=torch.load(task_root/"end-state.pt",weights_only=True)["codes"]
+            state_data=torch.load(task_root/"end-state.pt",weights_only=True)
+            saved=state_data["codes"]
             assert np.array_equal(current,np.concatenate([saved[name].numpy().ravel() for name in integer.names]).astype(np.int16)-bounds[0])
         test=legacy.assess_codes(method,model,chosen,scales,centers,bounds,data["test"],learning["batch_size"])
         evidence={"dataset":task,"seed":seed,"method":method,"selected_step":row["selected"]["step"],
                   "forwards":forwards,"backwards":backwards,"intervention_forwards":interventions,"trace_exact":discrete,
                   "validation_error":abs(replay["nll"]-row["selected"]["nll"]),"test":test,"same_forward_test":[]}
+        if discrete:
+            probe=probe_field(row,state_data,model,scales,centers,bounds,data["train"],config["settings"],config["plan"])
+            if probe is not None:
+                evidence["locked_field_probe"]=probe
         if tags is not None:
             if task not in pairs:
                 pairs[task]=locked_pairs(task,data,tags)

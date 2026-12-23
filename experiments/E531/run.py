@@ -48,6 +48,7 @@ ARMS={
     "direction-4":(4,6,"zero","direction"),
     "direction-shuffled":(4,6,"zero","shuffled"),
     "direction-field":(4,6,"U0","direction"),
+    "direction-greedy":(4,6,"U0-greedy","direction"),
     "direction-reset":(4,6,"U0-reset","direction"),
     "direction-constraint":(4,6,"U3","direction"),
     "direction-combined":(4,6,"U4","direction"),
@@ -130,7 +131,7 @@ def informed_step(state, field, constraint, calibrator, batch, method, plan, sca
         estimate=estimate+(calibrator[0]/max(calibrator[1],1e-16))*constraint_score
     local_count=count//2
     global_count=count-local_count
-    policy="uniform" if path=="zero" else "gibbs-mix"
+    policy="uniform" if path=="zero" else "minimum" if path=="U0-greedy" else "gibbs-mix"
     chosen=np.r_[choose(estimate[:16],global_count,policy,selector),
                  16+choose(estimate[16:],local_count,policy,selector)]
     selected=[pool[i] for i in chosen]
@@ -207,7 +208,7 @@ def train(task, seed, method, field_name, steps, budget, plan, learning, ref, se
         if method=="phase8":
             field,field_groups,field_labels,rolling=init_compact("compact-joint-gibbs",integer,settings,seed)
         approach=ARMS[method][2] if method in ARMS else "U0" if method=="matched-field" else "zero"
-        if approach in ("U0","U0-reset","U4"):
+        if approach in ("U0","U0-reset","U0-greedy","U4"):
             if field_name=="basis":
                 field=BasisField(structured_directions(integer,2))
             else:
