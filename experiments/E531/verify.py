@@ -4,6 +4,8 @@ import argparse
 import gzip
 import json
 import sys
+import uuid
+from datetime import datetime,timezone
 from pathlib import Path
 
 import numpy as np
@@ -69,10 +71,10 @@ def probe_field(row,state_data,initial,scales,centers,bounds,training,settings,p
             **metrics(prediction,held)}
 
 
-def evaluate(path,manifest):
+def evaluate(path,manifest,output=None):
     if path.name not in manifest["test_run_ids"]:
         raise ValueError("Blinded evaluation manifest does not permit this run")
-    destination=path/"locked-test.json"
+    destination=path/"locked-test.json" if output is None else output/f"{path.name}-locked-test.json"
     if destination.exists():
         raise FileExistsError(destination)
     config=json.loads((path/"config.json").read_text())
@@ -160,7 +162,7 @@ def evaluate(path,manifest):
             if tags is not None:
                 IntegerState(model,state,scales,bounds,centers)
                 equal["context"]=targeted(model,data["test"],tags["test"],learning["batch_size"])
-            evidence["same_forward_test"].append({"forwards":budget,**equal})
+            evidence["same_forward_test"].append({"training_forwards":budget,**equal})
         results.append(evidence)
     write_json(destination,{"results":results,"short_context":short})
     return {"run":path.name,"cases":len(results),"exact_discrete_traces":sum(row["trace_exact"] for row in results),
@@ -171,7 +173,17 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--locked-manifest",type=Path,required=True)
     parser.add_argument("runs",nargs="+",type=Path)
+    parser.add_argument("--audit-output-root",type=Path)
     args=parser.parse_args()
     manifest=json.loads(args.locked_manifest.read_text())
-    for run in args.runs:
-        print(json.dumps(evaluate(run,manifest)),flush=True)
+    output=None
+    if args.audit_output_root is not None:
+        now=datetime.now(timezone.utc)
+        output=args.audit_output_root/"E531"/f"{now:%Y%m%dT%H%M%SZ}_{uuid.uuid4().hex[:8]}"
+        output.mkdir(parents=True)
+    results=[evaluate(run,manifest,output) for run in args.runs]
+    for audit in results:
+        print(json.dumps(audit),flush=True)
+    if output is not None:
+        write_json(output/"audit.json",{"results":results,"manifest":manifest,"status":"completed"})
+        print(output.resolve(),flush=True)
