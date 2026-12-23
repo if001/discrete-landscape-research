@@ -167,15 +167,19 @@ def run_retention(rows,probes,seed,config,out,label,allow_staged):
         if not isinstance(field,JointSurface):
             assert beginning==capacity(field)
             dest=out/f"{label}-{kind}.npz"
-            np.savez_compressed(dest,**field.state_dict())
+            continuing=np.random.default_rng([seed,53005])
+            sample_size=min(32,len(rows[-1].base))
+            move(rows[0].base,continuing,sample_size)
+            np.savez_compressed(dest,**field.state_dict(),
+                                candidate_rng=np.asarray(json.dumps(continuing.bit_generator.state)))
             clone=factory(kind)
+            restored=np.random.default_rng()
             with np.load(dest) as source:
-                clone.load_state_dict(dict(source))
+                restored.bit_generator.state=json.loads(source["candidate_rng"].item())
+                clone.load_state_dict({name:source[name] for name in source.files if name!="candidate_rng"})
             assert np.array_equal(forecast(field,probes[0]),forecast(clone,probes[0]))
-            same=np.random.default_rng([seed,53005])
-            other=np.random.default_rng([seed,53005])
-            proposal1=move(rows[-1].base,same,min(32,len(rows[-1].base)))
-            proposal2=move(rows[-1].base,other,min(32,len(rows[-1].base)))
+            proposal1=move(rows[-1].base,continuing,sample_size)
+            proposal2=move(rows[-1].base,restored,sample_size)
             assert all(np.array_equal(a,b) for a,b in zip(proposal1,proposal2,strict=True))
             assert field.predict_delta(rows[-1].base,*proposal1)==clone.predict_delta(rows[-1].base,*proposal2)
             for model in (field,clone):
