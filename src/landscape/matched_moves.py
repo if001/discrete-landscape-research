@@ -17,19 +17,23 @@ def walsh(size):
 
 def matched_pool(base, scale, size, target, count, direction, rng):
     """Generate eight directions per shared support, matching after bounds."""
-    if direction not in ("iid", "orthogonal") or count % 8 or size < 8:
-        raise ValueError("Choose iid or orthogonal directions in blocks of eight")
+    if direction not in ("iid", "orthogonal", "disjoint") or count % 8 or size < 8:
+        raise ValueError("Choose a supported direction in blocks of eight")
     moves, blocks = [], []
     for _ in range(count // 8):
         axes = np.sort(rng.choice(len(base), size, replace=False))
-        prior = base[axes].astype(np.int16)
-        unit = scale[axes]
+        if direction == "disjoint":
+            supports = np.sort(rng.choice(len(base), (8, size), replace=False), axis=1)
+        else:
+            supports = np.broadcast_to(axes, (8, size))
+        prior = base[supports].astype(np.int16)
+        unit = scale[supports]
         gains = rng.uniform(.8, 1.2, size=(8, size))
         iid = rng.choice((-1, 1), size=(8, size))
         rows = rng.choice(size, 8, replace=False)
         columns = rng.permutation(size)
         flip = rng.choice((-1, 1), size)
-        signs = iid if direction == "iid" else walsh(size)[rows][:, columns] * flip
+        signs = walsh(size)[rows][:, columns] * flip if direction == "orthogonal" else iid
         # At a boundary only one sign permits a nonzero move. Keep that axis.
         signs = np.where(prior == 0, 1, np.where(prior == 15, -1, signs))
         cap = np.where(signs > 0, 15 - prior, prior)
@@ -49,11 +53,11 @@ def matched_pool(base, scale, size, target, count, direction, rng):
         actual = signed * unit
         norm = np.linalg.norm(actual, axis=1)
         normalized = actual / norm[:, None]
-        cosines = (normalized @ normalized.T)[np.triu_indices(8, 1)]
+        cosines = np.zeros(28) if direction == "disjoint" else (normalized @ normalized.T)[np.triu_indices(8, 1)]
         blocks.append({"mean_abs_cosine": float(np.abs(cosines).mean()),
                        "max_abs_cosine": float(np.abs(cosines).max())})
-        for change, l2 in zip(signed, norm, strict=True):
-            moves.append((axes, (prior + change).astype(np.int8), float(l2)))
+        for support, old, change, l2 in zip(supports, prior, signed, norm, strict=True):
+            moves.append((support, (old + change).astype(np.int8), float(l2)))
     # Reject a pool that could count the same move twice.
     keys = {(axes.tobytes(), codes.tobytes()) for axes, codes, _ in moves}
     if len(keys) != count:
