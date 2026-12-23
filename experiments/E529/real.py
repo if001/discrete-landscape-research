@@ -119,6 +119,7 @@ def serialize_observations(observations):
 
 def real_case(task,seed,step,state,base,train,transfer_rows,provenance,plan,learning,n_train,out):
     integer=state.integer
+    base=base.astype(np.int8)
     state.set(np.arange(len(base)),base,accepted=True)
     rng=np.random.default_rng([seed,52901,step,ord(task[-1])])
     fit_rows,signal_rows=rng.choice(np.setdiff1d(np.arange(len(train)),transfer_rows),
