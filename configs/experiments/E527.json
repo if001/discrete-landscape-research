@@ -1,0 +1,25 @@
+{
+  "datasets": ["D1", "D2", "D3", "D4"],
+  "seeds": [0, 1, 2],
+  "pilot_seed": 527,
+  "forward_budget": 2520,
+  "pilot_budget": 360,
+  "pool_size": 32,
+  "initial_batch_noise_std": 0.003,
+  "uncertainty_multiplier": 1.0,
+  "transfer_diagnostic_forward_interval": 360,
+  "selection": "gibbs-mix",
+  "methods": {
+    "C0": [1, 8],
+    "C1-2": [2, 4],
+    "C1-4": [4, 2],
+    "C2-2": [2, 4],
+    "C2-4": [4, 2],
+    "C3-2": [2, 4],
+    "C3-4": [4, 2],
+    "C4-2": [2, 4]
+  },
+  "transfer_gain_pp": 5,
+  "transfer_regret_relative_gain": 0.10,
+  "minimum_agreeing_seeds": 2
+}
