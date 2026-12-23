@@ -1,0 +1,9 @@
+{
+  "seeds": [0, 1, 2],
+  "pilot_seed": 524,
+  "candidate_counts": [16, 64],
+  "candidate_axes": 32,
+  "absolute_tolerance": 0.00001,
+  "context_seed": 51353,
+  "tasks": ["D1", "D2", "D3", "D4"]
+}
