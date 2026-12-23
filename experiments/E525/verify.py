@@ -33,6 +33,7 @@ def evaluate_directory(directory,allow_test=False):
     torch.set_float32_matmul_precision("highest")
     error=[]
     rows=[]
+    realized=[]
     splits={}
     short={}
     for row in stored["results"]:
@@ -53,6 +54,12 @@ def evaluate_directory(directory,allow_test=False):
         assert error[-1]<1e-6 and replay["accuracy"]==row["selected"]["accuracy"],case
         cumulative={0:(0,0)}
         observed=set()
+        if method not in ("qat","fp32"):
+            _, integer, _ = legacy.build_arm("rbf",initial,scales,centers,learning,ref)
+            names=integer.names
+            current=legacy.MutableCodes(integer).current.copy()
+            scale=np.concatenate([np.full(integer.codes[n].numel(),scales[n]) for n in names])
+            l0,l2,queries,unchanged,accepted=0,0.,0,0,set()
         with gzip.open(case/"observations.jsonl.gz","rt") as log:
             for i,line in enumerate(log,1):
                 step=json.loads(line)
@@ -62,15 +69,37 @@ def evaluate_directory(directory,allow_test=False):
                 cumulative[i]=tuple(previous+step[key] for previous,key in zip(cumulative[i-1],("forwards","backwards"),strict=True))
                 for c in step.get("candidates",[]):
                     observed.update(c["axes"])
+                    if method not in ("qat","fp32"):
+                        axes=np.asarray(c["axes"],dtype=np.intp)
+                        codes=np.asarray(c["codes"],dtype=np.int16)
+                        shift=codes-current[axes]
+                        if "old_codes" in c:
+                            assert np.array_equal(current[axes],c["old_codes"]),(case,i)
+                        l0+=int(np.count_nonzero(shift))
+                        l2+=float(np.linalg.norm(shift*scale[axes]))
+                        unchanged+=int(not shift.any())
+                        queries+=1
+                if method not in ("qat","fp32") and step["accepted_axes"]:
+                    winner=min(step["candidates"],key=lambda candidate: candidate["delta"] if "delta" in candidate else candidate["loss"])
+                    assert winner["axes"]==step["accepted_axes"],(case,i)
+                    current[np.asarray(winner["axes"],dtype=np.intp)]=np.asarray(winner["codes"],dtype=np.int16)
+                    accepted.update(winner["axes"])
         assert len(cumulative)==row["steps"]+1
         assert cumulative[row["steps"]]==(row["forwards"],row["backwards"])
         assert len(observed)==row["observed_axes"]
         for result in row["validation"]:
             assert cumulative[result["step"]]==(result["forwards"],result["backwards"])
-        if method.startswith("compact"):
+        if method not in ("qat","fp32"):
             end=torch.load(case/"end-state.pt",weights_only=True)
-            assert set(end["field"])=={"axis_group","group_norm","edges","directions","direction_values","active","coefficients","scale_ids","bandwidths"}
-            assert sum(v.numel()*v.element_size() for v in end["field"].values())==row["field_bytes"]
+            saved=np.concatenate([end["codes"][name].numpy().reshape(-1) for name in names]).astype(np.int16)-bounds[0]
+            assert np.array_equal(saved,current),case
+            assert len(accepted)==row["accepted_axes"]
+            if method.startswith("compact"):
+                assert set(end["field"])=={"axis_group","group_norm","edges","directions","direction_values","active","coefficients","scale_ids","bandwidths"}
+                assert sum(v.numel()*v.element_size() for v in end["field"].values())==row["field_bytes"]
+            realized.append({"dataset":task,"seed":seed,"method":method,"candidate_count":queries,
+                             "mean_l0":l0/max(queries,1),"mean_real_l2":l2/max(queries,1),
+                             "unchanged_candidates":unchanged,"end_codes_exact":True})
         if allow_test:
             test=legacy.assess_codes(method,initial,state,scales,centers,bounds,data["test"],learning["batch_size"])
             result={"dataset":task,"seed":seed,"method":method,"selected_step":row["selected"]["step"],
@@ -94,8 +123,10 @@ def evaluate_directory(directory,allow_test=False):
         if dest.exists():
             raise FileExistsError(dest)
         write_json(dest,{"results":rows,"short_context":short})
-    return {"run":directory.name,"confirmed":len(error),"max_validation_nll_difference":max(error,default=0.),
-            "evaluated_test":allow_test}
+    audit={"run":directory.name,"confirmed":len(error),"max_validation_nll_difference":max(error,default=0.),
+           "evaluated_test":allow_test,"verified_traces":len(realized),"realized":realized}
+    write_json(directory/("verified-final.json" if allow_test else "verified-validation.json"),audit)
+    return {key:value for key,value in audit.items() if key!="realized"}
 
 
 def main():
