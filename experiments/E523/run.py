@@ -30,7 +30,7 @@ from landscape.learning import IntegerState
 
 
 def field_at(kind,dim,seed,config):
-    coeff=max(96,int(dim*config["compact_ratio"]))
+    coeff=max(512,int(dim*config["compact_ratio"]))
     widths=config["bandwidths"] if kind in ("mixed","staged") else [config["bandwidths"][1]]*3
     if kind in ("reset","fixed","mixed","staged"):
         return CompactField(np.zeros(dim,dtype=np.int32),coeff,joint=False,seed=seed,bandwidths=widths)
