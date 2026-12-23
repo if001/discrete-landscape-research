@@ -53,9 +53,12 @@ def decide(runs):
         seeds = plan["seeds"]
         if len(seeds) < criteria["seeds_minimum"] or any(set(rows) != set(seeds) for rows in methods.values()):
             raise ValueError(f"Incomplete confirmation seeds for {task}")
-        reference = min(sorted(EXISTING.intersection(methods)),
-                        key=lambda method: mean(row["nll"] for row in methods[method].values()))
+        existing = sorted(EXISTING.intersection(methods))
+        reference = min(existing, key=lambda method: mean(row["nll"] for row in methods[method].values()))
         ref_nll = [methods[reference][seed]["nll"] for seed in seeds]
+        distance_reference = None
+        if task in ("D3", "D4"):
+            distance_reference = max(existing, key=lambda method: mean(map(distance, methods[method].values())))
         comparison = {}
         for method, rows in methods.items():
             if not method.startswith("compact") or method.endswith("-reset"):
@@ -65,9 +68,9 @@ def decide(runs):
             differences = [base - new for base, new in zip(ref_nll, nll, strict=True)]
             passed = rel >= criteria["matched_validation_nll_relative_gain"] and improves(differences, criteria)
             values = {"nll": nll, "relative_nll_gain": rel, "paired_nll_gain": differences}
-            if task in ("D3", "D4"):
+            if distance_reference is not None:
                 acc = [distance(rows[seed]) for seed in seeds]
-                prior_acc = [distance(methods[reference][seed]) for seed in seeds]
+                prior_acc = [distance(methods[distance_reference][seed]) for seed in seeds]
                 gain = [new - base for new, base in zip(acc, prior_acc, strict=True)]
                 short_gain = [value - short[task] for value in acc]
                 limit = criteria["distance_ge_4_validation_accuracy_gain"]
@@ -77,7 +80,7 @@ def decide(runs):
             comparison[method] = {**values, "eligible": passed}
         eligible = [method for method, row in comparison.items() if row["eligible"]]
         winner = max(eligible, key=lambda method: comparison[method]["relative_nll_gain"]) if eligible else None
-        result[task] = {"reference": reference, "reference_nll": ref_nll, "seeds": seeds,
+        result[task] = {"reference": reference, "reference_nll": ref_nll, "distance_reference": distance_reference, "seeds": seeds,
                         "methods": comparison, "extend": winner}
     return {"forward_budget": budget, "datasets": result}
 
