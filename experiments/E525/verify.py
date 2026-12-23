@@ -16,9 +16,42 @@ from experiments.E505 import run as legacy
 from experiments.E513.probe_choices import diagnose
 from experiments.E513.run import ngram,targeted
 from experiments.E514.run import write_json
+from experiments.E521.run import counterfactual_pair
 from experiments.E525.run import dataset_set
 from landscape.learning import IntegerState
 from landscape.panels import sha256
+
+
+def locked_pairs(task, data, tags):
+    held = data["test"].numpy()
+    forbidden = {tuple(row) for split in ("train", "validation", "test") for row in data[split].numpy()}
+    pairs = []
+    for index in range(32):
+        before, after, position = counterfactual_pair(task, held, tags["test"],
+                                                     np.random.default_rng([52517, index]), forbidden)
+        forbidden.add(tuple(after))
+        pairs.append((before, after, position))
+    return pairs
+
+
+@torch.no_grad()
+def pair_following(model, pairs, target_bounds, batch_size):
+    low, high = target_bounds
+    tokens = torch.from_numpy(np.stack([row for before, after, _ in pairs for row in (before, after)]))
+    scores = torch.cat([model(batch[:, :-1]) for batch in tokens.split(batch_size)])
+    cases = []
+    for index, (before, after, pos) in enumerate(pairs):
+        original, changed = scores[2 * index:2 * index + 2, pos - 1]
+        old, new = int(before[pos]), int(after[pos])
+        correct_before = int(original[low:high].argmax()) + low == old
+        correct_after = int(changed[low:high].argmax()) + low == new
+        margin = (changed[new] - changed[old]) - (original[new] - original[old])
+        cases.append({"position": pos, "old": old, "new": new, "before": before.tolist(), "after": after.tolist(),
+                      "both_correct": correct_before and correct_after, "changed_target_correct": correct_after,
+                      "margin_shift": float(margin)})
+    return {"cases": cases, "forwards": len(tokens.split(batch_size)),
+            "both_correct_rate": sum(row["both_correct"] for row in cases) / len(cases),
+            "mean_margin_shift": sum(row["margin_shift"] for row in cases) / len(cases)}
 
 
 def evaluate_directory(directory,allow_test=False):
@@ -36,6 +69,7 @@ def evaluate_directory(directory,allow_test=False):
     realized=[]
     splits={}
     short={}
+    pairs={}
     for row in stored["results"]:
         method,seed,task=(row[k] for k in ("method","seed","dataset"))
         case=directory/task/f"seed-{seed}"/method
@@ -112,8 +146,13 @@ def evaluate_directory(directory,allow_test=False):
                 else:
                     model=IntegerState(initial,state,scales,bounds,centers).model
                 result["context"]=targeted(model,data["test"],tags["test"],learning["batch_size"])
-                result["choices"]=diagnose(model,data["test"],tags["test"],(4,8) if task=="D3" else (0,8),learning["batch_size"])
-                result["extra_test_forwards"]=2*((len(data["test"])+learning["batch_size"]-1)//learning["batch_size"])
+                targets=(4,8) if task=="D3" else (0,8)
+                result["choices"]=diagnose(model,data["test"],tags["test"],targets,learning["batch_size"])
+                if task not in pairs:
+                    pairs[task]=locked_pairs(task,data,tags)
+                result["counterfactual"]=pair_following(model,pairs[task],targets,learning["batch_size"])
+                result["extra_test_forwards"]=(2*((len(data["test"])+learning["batch_size"]-1)//learning["batch_size"])
+                                               +result["counterfactual"]["forwards"])
                 if task not in short:
                     short[task]={n:ngram(data["train"].numpy(),data["test"].numpy(),tags["test"],n,
                                       ref["model"]["vocab"],tags["train"][:,:,0]>0) for n in (1,2,4)}
