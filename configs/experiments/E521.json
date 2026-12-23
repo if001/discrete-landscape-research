@@ -1,0 +1,12 @@
+{
+  "seeds": [0,1,2],
+  "pilot_seed": 521,
+  "datasets": ["D1","D2","D3","D4"],
+  "checkpoint_step": 2048,
+  "observation_count": 96,
+  "pool_count": 32,
+  "axis_count": 64,
+  "signals": ["S0","S1","S2","S3","shuffle"],
+  "source_archive": "E520-diagnosis-20261223T044709Z_946911be.zip",
+  "source_sha256": "beaea816a628692306debf1008e30bb66ada961ceff3ca169647fa5cc03e9756"
+}
