@@ -1,0 +1,18 @@
+{
+  "datasets": ["D1", "D2", "D3", "D4"],
+  "seeds": [0, 1, 2],
+  "pilot_seed": 531,
+  "pilot_steps": {"D1": 128, "D2": 128, "D3": 128, "D4": 128},
+  "reference_steps": 512,
+  "confirm_forwards": 2520,
+  "extended_forwards": 10215,
+  "min_relative_validation_nll_gain": 0.05,
+  "min_distance_accuracy_gain": 0.05,
+  "min_agreeing_seeds": 2,
+  "output_probe_amplitude": 0.05,
+  "output_move_axes": 64,
+  "output_code_increment": 2,
+  "global_move_axes": 256,
+  "global_move_l2": 7.3,
+  "compact_ratio": 0.1
+}
