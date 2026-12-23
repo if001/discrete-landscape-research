@@ -55,3 +55,8 @@ E523では容量を増やしたおよそ1倍の固定係数設定で、中心を
 Colab CPU のコミット `ba7776e` で1,860行の比較と24件の閉ループを確認した。
 成果物は `/MyDrive/discrete-landscape-research/runs/E522/E522-capacity-20261223T050050Z_1e0b3add.zip`。
 SHA-256 `4d9d5cf0fd1f3582b1424b410538d71085c55fbe6d8ddf672951297ec8794125` を照合した。
+
+人工場36パネルの観測点・評価点・混合差用の4点組は、同一設定と乱数で再生成して保存した。
+観測点と評価点の重複がないことを全パネルで確認した。
+成果物は `/MyDrive/discrete-landscape-research/runs/E522/E522-artificial-panels-20261223T051415Z_f0002a35.zip`。
+SHA-256 `72eca80255b486e0b30f99f710dbe38aa13af4b7ad7e176fed8e79257b79b69d` を照合した。
