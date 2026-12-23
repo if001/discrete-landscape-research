@@ -131,7 +131,9 @@ def make_factory(rows,seed,config):
             return JointSurface(n,joint_width=.45,center_limit=512,max_bytes=8*2**20)
         if kind=="center-same-cap":
             cap=RangeField(projection,centers,[widths[1]]).state_bytes()
-            return JointSurface(n,additive="none",joint_width=.45,center_limit=2048,max_bytes=max(cap,1024))
+            empty=JointSurface(n,additive="none",joint_width=.45)
+            minimum=empty.bytes()+n+2*(n+16)
+            return JointSurface(n,additive="none",joint_width=.45,center_limit=2048,max_bytes=max(cap,minimum))
         if kind=="range-compact":
             return RangeField(projection,centers,[widths[1]],compact=True)
         if kind in ("range-mixed","range-staged"):
