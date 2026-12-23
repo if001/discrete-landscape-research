@@ -30,3 +30,32 @@ class PartialForwardTests(unittest.TestCase):
         model.output.weight = model.embedding.weight
         with self.assertRaisesRegex(ValueError, "untied"):
             FinalProjectionCache(model, torch.tensor([[0, 1, 2, 3]]), model.output)
+
+
+class DecoderPrefixTests(unittest.TestCase):
+    def test_earliest_change_controls_suffix(self):
+        from torch.func import functional_call
+        from landscape.partial_forward import DecoderPrefixCache
+
+        model = Decoder(2, 8, 2, 16, 8, 8).eval()
+        tokens = torch.tensor([[0, 1, 2, 3], [2, 3, 4, 5]])
+        cache = DecoderPrefixCache(model, tokens)
+        cases = [
+            (("output.bias",), "head"),
+            (("norm.weight",), "norm"),
+            (("blocks.1.linear2.weight",), "ffn-1"),
+            (("blocks.0.linear1.weight", "output.weight"), "ffn-0"),
+            (("blocks.0.self_attn.in_proj_weight", "blocks.1.linear2.bias"), "block-0"),
+            (("embedding.weight", "blocks.1.norm2.bias"), "full"),
+        ]
+        for names, path in cases:
+            with self.subTest(names=names), torch.no_grad():
+                replacements = {name:model.get_parameter(name)+.01 for name in names}
+                found, route = cache.logits(replacements)
+                reference = functional_call(model, replacements, (tokens,))
+                self.assertEqual(route, path)
+                torch.testing.assert_close(found, reference, rtol=0, atol=1e-5)
+        with torch.no_grad():
+            model.norm.bias.add_(.1)
+        with self.assertRaisesRegex(ValueError, "changed"):
+            cache.logits({})
