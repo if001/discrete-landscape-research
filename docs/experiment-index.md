@@ -52,5 +52,14 @@
 | E529 | 分布・エネルギー場と構造化方向 | 完了 | H41〜H43、H45 | [レポート](../reports/E529/report.md)（小格子の符号付き基底は有用。実モデルで混合分布・方向の優位は未確認） |
 | E530 | 実効的な変形範囲と累積 | 完了 | H44、H45 | [レポート](../reports/E530/report.md)（小格子で帯域による範囲制御を確認。固定容量132条件で再開一致） |
 | E531 | 統合学習 | 完了 | H45、H46 | [レポート](../reports/E531/report.md)（同2,520 Forwardで既存直交探索がD1〜D4の検証NLL最小。延長は基準未達） |
+| E532 | 文献調査と代表方式の選定 | 完了 | H47〜H53 | [レポート](../reports/E532/report.md) |
+| E533 | 共通評価基盤と対照 | 予定 | H47〜H53 | [Phase 10計画](experiment-plan-phase10.md) |
+| E534 | データ由来の場 | 予定 | H47 | [Phase 10計画](experiment-plan-phase10.md) |
+| E535 | 目標状態の伝達 | 予定 | H48 | [Phase 10計画](experiment-plan-phase10.md) |
+| E536 | 直接誤差伝達 | 予定 | H49 | [Phase 10計画](experiment-plan-phase10.md) |
+| E537 | 離散状態遷移 | 予定 | H50 | [Phase 10計画](experiment-plan-phase10.md) |
+| E538 | 局所学習 | 予定 | H51 | [Phase 10計画](experiment-plan-phase10.md) |
+| E539 | 方式の選抜と確認 | 予定 | H52 | [Phase 10計画](experiment-plan-phase10.md) |
+| E540 | 精度と規模の比較 | 予定 | H53 | [Phase 10計画](experiment-plan-phase10.md) |
 
 残りの実験は実験計画に基づき順次追加する。結果が存在する場合のみ、レポートへのリンクと主要結果を記入する。
