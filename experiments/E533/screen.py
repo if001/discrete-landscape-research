@@ -14,7 +14,9 @@ import tempfile
 import uuid
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from run import ROOT, config, dataset_set
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from experiments.E533.run import ROOT, config, dataset_set
 from experiments.E513.run import ngram
 
 
