@@ -1,6 +1,7 @@
 """Run the predeclared CPU shape/precision comparison serially."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,17 +35,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--drive-runs", type=Path, required=True)
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--gate", type=Path, required=True)
     args = p.parse_args()
     cfg = plan()
     candidates = json.loads((ROOT / cfg["candidate_from"]).read_text())["selected"]
-    decisions = json.loads(args.gate.read_text())
-    name = decisions.get("candidate")
-    candidate = next((row for row in candidates if row["method"] == name), None)
-    if decisions.get("run_e540") is not True or not candidate:
-        p.error("E540 requires a disposition from completed E539 and a selected candidate")
-    if name != "D-counter":
-        p.error("This precision study supports the selected D-counter arm")
+    decision = cfg["decision"]
+    name = decision["candidate"]
+    candidate = next(row for row in candidates if row["method"] == name)
+    artifact = args.drive_runs / "E539" / decision["confirmation_result"]
+    with artifact.open("rb") as source:
+        if hashlib.file_digest(source, "sha256").hexdigest() != decision["confirmation_sha256"]:
+            raise ValueError("E539 test artifact does not match the locked E540 decision")
     steps = 2 if args.smoke else cfg["cpu_steps"]
     seeds = [100] if args.smoke else cfg["seeds"]
     tasks = ["D4"] if args.smoke else cfg["tasks"]
