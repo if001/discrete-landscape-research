@@ -32,7 +32,7 @@ def config():
     read=lambda label:json.loads((folder/f"{label}.json").read_text())
     prior=read("E525")
     settings=read("E505")|{key:prior[key] for key in ("pool_size","joint_width","state_budget","compact_ratio","scales")}
-    return {"plan":read("E533"),"learning":read("E501"),"ref":read("E000"),"search":settings}
+    return {"plan":read("E533"),"learning":read("E501"),"ref":read("E000"),"search":settings, "feedback":read("E536")}
 
 
 def engine(method, cfg, seed, rate, custom=None):
