@@ -76,7 +76,7 @@ def main():
     screen = json.loads(args.gate.read_text())
     results = {}
     for eid in ("E534", "E535", "E536", "E537", "E538"):
-        rows = [row for row in screen["records"] if row["experiment"] == eid]
+        rows = [row for row in screen["records"] if row["experiment"] == eid and not row["comparison_only"]]
         if not any(row["eligible"] for row in rows):
             arm = min(rows, key=lambda row: row["tasks"]["D4"]["median"]["nll"])
             if eid == "E537":
