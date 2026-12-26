@@ -59,7 +59,7 @@
 | E536 | 固定投影による直接フィードバック | 完了 | H49 | [レポート](../reports/E536/report.md) |
 | E537 | 離散状態遷移 | 予定 | H50 | [Phase 10計画](experiment-plan-phase10.md) |
 | E538 | 局所学習 | 予定 | H51 | [Phase 10計画](experiment-plan-phase10.md) |
-| E539 | 方式の選抜と確認 | 予定 | H52 | [Phase 10計画](experiment-plan-phase10.md) |
+| E539 | 方式の選抜と確認 | 完了 | H52 | [レポート](../reports/E539/report.md) |
 | E540 | 精度と規模の比較 | 予定 | H53 | [Phase 10計画](experiment-plan-phase10.md) |
 
 残りの実験は実験計画に基づき順次追加する。結果が存在する場合のみ、レポートへのリンクと主要結果を記入する。
