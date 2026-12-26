@@ -131,6 +131,7 @@ class Search:
     def state_dict(self):
         return {"codes":self.state.integer.codes,"field":self.field.state_dict(),
                 "best_gain":self.state.best_gain,"best_code":self.state.best_code,
+                "diagnostics":{k:getattr(self.state,k) for k in ("visits","residuals") if hasattr(self.state,k)},
                 "rng":[r.bit_generator.state for r in (self.rng,self.choice,self.replay)],"step":self.step_index}
 
     def load_state_dict(self,data):
@@ -140,6 +141,11 @@ class Search:
         self.field.load_state_dict(data["field"])
         self.state.best_gain[:]=data["best_gain"]
         self.state.best_code[:]=data["best_code"]
+        for k in ("visits","residuals"):
+            if k in data.get("diagnostics",{}):
+                setattr(self.state,k,data["diagnostics"][k].copy())
+            elif hasattr(self.state,k):
+                delattr(self.state,k)
         self.step_index=data["step"]
         for r,v in zip((self.rng,self.choice,self.replay),data["rng"],strict=True):
             r.bit_generator.state=v
@@ -147,5 +153,6 @@ class Search:
     def memory(self):
         integer=self.state.integer
         return memory({"codes":integer.codes,"decoded_reference":integer.params,"buffers":list(integer.model.buffers()),
-                       "field":self.field.state_dict(),"proposal_state":[self.state.current,self.state.best_gain,self.state.best_code],
+                       "field":self.field.state_dict(),"proposal_state":[self.state.current,self.state.best_gain,self.state.best_code,
+                       getattr(self.state,"visits",None),getattr(self.state,"residuals",None)],
                        "scales_offsets":np.array([*integer.scales.values(),*integer.centers.values()])},{"codes":4})

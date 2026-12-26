@@ -92,24 +92,30 @@ def run(args, custom):
           "changed","saturated","accepted_axes")
     counters=dict.fromkeys(keys,0)
     total=step=0
+    spec=cfg["ref"]["model"]
+    per_token=2*(spec["layers"]*(4*spec["width"]**2+2*spec["width"]*spec["ff_width"])+spec["width"]*spec["vocab"])
+    per_token+=4*spec["layers"]*spec["width"]*spec["context"]
+    full_flops=per_token*batch*spec["context"]
     step_metrics=[]
     validate=lambda: evaluate(model,sets["validation"],batch,None if tags is None else tags["validation"])
     timeline=[{"step":0,"seconds":0,**validate()}]
     snapshots=0.
     while step<args.steps or args.seconds is not None:
-        chosen=rng.choice(train,batch,replace=False)
         if args.seconds is not None:
             begin=perf_counter()
             last=copy.deepcopy(model.state_dict())
             prior_rng=copy.deepcopy(rng.bit_generator.state)
             snapshots+=perf_counter()-begin
+        chosen=rng.choice(train,batch,replace=False)
         start=perf_counter()
         row=model.step(sets["train"][chosen])
         elapsed=perf_counter()-start
         if args.seconds is not None and total+elapsed>args.seconds:
             model.load_state_dict(last)
+            rng.bit_generator.state=prior_rng
             break
         total+=elapsed
+        row["estimated_flops"]=int(row.get("estimated_flops",0)+full_flops*(row.get("full_f",0)+2*row.get("full_b",0)))
         step+=1
         for key in keys:
             counters[key]+=row.get(key,0)
@@ -125,7 +131,7 @@ def run(args, custom):
     params=vars(args)|{"output_root":str(args.output_root)}
     write_json(out/"config.json",{"arguments":params,**cfg})
     write_json(out/"metadata.json",{"status":"completed","device":"cpu","torch":str(torch.__version__),
-        "platform":platform.platform(),"git":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+        "platform":platform.platform(),"cpu_model":next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),None),"git":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
         "threads":torch.get_num_threads(),"cpu_count":os.cpu_count()})
     write_json(out/"summary.json",{"task":args.task,"method":args.method,"seed":args.seed,"lr":args.rate,
         "step":step,"training_seconds":total,"time_limit":args.seconds,"snapshot_seconds":snapshots,
@@ -136,7 +142,7 @@ def run(args, custom):
         "logical_bytes":math.ceil(sum(m["logical_bits"] for m in memory.values())/8),
         "curve":timeline})
     write_json(out/"observations.json",step_metrics)
-    torch.save({"model":model.state_dict(),"data_rng":rng.bit_generator.state if args.seconds is None else prior_rng,
+    torch.save({"model":model.state_dict(),"data_rng":rng.bit_generator.state,
                 "step":step},out/"checkpoint.pt")
     print(out.resolve(),flush=True)
 
