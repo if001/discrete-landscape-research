@@ -17,7 +17,7 @@ def transition(code, displacement, rng, bounds, mode="sr", counter=None, thresho
         # Consume outward evidence at the boundaries even before a pulse.
         outward = ((code == low) & (counter < 0)) | ((code == high) & (counter > 0))
         counter.masked_fill_(outward, 0)
-        return (code + pulse).clamp(low, high)
+        return (code.to(torch.int16) + pulse).clamp(low, high).to(code.dtype)
     proposed = (code.float() + displacement).clamp(low, high)
     if mode == "round":
         return proposed.round().to(torch.int8)

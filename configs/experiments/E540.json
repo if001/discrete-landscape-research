@@ -1,0 +1,36 @@
+{
+  "candidate_from": "configs/experiments/E539.json",
+  "model_sizes": {
+    "base": {
+      "width": 64,
+      "ff_width": 128
+    },
+    "wide": {
+      "width": 96,
+      "ff_width": 192
+    }
+  },
+  "bits": [
+    2,
+    4,
+    8
+  ],
+  "tasks": [
+    "D3",
+    "D4"
+  ],
+  "seeds": [
+    3,
+    4,
+    5
+  ],
+  "cpu_steps": 512,
+  "r0_rate": 0.002,
+  "calibration_bits": 4,
+  "gpu_cap_margin_mib": 2,
+  "decision": {
+    "candidate": "D-counter",
+    "confirmation_result": "test-results-d3f69ca6.json",
+    "confirmation_sha256": "4ae77925927629db085f8ebb0c102dc5b67ce00f17c6e4186625ff43c463ad79"
+  }
+}

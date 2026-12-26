@@ -181,3 +181,15 @@ U07では量子化格子の入れ子関係・スケールの互換性が必要�
 Surrogate Optimization、Bayesian Optimization、Gaussian Process、Kernel Regression、Compressed Sensing、Thin Plate Spline、Discrete Fourier Analysis、Local Entropy、統計力学の離散シナプス・スピングラス、物理学的局所学習、情報理論・粗視化。
 
 既存研究との差分・新規性は今後の調査事項とする。
+
+## 9. Phase 10の検証状況
+
+| 仮説 | 判断 |
+|---|---|
+| H47 | 累積場は同一方式の毎バッチリセットよりNLLが高かった。同じ学習率のC-matrixに対して、局所最小化の改善はリセット条件で観測された。 [E534](../reports/E534/report.md) |
+| H48 | 目標方向の効果はシャッフル対照で観測された。恒等写像・低ランク逆写像とも長距離の選抜基準を満たさなかった。 [E535](../reports/E535/report.md) |
+| H49 | C-blockの全体BPを使わない更新は動作し、D4では短文脈対照を2 seedで上回った。D1の同時間基準を満たさなかった。 [E536](../reports/E536/report.md) |
+| H50 | 通常BP信号と組み合わせたD-counterはD4のNLLを改善した。E-localの信号での同率比較ではSRを上回らなかった。 [E537](../reports/E537/report.md) |
+| H51 | 局所CEでautogradの保存容量が約46%減少した。D3/D4の独立testで長距離性能は基準に届かなかった。 [E538](../reports/E538/report.md) [E539](../reports/E539/report.md) |
+| H52 | 独立確認でD-counterのD4品質と論理永続容量に改善が見られた。総合目標は両方式が未達だった。 [E539](../reports/E539/report.md) |
+| H53 | 2.19倍規模のINT4で小さい論理・実永続容量を確認した。CPU学習時間は増加し、固定VRAMでの収容・品質は未検証。 [E540](../reports/E540/report.md) |
