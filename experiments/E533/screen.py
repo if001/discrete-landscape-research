@@ -40,8 +40,11 @@ def archive(directory, source, *extra):
     return {"path": str(destination), "sha256": digest, "runs": sum(entry.name == "metadata.json" for entry in inputs)}
 
 
-def trial(experiment, task, method, rate, seed, steps, runs, seconds=None, batch=None):
-    command = [sys.executable, f"experiments/{experiment}/run.py", "--task", task, "--method", method,
+def trial(experiment, task, method, rate, seed, steps, runs, seconds=None, batch=None, modules=""):
+    command = [sys.executable, f"experiments/{experiment}/run.py"]
+    if modules:
+        command.append(modules)
+    command += ["--task", task, "--method", method,
                "--rate", str(rate), "--seed", str(seed), "--steps", str(steps), "--output-root", str(runs)]
     if seconds is not None:
         command += ["--seconds", str(seconds)]
