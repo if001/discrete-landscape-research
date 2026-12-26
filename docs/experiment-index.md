@@ -54,7 +54,7 @@
 | E531 | 統合学習 | 完了 | H45、H46 | [レポート](../reports/E531/report.md)（同2,520 Forwardで既存直交探索がD1〜D4の検証NLL最小。延長は基準未達） |
 | E532 | 文献調査と代表方式の選定 | 完了 | H47〜H53 | [レポート](../reports/E532/report.md) |
 | E533 | 共通評価基盤と対照 | 完了 | H47〜H53 | [レポート](../reports/E533/report.md) |
-| E534 | データ由来の場 | 予定 | H47 | [Phase 10計画](experiment-plan-phase10.md) |
+| E534 | データ由来の場 | 完了 | H47 | [レポート](../reports/E534/report.md) |
 | E535 | 目標状態の伝達 | 予定 | H48 | [Phase 10計画](experiment-plan-phase10.md) |
 | E536 | 直接誤差伝達 | 予定 | H49 | [Phase 10計画](experiment-plan-phase10.md) |
 | E537 | 離散状態遷移 | 予定 | H50 | [Phase 10計画](experiment-plan-phase10.md) |
