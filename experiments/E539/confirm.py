@@ -214,6 +214,9 @@ def main():
     torch.set_num_threads(cfg["plan"]["threads"])
     torch.set_float32_matmul_precision("highest")
     gate = json.loads(args.gate.read_text())
+    lock = json.loads((ROOT / "configs/experiments/E539.json").read_text())
+    if lock["screen_sha256"] != sha(args.gate) or lock["selected"] != gate["selected"]:
+        raise ValueError("Drive screening result and Git's locked confirmation config do not match")
     if args.stage == "train":
         train(args, gate, cfg)
     else:
