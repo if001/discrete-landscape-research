@@ -1,0 +1,14 @@
+{
+  "candidate_from": "configs/experiments/E539.json",
+  "model_sizes": {
+    "base": {"width": 64, "ff_width": 128},
+    "wide": {"width": 96, "ff_width": 192}
+  },
+  "bits": [2,4,8],
+  "tasks": ["D3","D4"],
+  "seeds": [3,4,5],
+  "cpu_steps": 512,
+  "r0_rate": 0.002,
+  "calibration_bits": 4,
+  "gpu_cap_margin_mib": 2
+}

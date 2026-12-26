@@ -17,8 +17,17 @@ def initial_model(config, seed):
     ref = config["ref"]
     torch.manual_seed(0)
     calibrator = legacy.old.Decoder(**ref["model"])
-    matrix = legacy.old.DiscreteWeights(calibrator, *config["learning"]["int4_bounds"]).scales
+    bounds = config["learning"]["int4_bounds"]
+    calibration_bounds = config.get("calibration_bounds", bounds)
+    matrix = legacy.old.DiscreteWeights(calibrator, *calibration_bounds).scales
     scales, centers = lattice_for(calibrator,matrix,False)
+    if bounds != calibration_bounds:
+        low, high = bounds
+        base_low, base_high = calibration_bounds
+        factor = (base_high - base_low) / (high - low)
+        for name, base_scale in scales.items():
+            scales[name] = base_scale * factor
+            centers[name] = centers.get(name, 0.) + base_low * base_scale - low * scales[name]
     torch.manual_seed(seed)
     return legacy.old.Decoder(**ref["model"]).eval(), scales, centers
 
@@ -49,7 +58,8 @@ class LowBit:
         return memory({"codes":self.codes.q,"counter":self.codes.counters,
                        "scales_offsets":np.array([*self.codes.scales.values(),*self.codes.centers.values()]),
                        "buffers":self.codes.buffers,"auxiliary":self.auxiliary(),
-                       "rounding_rng":self.codes.rng.get_state()}, {"codes":4,"counter":4})
+                       "rounding_rng":self.codes.rng.get_state()},
+                      {"codes":(self.codes.bounds[1]-self.codes.bounds[0]).bit_length(),"counter":4})
 
 
 class BPDirect(LowBit):

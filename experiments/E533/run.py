@@ -67,8 +67,8 @@ def rss():
         return int(next(line.split()[1] for line in f if line.startswith("VmRSS:")))
 
 
-def run(args, custom):
-    cfg=config()
+def run(args, custom, settings=None):
+    cfg=config() if settings is None else settings
     torch.set_num_threads(cfg["plan"]["threads"])
     torch.set_float32_matmul_precision("highest")
     torch.manual_seed(args.seed)
@@ -147,7 +147,7 @@ def run(args, custom):
     print(out.resolve(),flush=True)
 
 
-def main(experiment="E533",custom=None):
+def parser(experiment):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--method",required=True)
     p.add_argument("--task",choices=("D1","D2","D3","D4"),required=True)
@@ -159,7 +159,11 @@ def main(experiment="E533",custom=None):
     p.add_argument("--interval",type=int,default=64)
     p.add_argument("--output-root",type=Path,default=ROOT/"runs")
     p.set_defaults(experiment=experiment)
-    run(p.parse_args(),custom)
+    return p
+
+
+def main(experiment="E533",custom=None):
+    run(parser(experiment).parse_args(),custom)
 
 
 if __name__=="__main__":
