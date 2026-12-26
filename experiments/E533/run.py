@@ -100,6 +100,7 @@ def run(args, custom):
     validate=lambda: evaluate(model,sets["validation"],batch,None if tags is None else tags["validation"])
     timeline=[{"step":0,"seconds":0,**validate()}]
     snapshots=0.
+    failure=None
     while step<args.steps or args.seconds is not None:
         if args.seconds is not None:
             begin=perf_counter()
@@ -114,6 +115,14 @@ def run(args, custom):
             model.load_state_dict(last)
             rng.bit_generator.state=prior_rng
             break
+        invalid=[key for key in ("loss","block_losses","target_errors","inverse_errors")
+                 if any(not math.isfinite(value) for value in np.atleast_1d(row.get(key, [])))]
+        if invalid:
+            failure={"attempted_step":step+1,"metrics":invalid}
+            if args.seconds is not None:
+                model.load_state_dict(last)
+                rng.bit_generator.state=prior_rng
+            break
         total+=elapsed
         row["estimated_flops"]=int(row.get("estimated_flops",0)+full_flops*(row.get("full_f",0)+2*row.get("full_b",0)))
         step+=1
@@ -122,7 +131,7 @@ def run(args, custom):
         step_metrics.append({"step":step,"seconds":total,"rows":chosen.tolist(),**row})
         if step%args.interval==0 or step==args.steps:
             timeline.append({"step":step,"seconds":total,**validate()})
-    if timeline[-1]["step"]!=step:
+    if failure is None and timeline[-1]["step"]!=step:
         timeline.append({"step":step,"seconds":total,**validate()})
     high=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     memory=model.memory()
@@ -130,11 +139,11 @@ def run(args, custom):
     out.mkdir(parents=True)
     params=vars(args)|{"output_root":str(args.output_root)}
     write_json(out/"config.json",{"arguments":params,**cfg})
-    write_json(out/"metadata.json",{"status":"completed","device":"cpu","torch":str(torch.__version__),
+    write_json(out/"metadata.json",{"status":"completed" if failure is None else "nonfinite","device":"cpu","torch":str(torch.__version__),
         "platform":platform.platform(),"cpu_model":next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),None),"git":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
         "threads":torch.get_num_threads(),"cpu_count":os.cpu_count()})
     write_json(out/"summary.json",{"task":args.task,"method":args.method,"seed":args.seed,"lr":args.rate,
-        "step":step,"training_seconds":total,"time_limit":args.seconds,"snapshot_seconds":snapshots,
+        "step":step,"failure":failure,"training_seconds":total,"time_limit":args.seconds,"snapshot_seconds":snapshots,
         "presented_tokens":step*batch*cfg["ref"]["model"]["context"],
         "processed_full_forward_tokens":counters["full_f"]*batch*cfg["ref"]["model"]["context"],
         "budget":counters,"peak_rss_kib":high,"initial_rss_kib":base_rss,"before_training_rss_kib":model_before_training_rss,

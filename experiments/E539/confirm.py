@@ -134,6 +134,10 @@ def test(args, gate, cfg):
             task, mode = summary["task"], summary["mode"]
             sets, tags, split = data[task]
             for row in summary["rows"]:
+                if row.get("failure") is not None:
+                    results.append({"task": task, "mode": mode, "method": row["method"], "seed": row["seed"],
+                                    "run_id": row["run_id"], "test": None, "failure": row["failure"]})
+                    continue
                 model = engine(row["method"], cfg, row["seed"], row["lr"], implementations)
                 checkpoint = torch.load(io.BytesIO(saved.read(row["run_id"] + "/checkpoint.pt")),
                                         weights_only=False, map_location="cpu")
@@ -167,6 +171,12 @@ def assess(rows, short, plan):
         if method in ("R0", "R1", "R2"):
             continue
         base = matched[task, "R0", seed]
+        if base["test"] is None:
+            raise ValueError(f"FP32 reference diverged at {task}, seed {seed}")
+        if row["test"] is None:
+            by_method[method].append({"task": task, "seed": seed, "failure": row["failure"],
+                                      "quality_pass": False})
+            continue
         threshold = base["validation"][-1]["nll"] + gap
         moment = next((point["seconds"] for point in row["validation"] if point["nll"] <= threshold), None)
         anchor = next((point["seconds"] for point in base["validation"] if point["nll"] <= threshold), None)
@@ -190,10 +200,12 @@ def assess(rows, short, plan):
         components = {}
         for task in TASKS:
             group = [row for row in results if row["task"] == task]
+            completed = [row for row in group if "failure" not in row]
             components[task] = {
-                "per_seed": group, "stats": {key: {"mean": mean(row[key] for row in group),
-                                                   "median": median(row[key] for row in group),
-                                                   "sd": pstdev(row[key] for row in group)} for key in keys},
+                "per_seed": group, "stats": {key: {"mean": mean(row[key] for row in completed),
+                                                   "median": median(row[key] for row in completed),
+                                                   "sd": pstdev(row[key] for row in completed)}
+                                              for key in keys} if completed else {},
                 "passes": sum(row["quality_pass"] and row["speed_pass"] and row["long_pass"] and
                               max(row["packed_ratio"], row["rss_ratio"]) <= aim["maximum_memory_ratio"]
                               for row in group),
