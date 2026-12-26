@@ -57,7 +57,7 @@
 | E534 | データ由来の場 | 完了 | H47 | [レポート](../reports/E534/report.md) |
 | E535 | 目標状態の伝達 | 完了 | H48 | [レポート](../reports/E535/report.md) |
 | E536 | 固定投影による直接フィードバック | 完了 | H49 | [レポート](../reports/E536/report.md) |
-| E537 | 離散状態遷移 | 予定 | H50 | [Phase 10計画](experiment-plan-phase10.md) |
+| E537 | 離散状態遷移 | 完了 | H50 | [レポート](../reports/E537/report.md) |
 | E538 | 局所学習 | 予定 | H51 | [Phase 10計画](experiment-plan-phase10.md) |
 | E539 | 方式の選抜と確認 | 予定 | H52 | [Phase 10計画](experiment-plan-phase10.md) |
 | E540 | 精度と規模の比較 | 予定 | H53 | [Phase 10計画](experiment-plan-phase10.md) |
