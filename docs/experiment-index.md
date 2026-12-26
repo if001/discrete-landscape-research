@@ -57,7 +57,7 @@
 | E534 | データ由来の場 | 予定 | H47 | [Phase 10計画](experiment-plan-phase10.md) |
 | E535 | 目標状態の伝達 | 予定 | H48 | [Phase 10計画](experiment-plan-phase10.md) |
 | E536 | 直接誤差伝達 | 予定 | H49 | [Phase 10計画](experiment-plan-phase10.md) |
-| E537 | 離散状態遷移 | 予定 | H50 | [Phase 10計画](experiment-plan-phase10.md) |
+| E537 | 離散状態遷移 | 完了 | H50 | [レポート](../reports/E537/report.md) |
 | E538 | 局所学習 | 予定 | H51 | [Phase 10計画](experiment-plan-phase10.md) |
 | E539 | 方式の選抜と確認 | 予定 | H52 | [Phase 10計画](experiment-plan-phase10.md) |
 | E540 | 精度と規模の比較 | 予定 | H53 | [Phase 10計画](experiment-plan-phase10.md) |
