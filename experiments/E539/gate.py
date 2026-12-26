@@ -79,7 +79,9 @@ def select(inputs, plan):
                                              ("nll", "packed", "actual", "rss", "same_data_nll", "same_data_seconds")},
                                   "long_acc": median(row["long_acc"] for row in paired) if task == "D4" else None}
             eligible = all(info["passes"] >= criterion["screening_min_seeds"] for info in taskwise.values())
-            records.append({"experiment": exp, "method": method, "eligible": eligible, "tasks": taskwise,
+            comparator = method == "C-matrix"
+            records.append({"experiment": exp, "method": method, "eligible": eligible and not comparator,
+                            "thresholds_met": eligible, "comparison_only": comparator, "tasks": taskwise,
                             "rates": {task: selected[task][method] for task in plan["tasks"]}})
     qualifying = [row for row in records if row["eligible"]]
 
