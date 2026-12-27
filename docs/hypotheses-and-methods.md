@@ -200,3 +200,15 @@ Surrogate Optimization、Bayesian Optimization、Gaussian Process、Kernel Regre
 | H51 | 局所CEでautogradの保存容量が約46%減少した。D3/D4の独立testで長距離性能は基準に届かなかった。 [E538](../reports/E538/report.md) [E539](../reports/E539/report.md) |
 | H52 | 独立確認でD-counterのD4品質と論理永続容量に改善が見られた。総合目標は両方式が未達だった。 [E539](../reports/E539/report.md) |
 | H53 | 2.19倍規模のINT4で小さい論理・実永続容量を確認した。CPU学習時間は増加し、固定VRAMでの収容・品質は未検証。 [E540](../reports/E540/report.md) |
+
+## 10. Phase 11の検証状況
+
+| 仮説 | 判断 |
+|---|---|
+| H54 | D4では更新回数と実数変位を近づけても蓄積の利点が残った。D3で同程度の更新量への統制は未成立。 [E542](../reports/E542/report.md) |
+| H55 | 512 stepで情報を減らした条件に同等以上の検証成績が見られた。独立確認ではD3の再現性に限界が残った。 [E543](../reports/E543/report.md) [E546](../reports/E546/report.md) |
+| H56 | 約2 bitの符号と粗い確率を使う条件で、D4の品質を維持した。信号の強度と学習率で結果が変わった。 [E543](../reports/E543/report.md) |
+| H57 | 閾値4の蓄積は符号とテンソル平均確率を使う条件の長距離精度を改善した。残留値の3 bit保存と再開一致を確認した。 [E544](../reports/E544/report.md) |
+| H58 | 更新量が近いINT8とINT4で長距離精度に差が残った。今回の2種の信号ではINT4の検証NLLが最小だった。 [E545](../reports/E545/report.md) |
+| H59 | D1、D2、D4で限定支持。D3は3/5 seedで総合基準に届かなかった。 [E546](../reports/E546/report.md) |
+| H60 | E546の拡張条件に届かず、未検証。 [E546](../reports/E546/report.md) |
