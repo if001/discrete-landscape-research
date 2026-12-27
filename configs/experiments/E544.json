@@ -1,0 +1,360 @@
+{
+  "tasks": [
+    "D3",
+    "D4"
+  ],
+  "pilot_seed": 100,
+  "screening_seeds": [
+    0,
+    1,
+    2
+  ],
+  "screening_steps": 512,
+  "validation_interval": 128,
+  "max_conditions": 12,
+  "promising_nll_margin": 0.12,
+  "promising_long_distance_margin": 0.1,
+  "methods": {
+    "grad-fp32-immediate": {
+      "rule": "immediate",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 1,
+      "lr": 3.2,
+      "source": "grad-fp32"
+    },
+    "grad-fp32-T4": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 4,
+      "lr": 3.2,
+      "source": "grad-fp32"
+    },
+    "grad-fp32-T7": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 7,
+      "lr": 3.2,
+      "source": "grad-fp32"
+    },
+    "sign-group-immediate": {
+      "rule": "immediate",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 1,
+      "lr": 6.4,
+      "source": "sign-group"
+    },
+    "sign-group-T4": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 4,
+      "lr": 6.4,
+      "source": "sign-group"
+    },
+    "sign-group-T7": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 7,
+      "lr": 6.4,
+      "source": "sign-group"
+    },
+    "prob-2level-immediate": {
+      "rule": "immediate",
+      "signal": "prob",
+      "signal_bits": 2,
+      "levels": [
+        0,
+        1
+      ],
+      "threshold": 1,
+      "lr": 6.4,
+      "source": "prob-2level"
+    },
+    "prob-2level-T4": {
+      "rule": "counter",
+      "signal": "prob",
+      "signal_bits": 2,
+      "levels": [
+        0,
+        1
+      ],
+      "threshold": 4,
+      "lr": 6.4,
+      "source": "prob-2level"
+    },
+    "prob-2level-T7": {
+      "rule": "counter",
+      "signal": "prob",
+      "signal_bits": 2,
+      "levels": [
+        0,
+        1
+      ],
+      "threshold": 7,
+      "lr": 6.4,
+      "source": "prob-2level"
+    },
+    "prob-4level-immediate": {
+      "rule": "immediate",
+      "signal": "prob",
+      "signal_bits": 3,
+      "levels": [
+        0,
+        0.25,
+        0.5,
+        1
+      ],
+      "threshold": 1,
+      "lr": 3.2,
+      "source": "prob-4level"
+    },
+    "prob-4level-T4": {
+      "rule": "counter",
+      "signal": "prob",
+      "signal_bits": 3,
+      "levels": [
+        0,
+        0.25,
+        0.5,
+        1
+      ],
+      "threshold": 4,
+      "lr": 3.2,
+      "source": "prob-4level"
+    },
+    "prob-4level-T7": {
+      "rule": "counter",
+      "signal": "prob",
+      "signal_bits": 3,
+      "levels": [
+        0,
+        0.25,
+        0.5,
+        1
+      ],
+      "threshold": 7,
+      "lr": 3.2,
+      "source": "prob-4level"
+    }
+  },
+  "selection": {
+    "evaluated": [
+      {
+        "method": "grad-int4",
+        "rate": 3.2,
+        "nll_gaps": [
+          0.08848249912261963,
+          -0.023541688919067383
+        ],
+        "context_gaps": [
+          0.07845433255269318,
+          0.01953125
+        ],
+        "bits": 4,
+        "promising": true
+      },
+      {
+        "method": "grad-int4",
+        "rate": 6.4,
+        "nll_gaps": [
+          0.05921065807342529,
+          -0.03898739814758301
+        ],
+        "context_gaps": [
+          0.08196721311475408,
+          -0.109375
+        ],
+        "bits": 4,
+        "promising": true
+      },
+      {
+        "method": "grad-int8",
+        "rate": 3.2,
+        "nll_gaps": [
+          -0.0022237300872802734,
+          0.015415549278259277
+        ],
+        "context_gaps": [
+          0.010538641686182681,
+          0.0234375
+        ],
+        "bits": 8,
+        "promising": true
+      },
+      {
+        "method": "grad-int8",
+        "rate": 6.4,
+        "nll_gaps": [
+          0.027648329734802246,
+          -0.041100144386291504
+        ],
+        "context_gaps": [
+          -0.0011709601873536313,
+          -0.1015625
+        ],
+        "bits": 8,
+        "promising": true
+      },
+      {
+        "method": "prob-2level",
+        "rate": 3.2,
+        "nll_gaps": [
+          0.20704317092895508,
+          0.06123936176300049
+        ],
+        "context_gaps": [
+          0.12880562060889933,
+          0.7109375
+        ],
+        "bits": 2,
+        "promising": false
+      },
+      {
+        "method": "prob-2level",
+        "rate": 6.4,
+        "nll_gaps": [
+          0.036662936210632324,
+          -0.018078088760375977
+        ],
+        "context_gaps": [
+          0.0023419203747072626,
+          -0.1015625
+        ],
+        "bits": 2,
+        "promising": true
+      },
+      {
+        "method": "prob-4level",
+        "rate": 3.2,
+        "nll_gaps": [
+          -0.041591763496398926,
+          0.03018784523010254
+        ],
+        "context_gaps": [
+          -0.03981264637002335,
+          0.29296875
+        ],
+        "bits": 3,
+        "promising": false
+      },
+      {
+        "method": "prob-4level",
+        "rate": 6.4,
+        "nll_gaps": [
+          0.002314925193786621,
+          -0.04637420177459717
+        ],
+        "context_gaps": [
+          0.007025761124121788,
+          -0.1015625
+        ],
+        "bits": 3,
+        "promising": true
+      },
+      {
+        "method": "sign-fixed-high",
+        "rate": 3.2,
+        "nll_gaps": [
+          0.1174079179763794,
+          -0.03485989570617676
+        ],
+        "context_gaps": [
+          0.15573770491803285,
+          -0.05078125
+        ],
+        "bits": 2,
+        "promising": false
+      },
+      {
+        "method": "sign-group",
+        "rate": 3.2,
+        "nll_gaps": [
+          0.013360381126403809,
+          0.05413675308227539
+        ],
+        "context_gaps": [
+          0.03395784543325531,
+          0.5546875
+        ],
+        "bits": 2,
+        "promising": false
+      },
+      {
+        "method": "sign-group",
+        "rate": 6.4,
+        "nll_gaps": [
+          -0.035199642181396484,
+          -0.05989944934844971
+        ],
+        "context_gaps": [
+          -0.03981264637002335,
+          -0.109375
+        ],
+        "bits": 2,
+        "promising": true
+      }
+    ],
+    "signals": [
+      {
+        "method": "grad-fp32",
+        "rate": 3.2
+      },
+      {
+        "method": "sign-group",
+        "rate": 6.4,
+        "nll_gaps": [
+          -0.035199642181396484,
+          -0.05989944934844971
+        ],
+        "context_gaps": [
+          -0.03981264637002335,
+          -0.109375
+        ],
+        "bits": 2,
+        "promising": true
+      },
+      {
+        "method": "prob-2level",
+        "rate": 6.4,
+        "nll_gaps": [
+          0.036662936210632324,
+          -0.018078088760375977
+        ],
+        "context_gaps": [
+          0.0023419203747072626,
+          -0.1015625
+        ],
+        "bits": 2,
+        "promising": true
+      },
+      {
+        "method": "prob-4level",
+        "rate": 3.2,
+        "nll_gaps": [
+          -0.041591763496398926,
+          0.03018784523010254
+        ],
+        "context_gaps": [
+          -0.03981264637002335,
+          0.29296875
+        ],
+        "bits": 3,
+        "promising": false
+      }
+    ],
+    "alternative_threshold": 7,
+    "source_sha256": {
+      "E542-fixed-20261227T103025Z_6ed46f2e.zip": "34aec036ea3f45db2173b7158bb161ad7acb71ca85b7ac58298e1bbd37ee5478",
+      "E543-screen-20261227T104253Z_ad8cb576.zip": "fc27730263d4bd652dca749ee27df9def7ce77de3b5ee099ca4382f659d9ec10",
+      "E542-matched-20261227T103512Z_1656db68.zip": "352aaa4dff9a4ada659fc7d4a2bd1c275ff858683a375debb10bdbbd398073c7"
+    }
+  }
+}
