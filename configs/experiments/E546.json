@@ -1,0 +1,615 @@
+{
+  "tasks": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "confirmation_seeds": [
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "confirmation_steps": 2048,
+  "validation_interval": 128,
+  "cpu_jobs": 2,
+  "reserve_data_seed": 546271,
+  "test_sequences": 128,
+  "pairs": 64,
+  "locked_reserve_sha256": {
+    "D2": "8310d84d681e3f45db834dd61f127d1abb2f18184c01c22a4446e6e0520ec1e0",
+    "D3": "e7760a32ee93e4d38ba2ad637b5930ec3db5f881f4d18511881b63f204ec08e0",
+    "D4": "45cdd8b80c43da72564713ad997a1f078d44208ba8b40a12bccd8eea2a54de73"
+  },
+  "criteria": {
+    "max_nll_increase": 0.048790164169432,
+    "max_distance_deficit": 0.05,
+    "max_pair_deficit": 0.05,
+    "absolute_long_accuracy": 0.9,
+    "min_passing_seeds": 4
+  },
+  "reference_rates": {
+    "R0": {
+      "D1": 0.002,
+      "D2": 0.002,
+      "D3": 0.002,
+      "D4": 0.002
+    },
+    "R1": {
+      "D1": 0.002,
+      "D2": 0.002,
+      "D3": 0.002,
+      "D4": 0.002
+    },
+    "D-SR": {
+      "D1": 0.8,
+      "D2": 0.8,
+      "D3": 0.2,
+      "D4": 0.2
+    },
+    "D-counter": {
+      "D1": 3.2,
+      "D2": 3.2,
+      "D3": 3.2,
+      "D4": 3.2
+    }
+  },
+  "methods": {
+    "signal-candidate": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 4,
+      "lr": 6.4,
+      "source": "sign-group",
+      "bits": 4,
+      "common": true,
+      "family": "selected"
+    }
+  },
+  "selection_locked": true,
+  "selection": {
+    "signal": {
+      "experiment": "E545",
+      "method": "selected-b4-T4",
+      "nll_gaps": [
+        -0.035199642181396484,
+        -0.05989944934844971
+      ],
+      "long_deficits": [
+        -0.03981264637002335,
+        -0.109375
+      ],
+      "logical_bytes": 76956,
+      "signal_bits": 2,
+      "bits": 4,
+      "promising": true,
+      "options": {
+        "rule": "counter",
+        "signal": "group",
+        "signal_bits": 2,
+        "scale_bits": 32,
+        "threshold": 4,
+        "lr": 6.4,
+        "source": "sign-group",
+        "bits": 4,
+        "common": true,
+        "family": "selected"
+      }
+    },
+    "state": null,
+    "screened": {
+      "E544/grad-fp32-immediate": {
+        "experiment": "E544",
+        "method": "grad-fp32-immediate",
+        "nll_gaps": [
+          0.49090516567230225,
+          0.12310433387756348
+        ],
+        "long_deficits": [
+          0.2939110070257611,
+          0.3671875
+        ],
+        "logical_bytes": 50256,
+        "signal_bits": 32,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "immediate",
+          "signal": "fp32",
+          "signal_bits": 32,
+          "threshold": 1,
+          "lr": 3.2,
+          "source": "grad-fp32",
+          "bits": 4
+        }
+      },
+      "E544/grad-fp32-T7": {
+        "experiment": "E544",
+        "method": "grad-fp32-T7",
+        "nll_gaps": [
+          -0.00023877620697021484,
+          0.039212584495544434
+        ],
+        "long_deficits": [
+          0.01756440281030447,
+          0.60546875
+        ],
+        "logical_bytes": 85856,
+        "signal_bits": 32,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "fp32",
+          "signal_bits": 32,
+          "threshold": 7,
+          "lr": 3.2,
+          "source": "grad-fp32",
+          "bits": 4
+        }
+      },
+      "E544/sign-group-immediate": {
+        "experiment": "E544",
+        "method": "sign-group-immediate",
+        "nll_gaps": [
+          0.574222207069397,
+          0.17241239547729492
+        ],
+        "long_deficits": [
+          0.5878220140515222,
+          0.5546875
+        ],
+        "logical_bytes": 50256,
+        "signal_bits": 2,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "immediate",
+          "signal": "group",
+          "signal_bits": 2,
+          "scale_bits": 32,
+          "threshold": 1,
+          "lr": 6.4,
+          "source": "sign-group",
+          "bits": 4
+        }
+      },
+      "E544/sign-group-T4": {
+        "experiment": "E544",
+        "method": "sign-group-T4",
+        "nll_gaps": [
+          -0.035199642181396484,
+          -0.05989944934844971
+        ],
+        "long_deficits": [
+          -0.03981264637002335,
+          -0.109375
+        ],
+        "logical_bytes": 76956,
+        "signal_bits": 2,
+        "bits": 4,
+        "promising": true,
+        "options": {
+          "rule": "counter",
+          "signal": "group",
+          "signal_bits": 2,
+          "scale_bits": 32,
+          "threshold": 4,
+          "lr": 6.4,
+          "source": "sign-group",
+          "bits": 4
+        }
+      },
+      "E544/sign-group-T7": {
+        "experiment": "E544",
+        "method": "sign-group-T7",
+        "nll_gaps": [
+          -0.02910590171813965,
+          0.03389477729797363
+        ],
+        "long_deficits": [
+          -0.025761124121779888,
+          0.46875
+        ],
+        "logical_bytes": 85856,
+        "signal_bits": 2,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "group",
+          "signal_bits": 2,
+          "scale_bits": 32,
+          "threshold": 7,
+          "lr": 6.4,
+          "source": "sign-group",
+          "bits": 4
+        }
+      },
+      "E544/prob-2level-immediate": {
+        "experiment": "E544",
+        "method": "prob-2level-immediate",
+        "nll_gaps": [
+          0.5693053007125854,
+          0.12958943843841553
+        ],
+        "long_deficits": [
+          0.5327868852459017,
+          0.71484375
+        ],
+        "logical_bytes": 50256,
+        "signal_bits": 2,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "immediate",
+          "signal": "prob",
+          "signal_bits": 2,
+          "levels": [
+            0,
+            1
+          ],
+          "threshold": 1,
+          "lr": 6.4,
+          "source": "prob-2level",
+          "bits": 4
+        }
+      },
+      "E544/prob-2level-T4": {
+        "experiment": "E544",
+        "method": "prob-2level-T4",
+        "nll_gaps": [
+          0.036662936210632324,
+          -0.018078088760375977
+        ],
+        "long_deficits": [
+          0.0023419203747072626,
+          -0.1015625
+        ],
+        "logical_bytes": 76956,
+        "signal_bits": 2,
+        "bits": 4,
+        "promising": true,
+        "options": {
+          "rule": "counter",
+          "signal": "prob",
+          "signal_bits": 2,
+          "levels": [
+            0,
+            1
+          ],
+          "threshold": 4,
+          "lr": 6.4,
+          "source": "prob-2level",
+          "bits": 4
+        }
+      },
+      "E544/prob-2level-T7": {
+        "experiment": "E544",
+        "method": "prob-2level-T7",
+        "nll_gaps": [
+          -0.06199204921722412,
+          0.05309569835662842
+        ],
+        "long_deficits": [
+          -0.059718969555035084,
+          0.71875
+        ],
+        "logical_bytes": 85856,
+        "signal_bits": 2,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "prob",
+          "signal_bits": 2,
+          "levels": [
+            0,
+            1
+          ],
+          "threshold": 7,
+          "lr": 6.4,
+          "source": "prob-2level",
+          "bits": 4
+        }
+      },
+      "E544/prob-4level-immediate": {
+        "experiment": "E544",
+        "method": "prob-4level-immediate",
+        "nll_gaps": [
+          0.4744330644607544,
+          0.12770605087280273
+        ],
+        "long_deficits": [
+          0.38290398126463704,
+          0.46875
+        ],
+        "logical_bytes": 50256,
+        "signal_bits": 3,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "immediate",
+          "signal": "prob",
+          "signal_bits": 3,
+          "levels": [
+            0,
+            0.25,
+            0.5,
+            1
+          ],
+          "threshold": 1,
+          "lr": 3.2,
+          "source": "prob-4level",
+          "bits": 4
+        }
+      },
+      "E544/prob-4level-T4": {
+        "experiment": "E544",
+        "method": "prob-4level-T4",
+        "nll_gaps": [
+          -0.041591763496398926,
+          0.03018784523010254
+        ],
+        "long_deficits": [
+          -0.03981264637002335,
+          0.29296875
+        ],
+        "logical_bytes": 76956,
+        "signal_bits": 3,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "prob",
+          "signal_bits": 3,
+          "levels": [
+            0,
+            0.25,
+            0.5,
+            1
+          ],
+          "threshold": 4,
+          "lr": 3.2,
+          "source": "prob-4level",
+          "bits": 4
+        }
+      },
+      "E544/prob-4level-T7": {
+        "experiment": "E544",
+        "method": "prob-4level-T7",
+        "nll_gaps": [
+          0.008388996124267578,
+          0.05823707580566406
+        ],
+        "long_deficits": [
+          0.016393442622950838,
+          0.65234375
+        ],
+        "logical_bytes": 85856,
+        "signal_bits": 3,
+        "bits": 4,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "prob",
+          "signal_bits": 3,
+          "levels": [
+            0,
+            0.25,
+            0.5,
+            1
+          ],
+          "threshold": 7,
+          "lr": 3.2,
+          "source": "prob-4level",
+          "bits": 4
+        }
+      },
+      "E545/current-b2-T4": {
+        "experiment": "E545",
+        "method": "current-b2-T4",
+        "nll_gaps": [
+          0.19576609134674072,
+          0.10581040382385254
+        ],
+        "long_deficits": [
+          0.14519906323185017,
+          0.73046875
+        ],
+        "logical_bytes": 59236,
+        "signal_bits": 32,
+        "bits": 2,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "fp32",
+          "signal_bits": 32,
+          "threshold": 4,
+          "lr": 3.2,
+          "source": "grad-fp32",
+          "bits": 2,
+          "common": true,
+          "family": "current"
+        }
+      },
+      "E545/current-b8-T4": {
+        "experiment": "E545",
+        "method": "current-b8-T4",
+        "nll_gaps": [
+          0.16571247577667236,
+          0.06349945068359375
+        ],
+        "long_deficits": [
+          0.13817330210772838,
+          0.765625
+        ],
+        "logical_bytes": 112636,
+        "signal_bits": 32,
+        "bits": 8,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "fp32",
+          "signal_bits": 32,
+          "threshold": 4,
+          "lr": 3.2,
+          "source": "grad-fp32",
+          "bits": 8,
+          "common": true,
+          "family": "current"
+        }
+      },
+      "E545/current-b8-T2": {
+        "experiment": "E545",
+        "method": "current-b8-T2",
+        "nll_gaps": [
+          0.14435803890228271,
+          0.04310297966003418
+        ],
+        "long_deficits": [
+          0.2213114754098361,
+          0.73828125
+        ],
+        "logical_bytes": 103736,
+        "signal_bits": 32,
+        "bits": 8,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "fp32",
+          "signal_bits": 32,
+          "threshold": 2,
+          "lr": 1.6,
+          "source": "grad-fp32",
+          "bits": 8,
+          "common": false,
+          "family": "current"
+        }
+      },
+      "E545/selected-b2-T4": {
+        "experiment": "E545",
+        "method": "selected-b2-T4",
+        "nll_gaps": [
+          0.24234533309936523,
+          0.1070394515991211
+        ],
+        "long_deficits": [
+          0.23887587822014056,
+          0.6875
+        ],
+        "logical_bytes": 59236,
+        "signal_bits": 2,
+        "bits": 2,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "group",
+          "signal_bits": 2,
+          "scale_bits": 32,
+          "threshold": 4,
+          "lr": 6.4,
+          "source": "sign-group",
+          "bits": 2,
+          "common": true,
+          "family": "selected"
+        }
+      },
+      "E545/selected-b4-T4": {
+        "experiment": "E545",
+        "method": "selected-b4-T4",
+        "nll_gaps": [
+          -0.035199642181396484,
+          -0.05989944934844971
+        ],
+        "long_deficits": [
+          -0.03981264637002335,
+          -0.109375
+        ],
+        "logical_bytes": 76956,
+        "signal_bits": 2,
+        "bits": 4,
+        "promising": true,
+        "options": {
+          "rule": "counter",
+          "signal": "group",
+          "signal_bits": 2,
+          "scale_bits": 32,
+          "threshold": 4,
+          "lr": 6.4,
+          "source": "sign-group",
+          "bits": 4,
+          "common": true,
+          "family": "selected"
+        }
+      },
+      "E545/selected-b8-T4": {
+        "experiment": "E545",
+        "method": "selected-b8-T4",
+        "nll_gaps": [
+          0.1894596815109253,
+          0.06590914726257324
+        ],
+        "long_deficits": [
+          0.11007025761124123,
+          0.78515625
+        ],
+        "logical_bytes": 112636,
+        "signal_bits": 2,
+        "bits": 8,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "group",
+          "signal_bits": 2,
+          "scale_bits": 32,
+          "threshold": 4,
+          "lr": 6.4,
+          "source": "sign-group",
+          "bits": 8,
+          "common": true,
+          "family": "selected"
+        }
+      },
+      "E545/selected-b8-T2": {
+        "experiment": "E545",
+        "method": "selected-b8-T2",
+        "nll_gaps": [
+          0.13100087642669678,
+          0.041974544525146484
+        ],
+        "long_deficits": [
+          0.14519906323185017,
+          0.76953125
+        ],
+        "logical_bytes": 103736,
+        "signal_bits": 2,
+        "bits": 8,
+        "promising": false,
+        "options": {
+          "rule": "counter",
+          "signal": "group",
+          "signal_bits": 2,
+          "scale_bits": 32,
+          "threshold": 2,
+          "lr": 3.2,
+          "source": "sign-group",
+          "bits": 8,
+          "common": false,
+          "family": "selected"
+        }
+      }
+    },
+    "source_sha256": {
+      "E541-baseline-d3-20261227T101317Z_0cddea4d.zip": "eced25ce77b970c703c18c8a42e2b8f6e517ffb25e0e99275fbdc4c3b9cfe2e9",
+      "E541-baseline-d4-20261227T101544Z_feec3db7.zip": "b9cc796e0c01f7db8e08d6e257b290954693f5c9b370642b9d782b0d29109290",
+      "E544-screen-d3-20261227T105310Z_eb88bd34.zip": "a523ecb987dda25370b5c9e7df29770187b4a5dad6808c454e9be25f7941b2ca",
+      "E544-screen-d4-20261227T110120Z_78910af7.zip": "d19a29aa977034e558f6141cccc507bfc5418f97d6bb70dd86777bb06e1f8a04",
+      "E545-screen-20261227T111756Z_6a989f05.zip": "e4e87fa75851299c06bd91bfee8173b9f48fdd8f814acd297f5911656063678a"
+    }
+  }
+}

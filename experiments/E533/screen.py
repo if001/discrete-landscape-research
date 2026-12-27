@@ -43,7 +43,7 @@ def archive(directory, source, *extra):
     return {"path": str(destination), "sha256": digest, "runs": sum(entry.name == "metadata.json" for entry in inputs)}
 
 
-def trial(experiment, task, method, rate, seed, steps, runs, seconds=None, batch=None, modules="", interval=None):
+def trial(experiment, task, method, rate, seed, steps, runs, seconds=None, batch=None, modules="", interval=None, extra=()):
     command = [sys.executable, f"experiments/{experiment}/run.py"]
     if modules:
         command.append(modules)
@@ -55,6 +55,7 @@ def trial(experiment, task, method, rate, seed, steps, runs, seconds=None, batch
         command += ["--batch", str(batch)]
     if interval is not None:
         command += ["--interval", str(interval)]
+    command.extend(extra)
     proc = subprocess.run(command, cwd=ROOT, check=True, text=True, stdout=subprocess.PIPE,
                           env=os.environ | {name: "1" for name in
                           ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")})
