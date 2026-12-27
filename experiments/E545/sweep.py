@@ -30,11 +30,11 @@ def locked(rows, methods):
         chosen = set()
         for family in ("current", "selected"):
             subset = [r for r in rows if r["task"] == task and methods[r["method"]]["family"] == family]
-            standard = next(r for r in subset if r["bits"] == 4 and r["threshold"] == 4)
+            standard = next(r for r in subset if r["bits"] == 4 and methods[r["method"]]["common"])
             reference = max(standard["transitions"]["l1"], 1e-12)
             for precision in sorted({r["bits"] for r in subset}):
                 arms = [row for row in subset if row["bits"] == precision]
-                chosen.add(next(row["method"] for row in arms if row["threshold"] == 4))
+                chosen.add(next(row["method"] for row in arms if methods[row["method"]]["common"]))
                 candidate = min(arms, key=lambda row: (
                     abs(math.log(max(row["transitions"]["l1"], 1e-12) / reference)),
                     row["curve"][-1]["nll"]))

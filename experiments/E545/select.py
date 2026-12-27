@@ -49,10 +49,11 @@ def choose(paths):
         for bits in current["precisions"]:
             for adjustment in current["adjustments"]:
                 threshold = adjustment["threshold"]
+                common = threshold == options.get("threshold", 4)
                 variant = f"{source}-b{bits}-T{threshold}"
                 methods[variant] = options | {"bits": bits, "threshold": threshold,
-                                              "lr": options["lr"] * adjustment["rate_multiplier"],
-                                              "family": source}
+                                              "lr": options["lr"] * (1 if common else adjustment["rate_multiplier"]),
+                                              "common": common, "family": source}
     return current | {"methods": methods, "e544_selected": selected,
                       "e544_candidate_order": choices,
                       "sources_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
