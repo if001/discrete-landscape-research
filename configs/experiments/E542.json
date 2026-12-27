@@ -1,0 +1,18 @@
+{
+  "tasks": ["D3", "D4"],
+  "pilot_seed": 100,
+  "pilot_steps": 128,
+  "screening_seeds": [0,1,2],
+  "screening_steps": 512,
+  "validation_interval": 128,
+  "fixed_rate": 3.2,
+  "methods": {
+    "sr-unclipped": {"rule": "sr"},
+    "immediate-clipped": {"rule": "immediate", "match_rates": [0.2,0.4,0.8,1.6]},
+    "counter-T1": {"rule": "counter", "threshold": 1},
+    "counter-T2": {"rule": "counter", "threshold": 2, "extra_rates": [1.6,2.4]},
+    "counter-T4": {"rule": "counter", "threshold": 4},
+    "counter-T7": {"rule": "counter", "threshold": 7, "extra_rates": [4.8,5.6]},
+    "thinned-immediate": {"rule": "thin", "threshold": 4, "match_rates": [1.6,2.4,4.8,5.6]}
+  }
+}
