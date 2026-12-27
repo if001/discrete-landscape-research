@@ -63,8 +63,8 @@
 | E540 | 精度と規模の比較 | CPU比較完了 | H53 | [レポート](../reports/E540/report.md) |
 | E541 | 既存方式の再現 | 完了 | 共通基準 | [レポート](../reports/E541/report.md) |
 | E542 | クリップと累積の切り分け | 完了 | H54 | [レポート](../reports/E542/report.md) |
-| E543 | 学習信号の情報削減 | 進行中 | H55、H56 | [Phase 11計画](experiment-plan-phase11.md) |
-| E544 | 信号とカウンタの相互作用 | 予定 | H57 | [Phase 11計画](experiment-plan-phase11.md) |
+| E543 | 学習信号の情報削減 | 完了 | H55、H56 | [レポート](../reports/E543/report.md) |
+| E544 | 信号とカウンタの相互作用 | 進行中 | H57 | [Phase 11計画](experiment-plan-phase11.md) |
 | E545 | 重み精度と更新規則 | 予定 | H58 | [Phase 11計画](experiment-plan-phase11.md) |
 | E546 | 独立確認 | 予定 | H59 | [Phase 11計画](experiment-plan-phase11.md) |
 | E547 | 条件付きモデル拡張 | 予定 | H60 | [Phase 11計画](experiment-plan-phase11.md) |

@@ -1,0 +1,26 @@
+{
+  "tasks": ["D3", "D4"],
+  "pilot_seed": 100,
+  "pilot_steps": 128,
+  "screening_seeds": [0,1,2],
+  "screening_steps": 512,
+  "validation_interval": 128,
+  "fixed_rate": 3.2,
+  "rate_candidates": [1.6,6.4],
+  "allow_prob_8level_after_nll_gap": 0.05,
+  "max_per_family": 2,
+  "methods": {
+    "grad-fp32": {"rule": "counter", "signal": "fp32", "signal_bits": 32},
+    "grad-int8": {"rule": "counter", "signal": "grad", "signal_bits": 8, "scale_bits": 32},
+    "grad-int4": {"rule": "counter", "signal": "grad", "signal_bits": 4, "scale_bits": 32},
+    "grad-int2": {"rule": "counter", "signal": "grad", "signal_bits": 2, "scale_bits": 32},
+    "prob-4level": {"rule": "counter", "signal": "prob", "signal_bits": 3, "levels": [0,0.25,0.5,1]},
+    "prob-2level": {"rule": "counter", "signal": "prob", "signal_bits": 2, "levels": [0,1]},
+    "prob-8level": {"rule": "counter", "signal": "prob", "signal_bits": 4, "levels": [0,0.14285714285714285,0.2857142857142857,0.42857142857142855,0.5714285714285714,0.7142857142857143,0.8571428571428571,1]},
+    "sign-fixed": {"rule": "counter", "signal": "sign", "signal_bits": 2, "probability": 0.25},
+    "sign-fixed-low": {"rule": "counter", "signal": "sign", "signal_bits": 2, "probability": 0.125},
+    "sign-fixed-high": {"rule": "counter", "signal": "sign", "signal_bits": 2, "probability": 0.5},
+    "sign-group": {"rule": "counter", "signal": "group", "signal_bits": 2, "scale_bits": 32},
+    "sign-deterministic": {"rule": "counter", "signal": "sign", "signal_bits": 2, "probability": 1}
+  }
+}
