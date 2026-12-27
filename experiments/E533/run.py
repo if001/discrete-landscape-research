@@ -106,7 +106,7 @@ def run(args, custom, settings=None):
     def record_best():
         nonlocal best_state
         point = timeline[-1]
-        if args.best_validation and (best_state is None or point["nll"] < best_state["validation_nll"]):
+        if getattr(args, "best_validation", False) and (best_state is None or point["nll"] < best_state["validation_nll"]):
             best_state = {"model": copy.deepcopy(model.state_dict()), "data_rng": copy.deepcopy(rng.bit_generator.state),
                           "step": point["step"], "validation_nll": point["nll"]}
 
