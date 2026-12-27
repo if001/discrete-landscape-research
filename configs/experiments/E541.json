@@ -1,0 +1,9 @@
+{
+  "tasks": ["D3", "D4"],
+  "validation_interval": 128,
+  "baseline_steps": 512,
+  "baseline_seeds": [0, 1, 2],
+  "rates": {"D-counter": 3.2, "D-SR": 0.2, "D-round": 0.8, "R0": 0.002, "R1": 0.002},
+  "legacy_confirmation": {"seed": 3, "steps": 2048, "methods": ["D-counter", "R0", "R1"]},
+  "smoke": {"seed": 100, "steps": 4, "batch": 2}
+}
