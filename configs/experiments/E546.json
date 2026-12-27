@@ -6,6 +6,11 @@
   "reserve_data_seed": 546271,
   "test_sequences": 128,
   "pairs": 64,
+  "locked_reserve_sha256": {
+    "D2": "8310d84d681e3f45db834dd61f127d1abb2f18184c01c22a4446e6e0520ec1e0",
+    "D3": "e7760a32ee93e4d38ba2ad637b5930ec3db5f881f4d18511881b63f204ec08e0",
+    "D4": "45cdd8b80c43da72564713ad997a1f078d44208ba8b40a12bccd8eea2a54de73"
+  },
   "criteria": {"max_nll_increase": 0.048790164169432, "max_distance_deficit": 0.05, "max_pair_deficit": 0.05,
                "absolute_long_accuracy": 0.9, "min_passing_seeds": 4},
   "reference_rates": {

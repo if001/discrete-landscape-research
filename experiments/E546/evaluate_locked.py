@@ -91,6 +91,8 @@ def main():
         if digest(archive) != receipt["sha256"]:
             raise ValueError(f"Invalid archive receipt: {archive}")
         data, tags, pairs, audit = reserve(task, cfg)
+        if task in plan["locked_reserve_sha256"] and audit["sha256"] != plan["locked_reserve_sha256"][task]:
+            raise ValueError(f"Reserved test data differ for {task}")
         if tags is not None:
             audit["ngram2"] = ngram(data["train"].numpy(), data["test"].numpy(), tags["test"], 2,
                                    cfg["ref"]["model"]["vocab"])
