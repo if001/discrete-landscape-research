@@ -39,7 +39,7 @@ def selection(fixed, matched, screening):
     base = e543["fixed_rate"]
     baseline = {task: signal["grad-fp32", task, base] for task in task_names}
     evaluated = []
-    for mode, _, rate in sorted(set(signal)):
+    for mode, rate in sorted({(mode, rate) for mode, _, rate in signal}):
         if mode == "grad-fp32" or any((mode, task, rate) not in signal for task in task_names):
             continue
         rows = {task: signal[mode, task, rate] for task in task_names}
