@@ -1,0 +1,19 @@
+{
+  "tasks": ["D1", "D2", "D3", "D4"],
+  "confirmation_seeds": [8,9,10,11,12],
+  "confirmation_steps": 2048,
+  "validation_interval": 128,
+  "reserve_data_seed": 546271,
+  "test_sequences": 128,
+  "pairs": 64,
+  "criteria": {"max_nll_increase": 0.048790164169432, "max_distance_deficit": 0.05, "max_pair_deficit": 0.05,
+               "absolute_long_accuracy": 0.9, "min_passing_seeds": 4},
+  "reference_rates": {
+    "R0": {"D1": 0.002, "D2": 0.002, "D3": 0.002, "D4": 0.002},
+    "R1": {"D1": 0.002, "D2": 0.002, "D3": 0.002, "D4": 0.002},
+    "D-SR": {"D1": 0.8, "D2": 0.8, "D3": 0.2, "D4": 0.2},
+    "D-counter": {"D1": 3.2, "D2": 3.2, "D3": 3.2, "D4": 3.2}
+  },
+  "methods": {},
+  "selection_locked": false
+}

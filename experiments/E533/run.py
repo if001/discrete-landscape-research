@@ -99,8 +99,18 @@ def run(args, custom, settings=None):
     step_metrics=[]
     validate=lambda: evaluate(model,sets["validation"],batch,None if tags is None else tags["validation"])
     timeline=[{"step":0,"seconds":0,**validate()}]
+    best_state=None
     snapshots=0.
     failure=None
+
+    def record_best():
+        nonlocal best_state
+        point = timeline[-1]
+        if args.best_validation and (best_state is None or point["nll"] < best_state["validation_nll"]):
+            best_state = {"model": copy.deepcopy(model.state_dict()), "data_rng": copy.deepcopy(rng.bit_generator.state),
+                          "step": point["step"], "validation_nll": point["nll"]}
+
+    record_best()
     while step<args.steps or args.seconds is not None:
         if args.seconds is not None:
             begin=perf_counter()
@@ -131,8 +141,10 @@ def run(args, custom, settings=None):
         step_metrics.append({"step":step,"seconds":total,"rows":chosen.tolist(),**row})
         if step%args.interval==0 or step==args.steps:
             timeline.append({"step":step,"seconds":total,**validate()})
+            record_best()
     if failure is None and timeline[-1]["step"]!=step:
         timeline.append({"step":step,"seconds":total,**validate()})
+        record_best()
     high=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     memory=model.memory()
     out=args.output_root/args.experiment/f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{uuid.uuid4().hex[:8]}"
@@ -153,6 +165,8 @@ def run(args, custom, settings=None):
     write_json(out/"observations.json",step_metrics)
     torch.save({"model":model.state_dict(),"data_rng":rng.bit_generator.state,
                 "step":step},out/"checkpoint.pt")
+    if best_state is not None:
+        torch.save(best_state, out / "validation-best.pt")
     print(out.resolve(),flush=True)
 
 
@@ -167,6 +181,7 @@ def parser(experiment):
     p.add_argument("--batch",type=int)
     p.add_argument("--interval",type=int,default=64)
     p.add_argument("--output-root",type=Path,default=ROOT/"runs")
+    p.add_argument("--best-validation",action="store_true")
     p.set_defaults(experiment=experiment)
     return p
 
