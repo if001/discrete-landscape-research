@@ -1,0 +1,11 @@
+{
+  "tasks": ["D3", "D4"],
+  "pilot_seed": 100,
+  "screening_seeds": [0,1,2],
+  "screening_steps": 512,
+  "validation_interval": 128,
+  "max_conditions": 12,
+  "promising_nll_margin": 0.12,
+  "promising_long_distance_margin": 0.10,
+  "methods": {}
+}
