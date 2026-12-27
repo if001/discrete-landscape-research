@@ -58,7 +58,7 @@ if __name__ == "__main__":
         selected = {}
         if args.stage == "smoke":
             rows = [measured("D4", name, cfg["pilot_seed"], 4, root, methods, 2)
-                    for name in methods if name.startswith("current") and name.endswith("T4")]
+                    for name in methods if methods[name]["common"]]
         elif args.stage == "pilot":
             rows = [measured(task, name, cfg["pilot_seed"], cfg["pilot_steps"], root, methods)
                     for task in cfg["tasks"] for name in methods]
