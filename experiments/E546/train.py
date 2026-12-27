@@ -1,6 +1,7 @@
 """Archive independent-seed training before opening the new test set."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -27,6 +28,22 @@ def rates_for(study, task):
     }
 
 
+def run_task(task, cfg, identity, smoke, drive_runs):
+    with TemporaryDirectory(prefix="e546-") as scratch:
+        root = Path(scratch)
+        seeds = [100] if smoke else cfg["confirmation_seeds"]
+        steps = 4 if smoke else cfg["confirmation_steps"]
+        results = [trial("E546", task, name, rate, seed, steps, root, batch=2 if smoke else None,
+                         extra=("--best-validation",))
+                   for name, rate in rates_for(cfg, task).items() for seed in seeds]
+        summary = root / "screen.json"
+        summary.write_text(json.dumps({"task": task, "rows": results, "config_sha256": identity,
+                                        "smoke": smoke}, indent=2))
+        stage = "smoke" if smoke else task.lower()
+        receipt = archive(drive_runs / "E546" / f"E546-{stage}-{unique_run()}", root, summary)
+        print(json.dumps(receipt), flush=True)
+        return receipt
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--drive-runs", type=Path, required=True)
@@ -51,23 +68,12 @@ def main():
         if {(row["method"], row["seed"]) for row in summary["rows"]} != expected:
             raise ValueError(f"Incomplete E546 archive: {saved}")
         receipts[task] = {"path": str(saved), "sha256": digest(saved), "runs": len(summary["rows"])}
-    for task in (["D4"] if args.smoke else cfg["tasks"]):
-        if task in receipts:
-            continue
-        with TemporaryDirectory(prefix="e546-") as scratch:
-            root = Path(scratch)
-            seeds = [100] if args.smoke else cfg["confirmation_seeds"]
-            steps = 4 if args.smoke else cfg["confirmation_steps"]
-            results = [trial("E546", task, name, rate, seed, steps, root, batch=2 if args.smoke else None,
-                             extra=("--best-validation",))
-                       for name, rate in rates_for(cfg, task).items() for seed in seeds]
-            summary = root / "screen.json"
-            summary.write_text(json.dumps({"task": task, "rows": results, "config_sha256": identity,
-                                            "smoke": args.smoke}, indent=2))
-            stage = "smoke" if args.smoke else task.lower()
-            receipt = archive(args.drive_runs / "E546" / f"E546-{stage}-{unique_run()}", root, summary)
-            receipts[task] = receipt
-            print(json.dumps(receipt), flush=True)
+    tasks = [task for task in (["D4"] if args.smoke else cfg["tasks"]) if task not in receipts]
+    with ThreadPoolExecutor(max_workers=1 if args.smoke else cfg["cpu_jobs"]) as executor:
+        pending = {task: executor.submit(run_task, task, cfg, identity, args.smoke, args.drive_runs)
+                   for task in tasks}
+        for task, outcome in pending.items():
+            receipts[task] = outcome.result()
     with args.output.open("x") as output:
         json.dump({"config_sha256": identity, "receipts": receipts, "smoke": args.smoke}, output, indent=2)
 

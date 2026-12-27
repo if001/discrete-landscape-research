@@ -3,6 +3,7 @@
   "confirmation_seeds": [8,9,10,11,12],
   "confirmation_steps": 2048,
   "validation_interval": 128,
+  "cpu_jobs": 2,
   "reserve_data_seed": 546271,
   "test_sequences": 128,
   "pairs": 64,
