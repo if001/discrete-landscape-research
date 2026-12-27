@@ -35,14 +35,18 @@ def update_signal(gradient, lattice_scale, rate, options):
 
 
 class SignalStudy(CounterStudy):
-    def step(self, batch):
+    def measured_update(self, gradients):
         self.signal_counts = dict.fromkeys(
             ("weights", "sign_matches", "nonzero_to_zero", "source_nonzero", "source_clipped",
              "signal_zero", "prob_abs_error", "nominal_bits"), 0)
-        result = super().step(batch)
+        result = self.update(gradients)
         result["signal_counts"] = self.signal_counts
         del self.signal_counts
         return result
+
+    def step(self, batch):
+        gradients, loss = self.gradients(batch)
+        return {"full_f": 1, "full_b": 1, "loss": loss, **self.measured_update(gradients)}
 
     def signal(self, gradient, scale):
         original = -self.rate * gradient.detach() / scale

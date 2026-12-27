@@ -61,5 +61,12 @@
 | E538 | 局所学習 | 完了 | H51 | [レポート](../reports/E538/report.md) |
 | E539 | 方式の選抜と確認 | 完了 | H52 | [レポート](../reports/E539/report.md) |
 | E540 | 精度と規模の比較 | CPU比較完了 | H53 | [レポート](../reports/E540/report.md) |
+| E541 | 既存方式の再現 | 完了 | 共通基準 | [レポート](../reports/E541/report.md) |
+| E542 | クリップと累積の切り分け | 完了 | H54 | [レポート](../reports/E542/report.md) |
+| E543 | 学習信号の情報削減 | 完了 | H55、H56 | [レポート](../reports/E543/report.md) |
+| E544 | 信号とカウンタの相互作用 | 完了 | H57 | [レポート](../reports/E544/report.md) |
+| E545 | 重み精度と更新規則 | 進行中 | H58 | [Phase 11計画](experiment-plan-phase11.md) |
+| E546 | 独立確認 | 予定 | H59 | [Phase 11計画](experiment-plan-phase11.md) |
+| E547 | 条件付きモデル拡張 | 予定 | H60 | [Phase 11計画](experiment-plan-phase11.md) |
 
 残りの実験は実験計画に基づき順次追加する。結果が存在する場合のみ、レポートへのリンクと主要結果を記入する。
