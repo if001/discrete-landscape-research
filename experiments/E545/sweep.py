@@ -30,11 +30,11 @@ def locked(rows, methods):
         chosen = set()
         for family in ("current", "selected"):
             subset = [r for r in rows if r["task"] == task and methods[r["method"]]["family"] == family]
-            standard = next(r for r in subset if r["bits"] == 4 and r["threshold"] == 4)
+            standard = next(r for r in subset if r["bits"] == 4 and methods[r["method"]]["common"])
             reference = max(standard["transitions"]["l1"], 1e-12)
             for precision in sorted({r["bits"] for r in subset}):
                 arms = [row for row in subset if row["bits"] == precision]
-                chosen.add(next(row["method"] for row in arms if row["threshold"] == 4))
+                chosen.add(next(row["method"] for row in arms if methods[row["method"]]["common"]))
                 candidate = min(arms, key=lambda row: (
                     abs(math.log(max(row["transitions"]["l1"], 1e-12) / reference)),
                     row["curve"][-1]["nll"]))
@@ -58,7 +58,7 @@ if __name__ == "__main__":
         selected = {}
         if args.stage == "smoke":
             rows = [measured("D4", name, cfg["pilot_seed"], 4, root, methods, 2)
-                    for name in methods if name.startswith("current") and name.endswith("T4")]
+                    for name in methods if methods[name]["common"]]
         elif args.stage == "pilot":
             rows = [measured(task, name, cfg["pilot_seed"], cfg["pilot_steps"], root, methods)
                     for task in cfg["tasks"] for name in methods]

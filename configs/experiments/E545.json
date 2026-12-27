@@ -1,17 +1,330 @@
 {
-  "tasks": ["D3", "D4"],
+  "tasks": [
+    "D3",
+    "D4"
+  ],
   "pilot_seed": 100,
   "pilot_steps": 128,
-  "screening_seeds": [0,1,2],
+  "screening_seeds": [
+    0,
+    1,
+    2
+  ],
   "screening_steps": 512,
   "validation_interval": 128,
   "calibration_bits": 4,
-  "precisions": [2,4,8],
+  "precisions": [
+    2,
+    4,
+    8
+  ],
   "current_rate": 3.2,
   "adjustments": [
-    {"threshold": 4, "rate_multiplier": 1.0},
-    {"threshold": 2, "rate_multiplier": 0.5},
-    {"threshold": 7, "rate_multiplier": 2.0}
+    {
+      "threshold": 4,
+      "rate_multiplier": 1
+    },
+    {
+      "threshold": 2,
+      "rate_multiplier": 0.5
+    },
+    {
+      "threshold": 7,
+      "rate_multiplier": 2
+    }
   ],
-  "methods": {}
+  "methods": {
+    "current-b2-T4": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 4,
+      "lr": 3.2,
+      "source": "grad-fp32",
+      "bits": 2,
+      "common": true,
+      "family": "current"
+    },
+    "current-b2-T2": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 2,
+      "lr": 1.6,
+      "source": "grad-fp32",
+      "bits": 2,
+      "common": false,
+      "family": "current"
+    },
+    "current-b2-T7": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 7,
+      "lr": 6.4,
+      "source": "grad-fp32",
+      "bits": 2,
+      "common": false,
+      "family": "current"
+    },
+    "current-b4-T4": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 4,
+      "lr": 3.2,
+      "source": "grad-fp32",
+      "bits": 4,
+      "common": true,
+      "family": "current"
+    },
+    "current-b4-T2": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 2,
+      "lr": 1.6,
+      "source": "grad-fp32",
+      "bits": 4,
+      "common": false,
+      "family": "current"
+    },
+    "current-b4-T7": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 7,
+      "lr": 6.4,
+      "source": "grad-fp32",
+      "bits": 4,
+      "common": false,
+      "family": "current"
+    },
+    "current-b8-T4": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 4,
+      "lr": 3.2,
+      "source": "grad-fp32",
+      "bits": 8,
+      "common": true,
+      "family": "current"
+    },
+    "current-b8-T2": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 2,
+      "lr": 1.6,
+      "source": "grad-fp32",
+      "bits": 8,
+      "common": false,
+      "family": "current"
+    },
+    "current-b8-T7": {
+      "rule": "counter",
+      "signal": "fp32",
+      "signal_bits": 32,
+      "threshold": 7,
+      "lr": 6.4,
+      "source": "grad-fp32",
+      "bits": 8,
+      "common": false,
+      "family": "current"
+    },
+    "selected-b2-T4": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 4,
+      "lr": 6.4,
+      "source": "sign-group",
+      "bits": 2,
+      "common": true,
+      "family": "selected"
+    },
+    "selected-b2-T2": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 2,
+      "lr": 3.2,
+      "source": "sign-group",
+      "bits": 2,
+      "common": false,
+      "family": "selected"
+    },
+    "selected-b2-T7": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 7,
+      "lr": 12.8,
+      "source": "sign-group",
+      "bits": 2,
+      "common": false,
+      "family": "selected"
+    },
+    "selected-b4-T4": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 4,
+      "lr": 6.4,
+      "source": "sign-group",
+      "bits": 4,
+      "common": true,
+      "family": "selected"
+    },
+    "selected-b4-T2": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 2,
+      "lr": 3.2,
+      "source": "sign-group",
+      "bits": 4,
+      "common": false,
+      "family": "selected"
+    },
+    "selected-b4-T7": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 7,
+      "lr": 12.8,
+      "source": "sign-group",
+      "bits": 4,
+      "common": false,
+      "family": "selected"
+    },
+    "selected-b8-T4": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 4,
+      "lr": 6.4,
+      "source": "sign-group",
+      "bits": 8,
+      "common": true,
+      "family": "selected"
+    },
+    "selected-b8-T2": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 2,
+      "lr": 3.2,
+      "source": "sign-group",
+      "bits": 8,
+      "common": false,
+      "family": "selected"
+    },
+    "selected-b8-T7": {
+      "rule": "counter",
+      "signal": "group",
+      "signal_bits": 2,
+      "scale_bits": 32,
+      "threshold": 7,
+      "lr": 12.8,
+      "source": "sign-group",
+      "bits": 8,
+      "common": false,
+      "family": "selected"
+    }
+  },
+  "e544_selected": "sign-group-T4",
+  "e544_candidate_order": {
+    "sign-group-T4": {
+      "nll_gaps": [
+        -0.035199642181396484,
+        -0.05989944934844971
+      ],
+      "long_deficits": [
+        -0.03981264637002335,
+        -0.109375
+      ],
+      "meets_screen": true,
+      "worst_normalized_deficit": -0.2933303515116374,
+      "signal_bits": 2
+    },
+    "sign-group-T7": {
+      "nll_gaps": [
+        -0.02910590171813965,
+        0.03389477729797363
+      ],
+      "long_deficits": [
+        -0.025761124121779888,
+        0.46875
+      ],
+      "meets_screen": false,
+      "worst_normalized_deficit": 4.6875,
+      "signal_bits": 2
+    },
+    "prob-2level-T4": {
+      "nll_gaps": [
+        0.036662936210632324,
+        -0.018078088760375977
+      ],
+      "long_deficits": [
+        0.0023419203747072626,
+        -0.1015625
+      ],
+      "meets_screen": true,
+      "worst_normalized_deficit": 0.30552446842193604,
+      "signal_bits": 2
+    },
+    "prob-2level-T7": {
+      "nll_gaps": [
+        -0.06199204921722412,
+        0.05309569835662842
+      ],
+      "long_deficits": [
+        -0.059718969555035084,
+        0.71875
+      ],
+      "meets_screen": false,
+      "worst_normalized_deficit": 7.1875,
+      "signal_bits": 2
+    },
+    "prob-4level-T4": {
+      "nll_gaps": [
+        -0.041591763496398926,
+        0.03018784523010254
+      ],
+      "long_deficits": [
+        -0.03981264637002335,
+        0.29296875
+      ],
+      "meets_screen": false,
+      "worst_normalized_deficit": 2.9296875,
+      "signal_bits": 3
+    },
+    "prob-4level-T7": {
+      "nll_gaps": [
+        0.008388996124267578,
+        0.05823707580566406
+      ],
+      "long_deficits": [
+        0.016393442622950838,
+        0.65234375
+      ],
+      "meets_screen": false,
+      "worst_normalized_deficit": 6.5234375,
+      "signal_bits": 3
+    }
+  },
+  "sources_sha256": {
+    "E544-screen-d3-20261227T105310Z_eb88bd34.zip": "a523ecb987dda25370b5c9e7df29770187b4a5dad6808c454e9be25f7941b2ca",
+    "E544-screen-d4-20261227T110120Z_78910af7.zip": "d19a29aa977034e558f6141cccc507bfc5418f97d6bb70dd86777bb06e1f8a04"
+  }
 }

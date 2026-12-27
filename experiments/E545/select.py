@@ -17,7 +17,8 @@ def read(eid):
 
 def choose(paths):
     current = read("E545")
-    interaction = read("E544")["methods"]
+    selection_plan = read("E544")
+    interaction = selection_plan["methods"]
     observations = []
     for path in paths:
         with ZipFile(path) as file:
@@ -40,8 +41,15 @@ def choose(paths):
             continue
         nll_gaps = [evaluated[method, task][0] - baselines[task][0] for task in current["tasks"]]
         long_deficits = [baselines[task][1] - evaluated[method, task][1] for task in current["tasks"]]
-        choices[method] = (max(nll_gaps), max(long_deficits), options["signal_bits"], method)
-    selected = min(choices, key=choices.get)
+        loss_margin = selection_plan["promising_nll_margin"]
+        long_margin = selection_plan["promising_long_distance_margin"]
+        ratio = max(max(nll_gaps) / loss_margin, max(long_deficits) / long_margin)
+        choices[method] = {"nll_gaps": nll_gaps, "long_deficits": long_deficits,
+                           "meets_screen": ratio <= 1., "worst_normalized_deficit": ratio,
+                           "signal_bits": options["signal_bits"]}
+    selected = min(choices, key=lambda method: (not choices[method]["meets_screen"],
+                                                choices[method]["worst_normalized_deficit"],
+                                                choices[method]["signal_bits"], method))
     sources = {"current": interaction["grad-fp32-T4"] | {"lr": current["current_rate"]},
                "selected": interaction[selected]}
     methods = {}
@@ -49,10 +57,11 @@ def choose(paths):
         for bits in current["precisions"]:
             for adjustment in current["adjustments"]:
                 threshold = adjustment["threshold"]
+                common = threshold == options.get("threshold", 4)
                 variant = f"{source}-b{bits}-T{threshold}"
                 methods[variant] = options | {"bits": bits, "threshold": threshold,
-                                              "lr": options["lr"] * adjustment["rate_multiplier"],
-                                              "family": source}
+                                              "lr": options["lr"] * (1 if common else adjustment["rate_multiplier"]),
+                                              "common": common, "family": source}
     return current | {"methods": methods, "e544_selected": selected,
                       "e544_candidate_order": choices,
                       "sources_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
