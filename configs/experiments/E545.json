@@ -1,0 +1,17 @@
+{
+  "tasks": ["D3", "D4"],
+  "pilot_seed": 100,
+  "pilot_steps": 128,
+  "screening_seeds": [0,1,2],
+  "screening_steps": 512,
+  "validation_interval": 128,
+  "calibration_bits": 4,
+  "precisions": [2,4,8],
+  "current_rate": 3.2,
+  "adjustments": [
+    {"threshold": 4, "rate_multiplier": 1.0},
+    {"threshold": 2, "rate_multiplier": 0.5},
+    {"threshold": 7, "rate_multiplier": 2.0}
+  ],
+  "methods": {}
+}
