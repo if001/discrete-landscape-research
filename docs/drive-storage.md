@@ -76,3 +76,39 @@ python experiments/E000/run.py --device cpu --no-config-copy \
 現行の E000 チェックポイントはモデルの読込用なので、学習を再実行する場合は新しい run-id を使う。
 切断後は Drive を再マウントし、`metadata.json` の実行状態と必要ファイルを確認する。
 終了処理より前に切断された run では、実行状態に `running` が残る場合がある。
+
+## Phase 12 の自然言語データとチェックポイント
+
+日本語Wikipediaの固定版、Tokenizer、パッキング済み系列を共通データとして保存する。
+データのディレクトリ名には出典、版、語彙数と文脈長を含める。
+`manifest.json` に由来、分割、系列数、有効予測トークン数、各ファイルのSHA-256を記録する。
+学習時にはtrainとvalidationをColabのローカル領域にコピーし、ハッシュを照合する。
+testは条件固定後の評価で読み込む。
+
+```text
+MyDrive/discrete-landscape-research/
+├── data/
+│   └── ja-wikipedia-20231101-sp8192-c512-v1/
+│       ├── manifest.json
+│       ├── sources.jsonl
+│       ├── tokenizer.model
+│       ├── tokenizer.vocab
+│       ├── train.bin
+│       ├── validation.bin
+│       └── test.bin
+└── runs/
+    └── E548/
+        ├── operations/                # データ準備、回帰、各比較の実行ログ
+        └── <run-id>/
+            ├── config.json           # Gitコミットと実行条件の記録
+            ├── progress.json         # 検証曲線と最新checkpointへの参照
+            ├── diagnostics.json
+            ├── checkpoint-<step>.pt
+            ├── done.json             # 完走時の指標、容量、最終checkpoint
+            └── heldout-test.json      # 条件固定後に個別に生成
+```
+
+実行するコードと学習設定はGitで管理する。
+再起動後は同じブランチを取得し、同じGPUと設定でsweepを再実行する。
+完了済みの条件を除外し、中断した条件は最後に保存されたcheckpointから新しいrun-idで再開する。
+checkpointには重み、カウンタまたはOptimizer、乱数、更新数、有効提示トークン数、データの位置を保持する。

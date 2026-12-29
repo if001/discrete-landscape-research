@@ -1,0 +1,199 @@
+"""Evaluate and checkpoint the shared natural-language training loop."""
+
+import json
+import math
+import os
+import platform
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+import torch
+from torch.nn import functional as F
+
+from .data import BatchStream, Packs, batch_data
+from .learning import Learner
+
+
+def write_json(path, value):
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+    os.replace(tmp, path)
+
+
+def synchronize(device):
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+
+
+def gpu_memory(device):
+    if device.type != "cuda":
+        return {}
+    return {name: function(device) for name, function in {
+        "allocated_bytes": torch.cuda.memory_allocated, "reserved_bytes": torch.cuda.memory_reserved,
+        "peak_allocated_bytes": torch.cuda.max_memory_allocated,
+        "peak_reserved_bytes": torch.cuda.max_memory_reserved,
+    }.items()}
+
+
+@torch.no_grad()
+def evaluate(learner, rows, eos, microbatch):
+    total = torch.zeros((), device=learner.device, dtype=torch.float64)
+    count = 0
+    weights = learner.codes.decode() if learner.codes is not None else None
+    for first in range(0, len(rows), microbatch):
+        x, y, valid = batch_data(rows[first:first + microbatch], eos)
+        logits = learner.logits(x.to(learner.device), weights)
+        loss = F.cross_entropy(logits.flatten(0, 1), y.to(learner.device).flatten(), reduction="sum")
+        total += loss.double()
+        count += valid
+    nll = float(total) / count
+    return {"nll": nll, "ppl": math.exp(nll), "evaluation_tokens": count}
+
+
+def execute(config, experiment, dataset, runs, method, seed, rate, stage, device, resume=None):
+    device = torch.device(device)
+    if device.type == "cpu":
+        torch.set_num_threads(min(torch.get_num_threads(), 4))
+    cuda = device.type == "cuda"
+    torch.backends.cuda.matmul.allow_tf32 = config["train"]["allow_tf32"] and cuda
+    torch.backends.cudnn.allow_tf32 = config["train"]["allow_tf32"] and cuda
+    torch.backends.cudnn.benchmark = False
+    hardware = {"device": str(device), "platform": platform.platform(), "torch": str(torch.__version__),
+                "cuda": torch.version.cuda, "tf32_enabled": torch.backends.cuda.matmul.allow_tf32,
+                "forward_dtype": "float32", "gradient_dtype": "float32", "accumulation_dtype": "float32"}
+    if cuda:
+        props = torch.cuda.get_device_properties(device)
+        hardware.update(gpu=props.name, vram_bytes=props.total_memory, capability=[props.major, props.minor],
+                        tf32_supported=props.major >= 8)
+    packs = Packs(dataset)
+    if (packs.manifest["context"], packs.manifest["vocab"]) != (config["model"]["context"], config["model"]["vocab"]):
+        raise ValueError("Dataset and model specifications differ")
+    rows, val = packs.split("train"), packs.split("validation")
+    eos = packs.manifest["eos"]
+    train = config["train"]
+    batch, micro = train["batch_sequences"], train["microbatch_sequences"]
+    identity = {"dataset_sha256": packs.identity, "model": config["model"],
+                "seed": seed, "method": method, "rate": rate, "batch": batch, "microbatch": micro,
+                "warmup": train["warmup_updates"], "environment": {k: v for k, v in hardware.items() if k != "platform"}}
+    learner = Learner(config["model"], seed, method, rate, device)
+    train_seconds = evaluation_seconds = checkpoint_seconds = 0.
+    step = tokens = position = 0
+    curve, diagnostics = [], []
+    best = None
+    if resume:
+        checkpoint = torch.load(resume, map_location="cpu", weights_only=True)
+        if checkpoint["identity"] != identity:
+            raise ValueError("Checkpoint training identity differs from the requested run")
+        learner.restore(checkpoint["learner"])
+        torch.set_rng_state(checkpoint["cpu_rng"])
+        if cuda:
+            torch.cuda.set_rng_state(checkpoint["cuda_rng"], device)
+        step, tokens, position = (checkpoint[key] for key in ("step", "tokens", "position"))
+        curve, best = checkpoint["curve"], checkpoint["best"]
+    stream = BatchStream(rows, seed, position)
+    run_id = (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + stage + "-" + method +
+              "-" + str(seed) + "-" + uuid4().hex[:8])
+    run = runs / experiment / run_id
+    run.mkdir(parents=True, exist_ok=False)
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    write_json(run / "config.json", {"run_id": run_id, "commit": commit, "stage": stage, "config": config,
+        "dataset": str(dataset), "training_identity": identity, "parameters": learner.parameters,
+        "initial_quantization": learner.initial, "scales": learner.scales, "centers": learner.centers,
+        "update_rule": {"bounds": [-8, 7], "counter_threshold": 4,
+                        "adamw_betas": [0.9, 0.999], "adamw_weight_decay": 0.01},
+        "environment": hardware, "resume": str(resume) if resume else None})
+    print(f"{run.name} {hardware.get('gpu', device)} {learner.parameters:,} parameters", flush=True)
+    started = time.perf_counter()
+    peaks = {}
+    warmup_memory = None
+    initial_memory = gpu_memory(device)
+    budget = config["budget"]
+    smoke = stage == "smoke"
+    limit = budget[stage + "_tokens"] if not smoke else math.inf
+    max_steps = budget["smoke_updates"] if smoke else math.inf
+    evaluations = train["pilot_validation_tokens"] if stage == "pilot" else train["validation_tokens"]
+    checkpoints = train["checkpoint_interval_tokens"] if stage in ("main", "diagnosis") else math.inf
+    final_checkpoint = str(resume) if resume else None
+
+    def record(flags):
+        nonlocal best, final_checkpoint, evaluation_seconds, checkpoint_seconds
+        if "evaluate" in flags:
+            clock = time.perf_counter()
+            result = evaluate(learner, val, eos, micro)
+            evaluation_seconds += time.perf_counter() - clock
+            point = {"step": step, "tokens": tokens, **result}
+            curve.append(point)
+            print(json.dumps(point), flush=True)
+        new_best = "evaluate" in flags and (best is None or curve[-1]["nll"] < best["nll"])
+        if step and (new_best or "checkpoint" in flags):
+            clock = time.perf_counter()
+            path = run / f"checkpoint-{step:07d}.pt"
+            if new_best:
+                best = {**curve[-1], "path": str(path)}
+            data = {"identity": identity, "step": step, "tokens": tokens, "position": stream.position,
+                    "curve": curve, "best": best, "learner": learner.state(), "cpu_rng": torch.get_rng_state(),
+                    "cuda_rng": torch.cuda.get_rng_state(device) if cuda else None}
+            tmp = path.with_suffix(".tmp")
+            torch.save(data, tmp)
+            os.replace(tmp, path)
+            final_checkpoint = str(path)
+            checkpoint_seconds += time.perf_counter() - clock
+        write_json(run / "progress.json", {"step": step, "tokens": tokens, "curve": curve,
+            "best_trained_checkpoint": best, "last_checkpoint": final_checkpoint,
+            "training_seconds": train_seconds, "evaluation_seconds": evaluation_seconds,
+            "checkpoint_seconds": checkpoint_seconds, "memory_before_training": initial_memory,
+            "memory_after_warmup": warmup_memory, "training_memory_peaks": peaks})
+
+    if not resume:
+        record({"evaluate"})
+    if cuda:
+        torch.cuda.reset_peak_memory_stats(device)
+    try:
+        while tokens < limit and step < max_steps:
+            before = tokens
+            clock = time.perf_counter()
+            x, y, valid = batch_data(stream.take(batch), eos)
+            reaches_eval = not smoke and any(before < n <= before + valid for n in evaluations)
+            signal_sample = (step + 1) in train["diagnostic_updates"] or reaches_eval
+            current_rate = rate * min(1., (step + 1) / max(1, train["warmup_updates"]))
+            loss, diagnostic = learner.step(x, y, valid, micro, current_rate, signal_sample)
+            synchronize(device)
+            train_seconds += time.perf_counter() - clock
+            if loss is None:
+                raise FloatingPointError(f"Nonfinite training loss or gradient before update {step + 1}")
+            step += 1
+            tokens += valid
+            if signal_sample:
+                diagnostics.append({"step": step, "tokens": tokens, "loss": loss, "rate": current_rate,
+                                    "per_tensor": diagnostic})
+                write_json(run / "diagnostics.json", diagnostics)
+            if step == train["warmup_updates"]:
+                warmup_memory = gpu_memory(device)
+            final = tokens >= limit or step >= max_steps
+            flags = set()
+            if final or reaches_eval:
+                flags.add("evaluate")
+            if final or before // checkpoints != tokens // checkpoints:
+                flags.add("checkpoint")
+            if flags:
+                for key, value in gpu_memory(device).items():
+                    peaks[key] = max(peaks.get(key, 0), value)
+                record(flags)
+                if cuda:
+                    torch.cuda.reset_peak_memory_stats(device)
+    except Exception as exc:
+        write_json(run / "failed.json", {"step": step, "tokens": tokens, "type": type(exc).__name__, "error": str(exc)})
+        raise
+    elapsed = time.perf_counter() - started
+    fp32_workspace = {"decoded_weight_bytes": 4 * learner.parameters if learner.codes is not None or method == "R1" else 0,
+                      "gradient_bytes": 4 * learner.parameters}
+    signal_bits = 2 * learner.parameters + 32 * len(learner.scales) if method == "sign-group" else None
+    write_json(run / "done.json", {"run_id": run_id, "step": step, "tokens": tokens, "curve": curve,
+        "best_trained_checkpoint": best, "final_checkpoint": final_checkpoint,
+        "checkpoint_bytes": Path(final_checkpoint).stat().st_size, "capacity": learner.capacity(),
+        "fp32_workspace_tensor_sizes": fp32_workspace, "nominal_group_signal_bits": signal_bits,
+        "training_seconds": train_seconds, "wall_seconds": elapsed, "test_used": False})
+    return run
