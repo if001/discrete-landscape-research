@@ -21,6 +21,7 @@
     "D-counter": [0.8,3.2,12.8],
     "sign-group": [1.6,6.4,25.6]
   },
+  "selected_rates": {"R0":0.0003,"D-SR":0.2,"D-counter":12.8,"sign-group":25.6},
   "seeds": {"pilot": 548100, "main": [5480,5481]},
   "budget": {"smoke_updates": 8, "pilot_tokens": 250000, "main_tokens": 16000000},
   "train": {
