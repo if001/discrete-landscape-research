@@ -1,0 +1,35 @@
+{
+  "model": {"layers": 6, "width": 384, "ff_width": 1536, "heads": 6, "context": 512, "vocab": 8192},
+  "data": {
+    "id": "wikimedia/wikipedia",
+    "subset": "20231101.ja",
+    "revision": "614d2de0683a26dc60e9ca3fcb4a14a5da94bf55",
+    "license": ["CC-BY-SA-3.0", "GFDL"],
+    "shards": [8,4,12,1,7,11,5,10,2,6,9,3,13,14,0],
+    "shard_count": 15,
+    "train_percent": 96,
+    "validation_percent": 2,
+    "min_chars": 128,
+    "max_chars": 100000,
+    "tokenizer_train_documents": 12000,
+    "tokens": {"train": 70000000, "validation": 200000, "test": 200000},
+    "version": "ja-wikipedia-20231101-sp8192-c512-v1"
+  },
+  "methods": {
+    "R0": [0.0001,0.0003,0.001],
+    "D-SR": [0.05,0.2,0.8],
+    "D-counter": [0.8,3.2,12.8],
+    "sign-group": [1.6,6.4,25.6]
+  },
+  "seeds": {"pilot": 548100, "main": [5480,5481]},
+  "budget": {"smoke_updates": 8, "pilot_tokens": 250000, "main_tokens": 16000000},
+  "train": {
+    "batch_sequences": 12, "microbatch_sequences": 4, "warmup_updates": 32,
+    "validation_tokens": [1000000,2000000,4000000,8000000,16000000],
+    "pilot_validation_tokens": [64000,128000,250000],
+    "checkpoint_interval_tokens": 1000000, "diagnostic_updates": [1,8,32,128],
+    "allow_tf32": true
+  },
+  "gate": {"support_ppl_ratio": 1.05, "continue_ppl_ratio": 1.10,
+           "trend_tokens": [8000000,16000000], "require_both_seeds": true}
+}
