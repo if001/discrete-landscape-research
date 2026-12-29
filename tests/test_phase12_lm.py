@@ -39,7 +39,7 @@ class Phase12LMTest(unittest.TestCase):
 
     def check_resume(self, device):
         x, y, valid = batch_data(ROWS, 1)
-        for method in ("R0", "D-SR", "D-counter", "sign-group"):
+        for method in ("R0", "D-SR", "D-counter", "sign-group", "R1"):
             with self.subTest(method=method):
                 model = Learner(SMALL, 548, method, .8, device)
                 restored = Learner(SMALL, 548, method, .8, device)

@@ -23,7 +23,7 @@
   },
   "selected_rates": {"R0":0.0003,"D-SR":0.2,"D-counter":12.8,"sign-group":25.6},
   "seeds": {"pilot": 548100, "main": [5480,5481]},
-  "budget": {"smoke_updates": 8, "pilot_tokens": 250000, "main_tokens": 16000000},
+  "budget": {"smoke_updates": 8, "pilot_tokens": 250000, "main_tokens": 16000000, "diagnosis_tokens": 16000000},
   "train": {
     "batch_sequences": 12, "microbatch_sequences": 4, "warmup_updates": 8,
     "validation_tokens": [1000000,2000000,4000000,8000000,16000000],
@@ -31,6 +31,7 @@
     "checkpoint_interval_tokens": 1000000, "diagnostic_updates": [1,8,32,128],
     "allow_tf32": true
   },
+  "diagnosis": {"method": "R1", "seed": 5480, "rate": 0.0003},
   "gate": {"support_ppl_ratio": 1.05, "continue_ppl_ratio": 1.10,
            "trend_tokens": [8000000,16000000], "require_both_seeds": true}
 }

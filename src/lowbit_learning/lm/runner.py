@@ -115,7 +115,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     limit = budget[stage + "_tokens"] if not smoke else math.inf
     max_steps = budget["smoke_updates"] if smoke else math.inf
     evaluations = train["pilot_validation_tokens"] if stage == "pilot" else train["validation_tokens"]
-    checkpoints = train["checkpoint_interval_tokens"] if stage == "main" else math.inf
+    checkpoints = train["checkpoint_interval_tokens"] if stage in ("main", "diagnosis") else math.inf
     final_checkpoint = str(resume) if resume else None
 
     def record(flags):
@@ -188,7 +188,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         write_json(run / "failed.json", {"step": step, "tokens": tokens, "type": type(exc).__name__, "error": str(exc)})
         raise
     elapsed = time.perf_counter() - started
-    fp32_workspace = {"decoded_weight_bytes": 4 * learner.parameters if learner.codes is not None else 0,
+    fp32_workspace = {"decoded_weight_bytes": 4 * learner.parameters if learner.codes is not None or method == "R1" else 0,
                       "gradient_bytes": 4 * learner.parameters}
     signal_bits = 2 * learner.parameters + 32 * len(learner.scales) if method == "sign-group" else None
     write_json(run / "done.json", {"run_id": run_id, "step": step, "tokens": tokens, "curve": curve,
