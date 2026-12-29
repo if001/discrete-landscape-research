@@ -10,7 +10,7 @@ def transition(code, displacement, rng, bounds, mode="sr", counter=None, thresho
         if counter is None or not 1 <= threshold <= 7:
             raise ValueError("The signed four-bit counter needs a threshold between 1 and 7")
         increment = displacement.clamp(-1, 1)
-        draw = torch.rand(code.shape, generator=rng) < increment.abs()
+        draw = torch.rand(code.shape, generator=rng, device=code.device) < increment.abs()
         counter.add_((draw * increment.sign()).to(torch.int8)).clamp_(-8, 7)
         pulse = (counter.abs() >= threshold) * counter.sign()
         counter.sub_(threshold * pulse)
@@ -24,4 +24,4 @@ def transition(code, displacement, rng, bounds, mode="sr", counter=None, thresho
     if mode != "sr":
         raise ValueError(mode)
     floor = proposed.floor()
-    return (floor + (torch.rand(code.shape, generator=rng) < proposed - floor)).to(torch.int8)
+    return (floor + (torch.rand(code.shape, generator=rng, device=code.device) < proposed - floor)).to(torch.int8)

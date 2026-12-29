@@ -24,7 +24,7 @@
   "seeds": {"pilot": 548100, "main": [5480,5481]},
   "budget": {"smoke_updates": 8, "pilot_tokens": 250000, "main_tokens": 16000000},
   "train": {
-    "batch_sequences": 12, "microbatch_sequences": 4, "warmup_updates": 32,
+    "batch_sequences": 12, "microbatch_sequences": 4, "warmup_updates": 8,
     "validation_tokens": [1000000,2000000,4000000,8000000,16000000],
     "pilot_validation_tokens": [64000,128000,250000],
     "checkpoint_interval_tokens": 1000000, "diagnostic_updates": [1,8,32,128],

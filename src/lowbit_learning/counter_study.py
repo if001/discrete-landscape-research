@@ -10,7 +10,7 @@ from .state_transition import transition
 
 def clipped_immediate(code, displacement, rng, bounds, thinning=1):
     probability = displacement.abs().clamp_max(1) / thinning
-    evidence = displacement.sign().to(torch.int8) * (torch.rand(code.shape, generator=rng) < probability)
+    evidence = displacement.sign().to(torch.int8) * (torch.rand(code.shape, generator=rng, device=code.device) < probability)
     return (code.to(torch.int16) + evidence).clamp(*bounds).to(torch.int8)
 
 

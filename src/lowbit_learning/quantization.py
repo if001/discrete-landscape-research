@@ -6,15 +6,19 @@ from torch.func import functional_call
 from .state_transition import transition
 
 
+def encode(value, scale, center, bounds):
+    return ((value.detach() - center) / scale).round().clamp(*bounds).to(torch.int8)
+
+
 class Codes:
     def __init__(self, model, scales, centers, bounds, seed):
         self.scales, self.centers, self.bounds = scales, centers, bounds
         self.layout = {name: tensor.shape for name, tensor in model.named_parameters()}
-        self.q = {name: ((p.detach() - centers.get(name, 0.))/scales[name]).round().clamp(*bounds).to(torch.int8)
+        self.q = {name: encode(p, scales[name], centers.get(name, 0.), bounds)
                   for name, p in model.named_parameters()}
         self.buffers = {name: value.detach().clone() for name, value in model.named_buffers()}
         self.model = model.to_empty(device="meta")
-        self.rng = torch.Generator().manual_seed(seed)
+        self.rng = torch.Generator(device=next(iter(self.q.values())).device).manual_seed(seed)
         self.counters = {}
 
     def decode(self, prefix="", *, gradients=False):
@@ -36,6 +40,6 @@ class Codes:
         return {"codes":self.q, "counters":self.counters, "rounding_rng":self.rng.get_state()}
 
     def restore(self, data):
-        self.q={k:v.clone() for k,v in data["codes"].items()}
-        self.counters={k:v.clone() for k,v in data["counters"].items()}
-        self.rng.set_state(data["rounding_rng"])
+        self.q = {k: v.to(self.rng.device, copy=True) for k, v in data["codes"].items()}
+        self.counters = {k: v.to(self.rng.device, copy=True) for k, v in data["counters"].items()}
+        self.rng.set_state(data["rounding_rng"].cpu())
