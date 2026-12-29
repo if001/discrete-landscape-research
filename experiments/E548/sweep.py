@@ -37,15 +37,22 @@ def stage_data(source, cache):
 
 
 def existing_results(runs, stage):
-    completed = {}
-    for result in (runs / "E548").glob("*/done.json"):
-        record = json.loads((result.parent / "config.json").read_text())
+    completed, resumable = {}, {}
+    for header in sorted((runs / "E548").glob("*/config.json")):
+        record = json.loads(header.read_text())
         if record["stage"] == stage:
             identity = record["training_identity"]
             env = record["environment"]
             key = (identity["method"], identity["seed"], identity["rate"], env.get("gpu"), identity["dataset_sha256"])
-            completed[key] = result.parent
-    return completed
+            run = header.parent
+            if (run / "done.json").is_file():
+                completed[key] = run
+            elif (run / "progress.json").is_file() and not (run / "failed.json").is_file():
+                progress = json.loads((run / "progress.json").read_text())
+                path = progress["last_checkpoint"]
+                if path and Path(path).is_file():
+                    resumable[key] = path
+    return completed, resumable
 
 
 def main():
@@ -63,7 +70,7 @@ def main():
     config = json.loads((root / "configs/experiments/E548.json").read_text())
     dataset = stage_data(args.drive / "data" / config["data"]["version"], args.cache)
     runs = args.drive / "runs"
-    done = existing_results(runs, args.stage)
+    done, resumable = existing_results(runs, args.stage)
     for method, rates in config["methods"].items():
         if args.stage == "main":
             pairs = [(seed, config["selected_rates"][method]) for seed in config["seeds"]["main"]]
@@ -74,9 +81,12 @@ def main():
             if key in done:
                 print("Existing", done[key], flush=True)
                 continue
-            subprocess.run([sys.executable, str(root / "experiments/E548/run.py"), "--dataset", str(dataset),
-                "--runs", str(runs), "--method", method, "--seed", str(seed), "--rate", str(rate),
-                "--stage", args.stage], check=True, cwd=root, env={**os.environ, "PYTHONPATH": str(root / "src")})
+            command = [sys.executable, "-m", "experiments.E548.run", "--dataset", str(dataset),
+                       "--runs", str(runs), "--method", method, "--seed", str(seed), "--rate", str(rate),
+                       "--stage", args.stage]
+            if key in resumable:
+                command.extend(["--resume", resumable[key]])
+            subprocess.run(command, check=True, cwd=root, env={**os.environ, "PYTHONPATH": str(root / "src")})
 
 
 if __name__ == "__main__":
