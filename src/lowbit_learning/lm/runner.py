@@ -66,7 +66,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
                 "forward_dtype": "float32", "gradient_dtype": "float32", "accumulation_dtype": "float32"}
     if cuda:
         props = torch.cuda.get_device_properties(device)
-        hardware.update(gpu=props.name, vram_bytes=props.total_memory, capability=[props.major, props.minor])
+        hardware.update(gpu=props.name, vram_bytes=props.total_memory, capability=[props.major, props.minor],
+                        tf32_supported=props.major >= 8)
     packs = Packs(dataset)
     if (packs.manifest["context"], packs.manifest["vocab"]) != (config["model"]["context"], config["model"]["vocab"]):
         raise ValueError("Dataset and model specifications differ")
@@ -78,7 +79,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
                 "seed": seed, "method": method, "rate": rate, "batch": batch, "microbatch": micro,
                 "warmup": train["warmup_updates"], "environment": {k: v for k, v in hardware.items() if k != "platform"}}
     learner = Learner(config["model"], seed, method, rate, device)
-    elapsed = train_seconds = evaluation_seconds = checkpoint_seconds = 0.
+    train_seconds = evaluation_seconds = checkpoint_seconds = 0.
     step = tokens = position = 0
     curve, diagnostics = [], []
     best = None
@@ -153,9 +154,10 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     try:
         while tokens < limit and step < max_steps:
             before = tokens
-            signal_sample = (step + 1) in train["diagnostic_updates"]
             clock = time.perf_counter()
             x, y, valid = batch_data(stream.take(batch), eos)
+            reaches_eval = not smoke and any(before < n <= before + valid for n in evaluations)
+            signal_sample = (step + 1) in train["diagnostic_updates"] or reaches_eval
             current_rate = rate * min(1., (step + 1) / max(1, train["warmup_updates"]))
             loss, diagnostic = learner.step(x, y, valid, micro, current_rate, signal_sample)
             synchronize(device)
@@ -172,7 +174,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
                 warmup_memory = gpu_memory(device)
             final = tokens >= limit or step >= max_steps
             flags = set()
-            if final or (not smoke and any(before < n <= tokens for n in evaluations)):
+            if final or reaches_eval:
                 flags.add("evaluate")
             if final or before // checkpoints != tokens // checkpoints:
                 flags.add("checkpoint")
@@ -186,8 +188,12 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         write_json(run / "failed.json", {"step": step, "tokens": tokens, "type": type(exc).__name__, "error": str(exc)})
         raise
     elapsed = time.perf_counter() - started
+    fp32_workspace = {"decoded_weight_bytes": 4 * learner.parameters if learner.codes is not None else 0,
+                      "gradient_bytes": 4 * learner.parameters}
+    signal_bits = 2 * learner.parameters + 32 * len(learner.scales) if method == "sign-group" else None
     write_json(run / "done.json", {"run_id": run_id, "step": step, "tokens": tokens, "curve": curve,
         "best_trained_checkpoint": best, "final_checkpoint": final_checkpoint,
         "checkpoint_bytes": Path(final_checkpoint).stat().st_size, "capacity": learner.capacity(),
+        "fp32_workspace_tensor_sizes": fp32_workspace, "nominal_group_signal_bits": signal_bits,
         "training_seconds": train_seconds, "wall_seconds": elapsed, "test_used": False})
     return run
