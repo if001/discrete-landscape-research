@@ -1,0 +1,1186 @@
+{
+  "rows": {
+    "D4-ref": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7",
+      "commit": "3b01b1c36faf201a6bd968aef6390c115462149f",
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true
+      },
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.065866947966077,
+          "ppl": 8654.779130297436,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.677120781210253,
+          "ppl": 2158.3963215645294,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.662921762071855,
+          "ppl": 2127.965764182162,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.49631341043933,
+          "ppl": 1801.3891755814852,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.790614209867722,
+          "ppl": 889.4597090191917,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "matrix_initial_error": null,
+      "diagnostics": {
+        "4000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 20464.0,
+              "pulses": 20464.0,
+              "code_distance": 20464.0,
+              "cumulative_l1": 131509.224710374,
+              "cumulative_squared": 1849.8288370685768,
+              "evidence": 354457.0,
+              "cancelled": 128119.0,
+              "boundary_discard": 259.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 1875.0000613108277,
+              "saturated_elements": 7401.000080108643,
+              "sampled_net_l1_estimate": 61605.45920521873,
+              "cumulative_real_rms": 0.010459621146176705,
+              "change_fraction": 0.0012102940285852713,
+              "pulse_fraction": 0.0012102940285852713,
+              "clip_fraction": 0.00011089236599890112,
+              "saturation_fraction": 0.00043771433749582704,
+              "cancellation_fraction": 0.3614514595564483
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 69.0,
+              "pulses": 69.0,
+              "code_distance": 69.0,
+              "cumulative_l1": 658.109375,
+              "cumulative_squared": 12.459228515625,
+              "evidence": 1186.0,
+              "cancelled": 419.0,
+              "boundary_discard": 0.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 3.0,
+              "saturated_elements": 12.000000186264515,
+              "sampled_net_l1_estimate": 408.359375,
+              "cumulative_real_rms": 0.01789385027209807,
+              "change_fraction": 0.001773231907894737,
+              "pulse_fraction": 0.001773231907894737,
+              "clip_fraction": 7.70970394736842e-05,
+              "saturation_fraction": 0.00030838816268155105,
+              "cancellation_fraction": 0.35328836424957843
+            }
+          }
+        },
+        "8000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 23510.0,
+              "pulses": 23510.0,
+              "code_distance": 23510.0,
+              "cumulative_l1": 335415.25272249425,
+              "cumulative_squared": 4725.5193332438075,
+              "evidence": 393227.0,
+              "cancelled": 148682.0,
+              "boundary_discard": 422.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 1794.0000927597284,
+              "saturated_elements": 25944.000188827515,
+              "sampled_net_l1_estimate": 116374.17835439951,
+              "cumulative_real_rms": 0.01671763942350455,
+              "change_fraction": 0.0013904423676719961,
+              "pulse_fraction": 0.0013904423676719961,
+              "clip_fraction": 0.00010610181780436484,
+              "saturation_fraction": 0.0015343954508479814,
+              "cancellation_fraction": 0.3781073018892395
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 69.0,
+              "pulses": 69.0,
+              "code_distance": 69.0,
+              "cumulative_l1": 1468.3125,
+              "cumulative_squared": 28.16943359375,
+              "evidence": 1186.0,
+              "cancelled": 438.0,
+              "boundary_discard": 0.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 1.0,
+              "saturated_elements": 31.000000901520252,
+              "sampled_net_l1_estimate": 708.09375,
+              "cumulative_real_rms": 0.026905884943190836,
+              "change_fraction": 0.001773231907894737,
+              "pulse_fraction": 0.001773231907894737,
+              "clip_fraction": 2.5699013157894735e-05,
+              "saturation_fraction": 0.0007966694310629176,
+              "cancellation_fraction": 0.36930860033726814
+            }
+          }
+        }
+      },
+      "timing": {
+        "training_seconds": 331.5217133880069,
+        "evaluation_seconds": 10.514628419999553,
+        "checkpoint_seconds": 1.213078360000054,
+        "training_memory_peaks": {
+          "allocated_bytes": 51852800,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699012608,
+          "peak_reserved_bytes": 788529152
+        }
+      },
+      "artifacts": {
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 16947200,
+            "logical_bits": 67788800
+          },
+          "counter": {
+            "actual_bytes": 16947200,
+            "logical_bits": 67788800
+          },
+          "scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          }
+        },
+        "diagnostic_state_bytes": 20328,
+        "checkpoint_bytes": 34793829,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7/checkpoint-0001304.pt",
+        "test_used": false
+      }
+    },
+    "D8-old": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121639Z-main-D-counter-rms-5480-dbf83f57",
+      "commit": "f99dcf09be5190c00aa60a591ba7e30de822dc8f",
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.2,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ]
+      },
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.722568339063131,
+          "ppl": 2258.7533817052117,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.6695021743149185,
+          "ppl": 2142.0148297754104,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.650731659814602,
+          "ppl": 2102.1831097850186,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.633134333522872,
+          "ppl": 2065.5138940167717,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "matrix_initial_error": {
+        "fixed_int4_rmse": 0.004113545542563465,
+        "finer_int8_rmse": 0.00025702660855610144
+      },
+      "diagnostics": {
+        "4000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 71337.0,
+              "pulses": 71337.0,
+              "code_distance": 71337.0,
+              "cumulative_l1": 43799.97405904972,
+              "cumulative_squared": 38.57210317945382,
+              "evidence": 1204063.0,
+              "cancelled": 464523.0,
+              "boundary_discard": 37.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 64548.001090049744,
+              "saturated_elements": 53.0000019595027,
+              "sampled_net_l1_estimate": 10397.199461000306,
+              "cumulative_real_rms": 0.0015103821403000919,
+              "change_fraction": 0.00421905517578125,
+              "pulse_fraction": 0.00421905517578125,
+              "clip_fraction": 0.003817536174570113,
+              "saturation_fraction": 3.1345575589617763e-06,
+              "cancellation_fraction": 0.3857962581692154
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 64.0,
+              "pulses": 64.0,
+              "code_distance": 64.0,
+              "cumulative_l1": 808.765625,
+              "cumulative_squared": 15.834716796875,
+              "evidence": 1118.0,
+              "cancelled": 428.0,
+              "boundary_discard": 5.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 2.0,
+              "saturated_elements": 108.0000000372529,
+              "sampled_net_l1_estimate": 521.875,
+              "cumulative_real_rms": 0.020172669513835482,
+              "change_fraction": 0.001644736842105263,
+              "pulse_fraction": 0.001644736842105263,
+              "clip_fraction": 5.139802631578947e-05,
+              "saturation_fraction": 0.0027754934220099946,
+              "cancellation_fraction": 0.3828264758497317
+            }
+          }
+        },
+        "8000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 85762.0,
+              "pulses": 85762.0,
+              "code_distance": 85762.0,
+              "cumulative_l1": 86700.98652024426,
+              "cumulative_squared": 76.25944900986451,
+              "evidence": 1357362.0,
+              "cancelled": 503062.0,
+              "boundary_discard": 460.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 53517.000005722046,
+              "saturated_elements": 516.0000152885914,
+              "sampled_net_l1_estimate": 15759.029170249187,
+              "cumulative_real_rms": 0.0021237188079973887,
+              "change_fraction": 0.005072187083636144,
+              "pulse_fraction": 0.005072187083636144,
+              "clip_fraction": 0.0031651341641283875,
+              "saturation_fraction": 3.051757902920694e-05,
+              "cancellation_fraction": 0.37061741819794575
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 89.0,
+              "pulses": 89.0,
+              "code_distance": 89.0,
+              "cumulative_l1": 1609.65625,
+              "cumulative_squared": 31.52490234375,
+              "evidence": 1230.0,
+              "cancelled": 441.0,
+              "boundary_discard": 8.0,
+              "pulse_clamps": 0,
+              "residue_switches": 0,
+              "clipping_elements": 1.0,
+              "saturated_elements": 315.00001184642315,
+              "sampled_net_l1_estimate": 775.3125,
+              "cumulative_real_rms": 0.028463290044079197,
+              "change_fraction": 0.0022872121710526315,
+              "pulse_fraction": 0.0022872121710526315,
+              "clip_fraction": 2.5699013157894735e-05,
+              "saturation_fraction": 0.008095189449178227,
+              "cancellation_fraction": 0.35853658536585364
+            }
+          }
+        }
+      },
+      "timing": {
+        "training_seconds": 181.93259529200623,
+        "evaluation_seconds": 2.2525795040000958,
+        "checkpoint_seconds": 0.7430591040001673,
+        "training_memory_peaks": {
+          "allocated_bytes": 52639232,
+          "reserved_bytes": 736100352,
+          "peak_allocated_bytes": 698488320,
+          "peak_reserved_bytes": 736100352
+        }
+      },
+      "artifacts": {
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 16947200,
+            "logical_bits": 135421952
+          },
+          "counter": {
+            "actual_bytes": 16947200,
+            "logical_bits": 67788800
+          },
+          "scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          }
+        },
+        "diagnostic_state_bytes": 20328,
+        "checkpoint_bytes": 34850789,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121639Z-main-D-counter-rms-5480-dbf83f57/checkpoint-0001304.pt",
+        "test_used": false
+      }
+    },
+    "INT8-QAT": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121040Z-main-R1-5480-85383514",
+      "commit": "f99dcf09be5190c00aa60a591ba7e30de822dc8f",
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "R1",
+        "rate": 0.0003,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "matrix_grid": [
+          -128,
+          112
+        ]
+      },
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061514898721613,
+          "ppl": 8617.194948748274,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.6518987836882815,
+          "ppl": 2104.6380502104125,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.644891992685311,
+          "ppl": 2089.942834530096,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.471738041501756,
+          "ppl": 1757.6589164975983,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.433877672905537,
+          "ppl": 622.583448335528,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "matrix_initial_error": {
+        "fixed_int4_rmse": 0.004113545542563465,
+        "finer_int8_rmse": 0.00025702660855610144
+      },
+      "diagnostics": {
+        "4000000": {
+          "groups": {}
+        },
+        "8000000": {
+          "groups": {}
+        }
+      },
+      "timing": {
+        "training_seconds": 332.87990984000135,
+        "evaluation_seconds": 15.599840414999562,
+        "checkpoint_seconds": 5.179247281997959,
+        "training_memory_peaks": {
+          "allocated_bytes": 223001088,
+          "reserved_bytes": 899678208,
+          "peak_allocated_bytes": 857331200,
+          "peak_reserved_bytes": 899678208
+        }
+      },
+      "artifacts": {
+        "capacity": {
+          "weights": {
+            "actual_bytes": 67788800,
+            "logical_bits": 542310400
+          },
+          "optimizer": {
+            "actual_bytes": 135577908,
+            "logical_bits": 1084623264
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "qat_scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "rms_scales_offsets": {
+            "actual_bytes": 0,
+            "logical_bits": 0
+          }
+        },
+        "diagnostic_state_bytes": 0,
+        "checkpoint_bytes": 204256880,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121040Z-main-R1-5480-85383514/checkpoint-0001304.pt",
+        "test_used": false
+      }
+    },
+    "R0": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb",
+      "commit": "8d687ef388a898553c50aa0678451126069d71b9",
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "R0",
+        "rate": 0.0003,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        }
+      },
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.065866947966077,
+          "ppl": 8654.779130297436,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.652795145968005,
+          "ppl": 2106.5254141256337,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.645110060323425,
+          "ppl": 2090.3986331234705,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.284954426985914,
+          "ppl": 1458.194677016244,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.4183319671287915,
+          "ppl": 612.9797904541957,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "matrix_initial_error": null,
+      "diagnostics": {
+        "4000000": {
+          "groups": {}
+        },
+        "8000000": {
+          "groups": {}
+        }
+      },
+      "timing": {
+        "training_seconds": 610.0150253230092,
+        "evaluation_seconds": 14.458555582999907,
+        "checkpoint_seconds": 13.955789069000048,
+        "training_memory_peaks": {
+          "allocated_bytes": 223132160,
+          "reserved_bytes": 878706688,
+          "peak_allocated_bytes": 797391360,
+          "peak_reserved_bytes": 878706688
+        }
+      },
+      "artifacts": {
+        "capacity": {
+          "weights": {
+            "actual_bytes": 67788800,
+            "logical_bits": 542310400
+          },
+          "optimizer": {
+            "actual_bytes": 135577908,
+            "logical_bits": 1084623264
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "qat_scales_offsets": {
+            "actual_bytes": 0,
+            "logical_bits": 0
+          }
+        },
+        "diagnostic_state_bytes": null,
+        "checkpoint_bytes": 204255408,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 0,
+          "gradient_bytes": 67788800
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb/checkpoint-0002607.pt",
+        "test_used": false
+      }
+    },
+    "D8-small": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T131359Z-main-D-counter-rms-5480-da0eb710",
+      "commit": "c4c6f1d2c906fee21d93764a4e9e8db031a926ad",
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ],
+        "matrix_pulse": {
+          "width": 1,
+          "signal_scale_multiplier": 1,
+          "epsilon": 0.0048
+        }
+      },
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.9691760036966235,
+          "ppl": 2890.4746422579447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.779504635704248,
+          "ppl": 2391.090066472314,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.691506284735731,
+          "ppl": 2189.670346429484,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.650819892234285,
+          "ppl": 2102.3685986703586,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "matrix_initial_error": {
+        "fixed_int4_rmse": 0.004113545542563465,
+        "finer_int8_rmse": 0.00025702660855610144
+      },
+      "diagnostics": {
+        "4000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 18174.0,
+              "pulses": 18174.0,
+              "code_distance": 18174.0,
+              "cumulative_l1": 12223.635924018588,
+              "cumulative_squared": 10.785392139391796,
+              "evidence": 292183.0,
+              "cancelled": 109758.0,
+              "boundary_discard": 1.0,
+              "pulse_clamps": 0.0,
+              "residue_switches": 0.0,
+              "clipping_elements": 1183.0000001192093,
+              "saturated_elements": 12.000000067055225,
+              "sampled_net_l1_estimate": 5833.5711004819195,
+              "cumulative_real_rms": 0.000798671434639434,
+              "change_fraction": 0.0010748574900072674,
+              "pulse_fraction": 0.0010748574900072674,
+              "clip_fraction": 6.996568784014144e-05,
+              "saturation_fraction": 7.097111231518664e-07,
+              "cancellation_fraction": 0.37564813832426935
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 81.0,
+              "pulses": 81.0,
+              "code_distance": 81.0,
+              "cumulative_l1": 971.9375,
+              "cumulative_squared": 18.6552734375,
+              "evidence": 1155.0,
+              "cancelled": 407.0,
+              "boundary_discard": 8.0,
+              "pulse_clamps": 0.0,
+              "residue_switches": 0.0,
+              "clipping_elements": 1.0,
+              "saturated_elements": 208.00000021606684,
+              "sampled_net_l1_estimate": 679.421875,
+              "cumulative_real_rms": 0.02189571002581183,
+              "change_fraction": 0.002081620065789474,
+              "pulse_fraction": 0.002081620065789474,
+              "clip_fraction": 2.5699013157894735e-05,
+              "saturation_fraction": 0.0053453947423948095,
+              "cancellation_fraction": 0.3523809523809524
+            }
+          }
+        },
+        "8000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 18133.0,
+              "pulses": 18133.0,
+              "code_distance": 18133.0,
+              "cumulative_l1": 22827.047049895726,
+              "cumulative_squared": 20.120226744336403,
+              "evidence": 300104.0,
+              "cancelled": 113422.0,
+              "boundary_discard": 15.0,
+              "pulse_clamps": 0.0,
+              "residue_switches": 0.0,
+              "clipping_elements": 905.0000001043081,
+              "saturated_elements": 46.0000010356307,
+              "sampled_net_l1_estimate": 8406.433722189495,
+              "cumulative_real_rms": 0.0010908539713224686,
+              "change_fraction": 0.0010724326436833819,
+              "pulse_fraction": 0.0010724326436833819,
+              "clip_fraction": 5.3524046911450064e-05,
+              "saturation_fraction": 2.720559351463064e-06,
+              "cancellation_fraction": 0.37794231333137845
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 85.0,
+              "pulses": 85.0,
+              "code_distance": 85.0,
+              "cumulative_l1": 1792.15625,
+              "cumulative_squared": 34.32177734375,
+              "evidence": 1204.0,
+              "cancelled": 464.0,
+              "boundary_discard": 8.0,
+              "pulse_clamps": 0.0,
+              "residue_switches": 0.0,
+              "clipping_elements": 0.0,
+              "saturated_elements": 366.0000089406967,
+              "sampled_net_l1_estimate": 924.578125,
+              "cumulative_real_rms": 0.029699087655336565,
+              "change_fraction": 0.0021844161184210527,
+              "pulse_fraction": 0.0021844161184210527,
+              "clip_fraction": 0.0,
+              "saturation_fraction": 0.009405839045556556,
+              "cancellation_fraction": 0.3853820598006645
+            }
+          }
+        }
+      },
+      "timing": {
+        "training_seconds": 405.08134731402333,
+        "evaluation_seconds": 11.694834191001064,
+        "checkpoint_seconds": 1.5600100560004648,
+        "training_memory_peaks": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699222528,
+          "peak_reserved_bytes": 788529152
+        }
+      },
+      "artifacts": {
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 16947200,
+            "logical_bits": 135421952
+          },
+          "counter": {
+            "actual_bytes": 16947200,
+            "logical_bits": 67788800
+          },
+          "scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          }
+        },
+        "diagnostic_state_bytes": 21560,
+        "checkpoint_bytes": 35120975,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T131359Z-main-D-counter-rms-5480-da0eb710/checkpoint-0001304.pt",
+        "test_used": false
+      }
+    },
+    "D8-wide": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T132103Z-main-D-counter-rms-5480-594831ab",
+      "commit": "c4c6f1d2c906fee21d93764a4e9e8db031a926ad",
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ],
+        "matrix_pulse": {
+          "width": 16,
+          "signal_scale_multiplier": 1,
+          "epsilon": 0.0048
+        }
+      },
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.674855150559949,
+          "ppl": 2153.511728134602,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.65988128964565,
+          "ppl": 2121.5055689517476,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.451846302105935,
+          "ppl": 1723.0414654898461,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.767528957613212,
+          "ppl": 869.1615033160612,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "matrix_initial_error": {
+        "fixed_int4_rmse": 0.004113545542563465,
+        "finer_int8_rmse": 0.00025702660855610144
+      },
+      "diagnostics": {
+        "4000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 20876.0,
+              "pulses": 20876.0,
+              "code_distance": 333868.0,
+              "cumulative_l1": 135503.15514449924,
+              "cumulative_squared": 1906.3554957172692,
+              "evidence": 356810.0,
+              "cancelled": 128812.0,
+              "boundary_discard": 167.0,
+              "pulse_clamps": 22.0,
+              "residue_switches": 22.0,
+              "clipping_elements": 1947.0000308007002,
+              "saturated_elements": 4725.000037908554,
+              "sampled_net_l1_estimate": 88461.48814937046,
+              "cumulative_real_rms": 0.010618229970322949,
+              "change_fraction": 0.001234660777010659,
+              "pulse_fraction": 0.001234660777010659,
+              "clip_fraction": 0.00011515063090956933,
+              "saturation_fraction": 0.000279448755421516,
+              "cancellation_fraction": 0.36101006137720354
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 71.0,
+              "pulses": 71.0,
+              "code_distance": 71.0,
+              "cumulative_l1": 661.984375,
+              "cumulative_squared": 12.490478515625,
+              "evidence": 1155.0,
+              "cancelled": 424.0,
+              "boundary_discard": 0.0,
+              "pulse_clamps": 0.0,
+              "residue_switches": 0.0,
+              "clipping_elements": 2.0,
+              "saturated_elements": 11.000000238418579,
+              "sampled_net_l1_estimate": 412.828125,
+              "cumulative_real_rms": 0.017916276725967604,
+              "change_fraction": 0.0018246299342105264,
+              "pulse_fraction": 0.0018246299342105264,
+              "clip_fraction": 5.139802631578947e-05,
+              "saturation_fraction": 0.0002826891508639643,
+              "cancellation_fraction": 0.3670995670995671
+            }
+          }
+        },
+        "8000000": {
+          "groups": {
+            "matrices": {
+              "elements": 16908288,
+              "moved": 23346.0,
+              "pulses": 23346.0,
+              "code_distance": 373247.0,
+              "cumulative_l1": 338232.97978939215,
+              "cumulative_squared": 4763.0266458519045,
+              "evidence": 389670.0,
+              "cancelled": 147928.0,
+              "boundary_discard": 277.0,
+              "pulse_clamps": 42.0,
+              "residue_switches": 42.0,
+              "clipping_elements": 1780.0001226067543,
+              "saturated_elements": 16769.000146865845,
+              "sampled_net_l1_estimate": 162636.67637525286,
+              "cumulative_real_rms": 0.01678385377761545,
+              "change_fraction": 0.0013807429823764535,
+              "pulse_fraction": 0.0013807429823764535,
+              "clip_fraction": 0.0001052738232638783,
+              "saturation_fraction": 0.0009917621551552615,
+              "cancellation_fraction": 0.37962378422767984
+            },
+            "vectors": {
+              "elements": 38912,
+              "moved": 79.0,
+              "pulses": 79.0,
+              "code_distance": 79.0,
+              "cumulative_l1": 1463.6875,
+              "cumulative_squared": 27.87939453125,
+              "evidence": 1256.0,
+              "cancelled": 483.0,
+              "boundary_discard": 0.0,
+              "pulse_clamps": 0.0,
+              "residue_switches": 0.0,
+              "clipping_elements": 1.0,
+              "saturated_elements": 29.000000350177288,
+              "sampled_net_l1_estimate": 712.78125,
+              "cumulative_real_rms": 0.02676701191565342,
+              "change_fraction": 0.0020302220394736842,
+              "pulse_fraction": 0.0020302220394736842,
+              "clip_fraction": 2.5699013157894735e-05,
+              "saturation_fraction": 0.0007452713905781581,
+              "cancellation_fraction": 0.38455414012738853
+            }
+          }
+        }
+      },
+      "timing": {
+        "training_seconds": 407.3100958279847,
+        "evaluation_seconds": 11.517177096999148,
+        "checkpoint_seconds": 2.09626170300362,
+        "training_memory_peaks": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699353600,
+          "peak_reserved_bytes": 788529152
+        }
+      },
+      "artifacts": {
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 16947200,
+            "logical_bits": 135421952
+          },
+          "counter": {
+            "actual_bytes": 16947200,
+            "logical_bits": 67788800
+          },
+          "scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          }
+        },
+        "diagnostic_state_bytes": 21560,
+        "checkpoint_bytes": 35120975,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T132103Z-main-D-counter-rms-5480-594831ab/checkpoint-0001304.pt",
+        "test_used": false
+      }
+    }
+  },
+  "gate": {
+    "D8-small": {
+      "old_ppl_improvement": -0.01784287424080988,
+      "int4_ppl_ratio": 2.3636468041803074,
+      "nll_gaps": [
+        0.1951928742964011,
+        0.8602056823665629
+      ],
+      "passes": false,
+      "final_nll": 7.650819892234285
+    },
+    "D8-wide": {
+      "old_ppl_improvement": 0.579203264701446,
+      "int4_ppl_ratio": 0.9771791734945325,
+      "nll_gaps": [
+        -0.04446710833339562,
+        -0.023085252254509747
+      ],
+      "passes": true,
+      "final_nll": 6.767528957613212
+    }
+  },
+  "selected": "D8-wide",
+  "allow_mid": false
+}
