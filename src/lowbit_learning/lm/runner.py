@@ -15,7 +15,7 @@ from torch.nn import functional as F
 
 from .data import BatchStream, Packs, batch_data
 from .learning import Learner, WEIGHT_DECAY
-from .scheduling import matching_schedule_checkpoint, strength_at
+from .scheduling import matching_matrix_checkpoint, matching_schedule_checkpoint, strength_at
 
 
 def write_json(path, value):
@@ -94,6 +94,19 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     matrix_pulse = train.get("matrix_pulse")
     if matrix_pulse is not None:
         identity["matrix_pulse"] = matrix_pulse
+    width_switch = train.get("matrix_width_switch")
+    if width_switch is not None:
+        if matrix_pulse is None:
+            raise ValueError("A width switch requires matrix pulse settings")
+        old_width = matrix_pulse["width"]
+        new_width = width_switch["new_width"]
+        reset = width_switch.get("reset_counter", False)
+        valid_width = 1 <= new_width <= old_width and (new_width < old_width or reset)
+        if (strength_schedule is not None or not valid_width or old_width % new_width
+                or width_switch["start_tokens"] <= 0 or not 0 < width_switch["new_strength"] <= 1):
+            raise ValueError("Invalid matrix-width switch")
+        identity["matrix_width_switch"] = width_switch
+    switch_record = None
     learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
                       counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid, matrix_pulse=matrix_pulse)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
@@ -102,9 +115,15 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     best = None
     if resume:
         checkpoint = torch.load(resume, map_location="cpu", weights_only=True)
-        if not matching_schedule_checkpoint(checkpoint["identity"], identity, checkpoint,
-                                            batch * config["model"]["context"]):
+        saved = checkpoint["identity"]
+        max_batch_tokens = batch * config["model"]["context"]
+        if not (matching_schedule_checkpoint(saved, identity, checkpoint, max_batch_tokens)
+                or matching_matrix_checkpoint(saved, identity, checkpoint, max_batch_tokens)):
             raise ValueError("Checkpoint training identity differs from the requested run")
+        if width_switch is not None:
+            switch_record = checkpoint.get("matrix_switch_record")
+            if switch_record is not None:
+                learner.matrix_pulse = matrix_pulse | {"width": width_switch["new_width"]}
         learner.restore(checkpoint["learner"])
         torch.set_rng_state(checkpoint["cpu_rng"])
         if cuda:
@@ -143,13 +162,13 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     budget = config["budget"]
     smoke = stage == "smoke"
     limit = budget[stage + "_tokens"] if not smoke else math.inf
-    max_steps = budget["smoke_updates"] if smoke else math.inf
+    max_steps = step + budget["smoke_updates"] if smoke else math.inf
     evaluations = train["pilot_validation_tokens"] if stage == "pilot" else train["validation_tokens"]
     checkpoints = train["checkpoint_interval_tokens"] if stage in ("main", "diagnosis") else math.inf
     final_checkpoint = str(resume) if resume else None
     sampled_steps = set(train["diagnostic_updates"])
 
-    def record(flags):
+    def record(flags, suffix=""):
         nonlocal best, final_checkpoint, evaluation_seconds, checkpoint_seconds
         if "evaluate" in flags:
             clock = time.perf_counter()
@@ -161,13 +180,15 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         new_best = "evaluate" in flags and (best is None or curve[-1]["nll"] < best["nll"])
         if step and (new_best or "checkpoint" in flags):
             clock = time.perf_counter()
-            path = run / f"checkpoint-{step:07d}.pt"
+            path = run / f"checkpoint-{step:07d}{suffix}.pt"
             if new_best:
                 best = {**curve[-1], "path": str(path)}
             data = {"identity": identity, "step": step, "tokens": tokens, "position": stream.position,
                     "curve": curve, "best": best, "learner": learner.state(), "cpu_rng": torch.get_rng_state(),
                     "diagnostic_history": diagnostics,
                     "cuda_rng": torch.cuda.get_rng_state(device) if cuda else None}
+            if width_switch is not None:
+                data["matrix_switch_record"] = switch_record
             tmp = path.with_suffix(".tmp")
             torch.save(data, tmp)
             os.replace(tmp, path)
@@ -179,18 +200,36 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             "checkpoint_seconds": checkpoint_seconds, "memory_before_training": initial_memory,
             "memory_after_warmup": warmup_memory, "training_memory_peaks": peaks})
 
+    if switch_record is not None:
+        write_json(run / "matrix-width-switch.json", switch_record)
     if not resume:
         record({"evaluate"})
     if cuda:
         torch.cuda.reset_peak_memory_stats(device)
     try:
         while tokens < limit and step < max_steps:
+            if width_switch is not None and switch_record is None and tokens >= width_switch["start_tokens"]:
+                clock = time.perf_counter()
+                pre_switch = evaluate(learner, val, eos, micro)
+                if curve[-1]["tokens"] == tokens and abs(pre_switch["nll"] - curve[-1]["nll"]) > 1e-5:
+                    raise ValueError("The source validation NLL changed before the width switch")
+                observations = learner.switch_matrix_pulse(width_switch["new_width"], reset=reset)
+                post_switch = evaluate(learner, val, eos, micro)
+                evaluation_seconds += time.perf_counter() - clock
+                switch_record = {"step": step, "tokens": tokens, "before": pre_switch,
+                                 "after": post_switch, "per_tensor": observations}
+                write_json(run / "matrix-width-switch.json", switch_record)
+                record({"checkpoint"}, "-post-width-switch")
+                print(json.dumps({"width_switch": {key: value for key, value in switch_record.items()
+                                                   if key != "per_tensor"}}), flush=True)
             before = tokens
             clock = time.perf_counter()
             x, y, valid = batch_data(stream.take(batch), eos)
             reaches_eval = not smoke and any(before < n <= before + valid for n in evaluations)
             signal_sample = (step + 1) in sampled_steps or reaches_eval
-            current_rate = strength_at(tokens, rate, strength_schedule) * min(1., (step + 1) / max(1, train["warmup_updates"]))
+            scheduled_rate = width_switch["new_strength"] if switch_record is not None else strength_at(
+                tokens, rate, strength_schedule)
+            current_rate = scheduled_rate * min(1., (step + 1) / max(1, train["warmup_updates"]))
             loss, diagnostic = learner.step(x, y, valid, micro, current_rate, signal_sample)
             synchronize(device)
             train_seconds += time.perf_counter() - clock

@@ -1,0 +1,4 @@
+{
+  "absolute_switch_nll_threshold": 0.05,
+  "arms": ["fixed-reset", "narrower-reset"]
+}
