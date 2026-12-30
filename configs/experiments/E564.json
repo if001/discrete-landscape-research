@@ -1,0 +1,24 @@
+{
+  "selection": "E563/session-logs/20261230-E563-comparison-b9bf30f.json",
+  "candidate": "narrower",
+  "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "seeds": [5480, 5481],
+  "smoke_updates": 8,
+  "main_tokens": 16000000,
+  "qat_rate": 0.0003,
+  "qat_sources": {
+    "5480": "E558/20261230T121040Z-main-R1-5480-85383514"
+  },
+  "references": {
+    "5480": {
+      "adamw": "E548/20261229T110614Z-main-R0-5480-15786dbb",
+      "int4": "E554/20261230T073526Z-main-D-counter-rms-5480-692c5208"
+    },
+    "5481": {
+      "adamw": "E548/20261229T111705Z-main-R0-5481-e5f3620e",
+      "int4": "E554/20261230T074054Z-main-D-counter-rms-5481-30b430c8"
+    }
+  },
+  "gate": {"support_ppl_ratio": 1.05, "continue_ppl_ratio": 1.1, "scale_ppl_ratio": 1.25,
+           "required_gap_reduction": 0.5}
+}
