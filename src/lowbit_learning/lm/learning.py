@@ -126,7 +126,17 @@ class Learner:
                 audit = self.audit[name]
                 audit["total_moves"].add_(moved)
                 stride = max(1, math.ceil(q.numel() / 128))
-                audit["ever_changed"].logical_or_(after.flatten()[::stride] != q.flatten()[::stride])
+                sample_pulse = after.flatten()[::stride] != q.flatten()[::stride]
+                audit["ever_changed"].logical_or_(sample_pulse)
+                if self.residual:
+                    if "wait_age" not in audit:
+                        audit["wait_age"] = torch.zeros_like(sample_pulse, dtype=torch.int64)
+                        audit["wait_sum"] = moved.new_zeros(())
+                        audit["wait_count"] = moved.new_zeros(())
+                    audit["wait_age"].add_(1)
+                    audit["wait_sum"].add_((audit["wait_age"] * sample_pulse).sum())
+                    audit["wait_count"].add_(sample_pulse.count_nonzero())
+                    audit["wait_age"].masked_fill_(sample_pulse, 0)
                 if observation is not None:
                     sample = change.flatten()[::stride].abs().clamp_max(1)
                     probabilities = torch.quantile(sample, sample.new_tensor([0.1, 0.5, 0.9]))
@@ -135,6 +145,8 @@ class Learner:
                     input_rms = rms if rms is not None else torch.linalg.vector_norm(source) / (scale * math.sqrt(source.numel()))
                     scalars = (*observation.values(), moved, audit["total_moves"],
                                net, (~audit["ever_changed"]).float().mean(), input_rms)
+                    if self.residual:
+                        scalars += (audit["wait_count"], audit["wait_sum"], audit["wait_age"].double().mean())
                     metrics = torch.cat((torch.stack([value.double() for value in scalars]),
                                          probabilities, counts))
                     extended[name] = (q.numel(), metrics)
@@ -160,7 +172,10 @@ class Learner:
         if extended:
             keys = ("evidence_count", "cancelled_count", "threshold_count", "boundary_discard_count",
                     "moved_count", "cumulative_moved_count", "sample_mean_absolute_net_code_change",
-                    "sample_unchanged_fraction", "code_gradient_rms", "sample_p10", "sample_p50", "sample_p90")
+                    "sample_unchanged_fraction", "code_gradient_rms")
+            if self.residual:
+                keys += ("sample_completed_waits", "sample_completed_wait_steps", "sample_pending_wait_mean")
+            keys += ("sample_p10", "sample_p50", "sample_p90")
             values = torch.stack([row[1] for row in extended.values()]).cpu().tolist()
             for (name, (count, _)), row in zip(extended.items(), values, strict=True):
                 result[name].update(zip(keys, row[:-7], strict=True))
@@ -209,15 +224,17 @@ class Learner:
         for name, p in weights.items():
             scale, center = self.scales[name], self.centers.get(name, 0.)
             delta, rms = continuous_rms_delta(p.grad, scale, rate, self.minimum_code_rms)
+            before = p.clone() if diagnostic else None
             p.add_(delta)
             if self.qat:
                 p.clamp_(center + BOUNDS[0] * scale, center + BOUNDS[1] * scale)
             if diagnostic:
-                records.append(torch.stack((rms, delta.abs().mean(), delta.square().mean().sqrt())))
+                applied = p - before
+                records.append(torch.stack((rms, applied.abs().mean(), applied.square().mean().sqrt())))
             p.grad = None
         if not records:
             return {}
-        return {name: {"code_gradient_rms": r, "requested_real_mean_absolute": a, "requested_real_rms": v}
+        return {name: {"code_gradient_rms": r, "applied_real_mean_absolute": a, "applied_real_rms": v}
                 for name, (r, a, v) in zip(weights, torch.stack(records).cpu().tolist(), strict=True)}
 
     @torch.no_grad()
