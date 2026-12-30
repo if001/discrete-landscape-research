@@ -242,13 +242,18 @@ class Learner:
         return result
 
     @torch.no_grad()
-    def narrow_matrix_pulse(self, new_width):
+    def switch_matrix_pulse(self, new_width, *, reset=False):
         old_width = self.matrix_pulse["width"]
         measurements = {}
         for name, bounds in self.tensor_bounds.items():
             before = self.codes.q[name]
             first_counter = self.codes.counters[name]
-            after, counter, lost, clamped = convert_counter_width(before, first_counter, bounds, old_width, new_width)
+            if reset:
+                after, counter = before, torch.zeros_like(first_counter)
+                lost = old_width * first_counter.to(torch.int16)
+                clamped = torch.zeros_like(before, dtype=torch.bool)
+            else:
+                after, counter, lost, clamped = convert_counter_width(before, first_counter, bounds, old_width, new_width)
             code_change = (after.to(torch.int16) - before).to(torch.int32)
             scale = self.scales[name]
             measurements[name] = {
@@ -260,7 +265,7 @@ class Learner:
                 "real_squared_sum": float(code_change.square().sum()) * scale**2,
                 "lost_evidence_in_new_units": float(lost.abs().sum()) / new_width,
                 "signed_lost_evidence_in_new_units": float(lost.sum()) / new_width,
-                "outward_evidence_discard_count": int(lost.count_nonzero()),
+                "evidence_discard_count": int(lost.count_nonzero()),
             }
             self.codes.q[name], self.codes.counters[name] = after, counter
         self.matrix_pulse = self.matrix_pulse | {"width": new_width}

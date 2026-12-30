@@ -85,3 +85,25 @@ class WidthSwitchTests(unittest.TestCase):
                     for name in expected["learner"][key]:
                         self.assertTrue(torch.equal(expected["learner"][key][name], actual["learner"][key][name]))
                 self.assertTrue(torch.equal(expected["learner"]["rounding_rng"], actual["learner"]["rounding_rng"]))
+
+    def test_reset_preserves_weights_and_discards_only_matrix_counters(self):
+        from lowbit_learning.lm.learning import Learner
+
+        spec = {"layers": 1, "width": 16, "ff_width": 32, "heads": 2, "context": 8, "vocab": 32}
+        for width in (16, 4):
+            with self.subTest(width=width):
+                learner = Learner(spec, 5480, "D-counter-rms", .05, torch.device("cpu"),
+                                  minimum_code_rms=.0003, finer_matrix_grid=True,
+                                  matrix_pulse={"width": 16, "signal_scale_multiplier": 1, "epsilon": .0048})
+                learner.codes.counters = {name: torch.ones_like(q) for name, q in learner.codes.q.items()}
+                initial = {name: q.clone() for name, q in learner.codes.q.items()}
+                result = learner.switch_matrix_pulse(width, reset=True)
+                self.assertEqual(learner.matrix_pulse["width"], width)
+                for name, code in learner.codes.q.items():
+                    self.assertTrue(torch.equal(code, initial[name]))
+                    if name in learner.tensor_bounds:
+                        self.assertFalse(bool(learner.codes.counters[name].any()))
+                        self.assertEqual(result[name]["lost_evidence_in_new_units"], code.numel() * 16 // width)
+                        self.assertEqual(result[name]["real_l1"], 0)
+                    else:
+                        self.assertTrue(bool(learner.codes.counters[name].all()))

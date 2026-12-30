@@ -100,7 +100,9 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             raise ValueError("A width switch requires matrix pulse settings")
         old_width = matrix_pulse["width"]
         new_width = width_switch["new_width"]
-        if (strength_schedule is not None or not 1 <= new_width < old_width or old_width % new_width
+        reset = width_switch.get("reset_counter", False)
+        valid_width = 1 <= new_width <= old_width and (new_width < old_width or reset)
+        if (strength_schedule is not None or not valid_width or old_width % new_width
                 or width_switch["start_tokens"] <= 0 or not 0 < width_switch["new_strength"] <= 1):
             raise ValueError("Invalid matrix-width switch")
         identity["matrix_width_switch"] = width_switch
@@ -211,7 +213,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
                 pre_switch = evaluate(learner, val, eos, micro)
                 if curve[-1]["tokens"] == tokens and abs(pre_switch["nll"] - curve[-1]["nll"]) > 1e-5:
                     raise ValueError("The source validation NLL changed before the width switch")
-                observations = learner.narrow_matrix_pulse(width_switch["new_width"])
+                observations = learner.switch_matrix_pulse(width_switch["new_width"], reset=reset)
                 post_switch = evaluate(learner, val, eos, micro)
                 evaluation_seconds += time.perf_counter() - clock
                 switch_record = {"step": step, "tokens": tokens, "before": pre_switch,
