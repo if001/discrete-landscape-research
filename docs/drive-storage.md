@@ -122,3 +122,12 @@ E554の補助評価は独立したrun-idに保存し、E548でも参照したtes
 
 CPUで人工課題を測るE553では、run-idごとに `config.json`、`metadata.json`、`summary.json`、`observations.json`、`checkpoint.pt` を保存する。
 D2は低頻度・高頻度遷移の指標を `frequency-slices.json` に記録する。
+
+## Phase 14 の保存先
+
+自然言語のE557、E558、E559では、E548のデータとTokenizerを共用する。
+CPUの人工課題は `runs/E556` と `runs/E557` に、学習曲線とチェックポイントをrun-idごとに保存する。
+E556の実行条件には再開元E553のrunを記録し、検証曲線には共通介入ペアのハッシュを含める。
+E557の追加勾配診断は `runs/E557/<run-id>/result.json` に保存する。
+E558の後処理診断は `runs/E558/<run-id>/metadata.json`、条件別JSONと `done.json` に記録する。
+E559は `runs/E559` に分岐先を保存し、`config.json` にE552の再開元と強度スケジュールを記録する。
