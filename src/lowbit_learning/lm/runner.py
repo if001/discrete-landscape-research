@@ -78,7 +78,14 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     identity = {"dataset_sha256": packs.identity, "model": config["model"],
                 "seed": seed, "method": method, "rate": rate, "batch": batch, "microbatch": micro,
                 "warmup": train["warmup_updates"], "environment": {k: v for k, v in hardware.items() if k != "platform"}}
-    learner = Learner(config["model"], seed, method, rate, device)
+    rms_floor = train.get("minimum_code_rms") if method == "D-counter-rms" else None
+    observe_counter = train.get("counter_diagnostics", False) and method in ("D-counter", "D-counter-rms")
+    if rms_floor is not None:
+        identity["minimum_code_rms"] = rms_floor
+    if observe_counter:
+        identity["counter_diagnostics"] = True
+    learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
+                      counter_diagnostics=observe_counter)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
     step = tokens = position = 0
     curve, diagnostics = [], []
@@ -93,6 +100,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             torch.cuda.set_rng_state(checkpoint["cuda_rng"], device)
         step, tokens, position = (checkpoint[key] for key in ("step", "tokens", "position"))
         curve, best = checkpoint["curve"], checkpoint["best"]
+        diagnostics = checkpoint.get("diagnostic_history", [])
     stream = BatchStream(rows, seed, position)
     run_id = (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + stage + "-" + method +
               "-" + str(seed) + "-" + uuid4().hex[:8])
@@ -121,6 +129,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     evaluations = train["pilot_validation_tokens"] if stage == "pilot" else train["validation_tokens"]
     checkpoints = train["checkpoint_interval_tokens"] if stage in ("main", "diagnosis") else math.inf
     final_checkpoint = str(resume) if resume else None
+    sampled_steps = set(train["diagnostic_updates"])
 
     def record(flags):
         nonlocal best, final_checkpoint, evaluation_seconds, checkpoint_seconds
@@ -139,6 +148,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
                 best = {**curve[-1], "path": str(path)}
             data = {"identity": identity, "step": step, "tokens": tokens, "position": stream.position,
                     "curve": curve, "best": best, "learner": learner.state(), "cpu_rng": torch.get_rng_state(),
+                    "diagnostic_history": diagnostics,
                     "cuda_rng": torch.cuda.get_rng_state(device) if cuda else None}
             tmp = path.with_suffix(".tmp")
             torch.save(data, tmp)
@@ -161,7 +171,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             clock = time.perf_counter()
             x, y, valid = batch_data(stream.take(batch), eos)
             reaches_eval = not smoke and any(before < n <= before + valid for n in evaluations)
-            signal_sample = (step + 1) in train["diagnostic_updates"] or reaches_eval
+            signal_sample = (step + 1) in sampled_steps or reaches_eval
             current_rate = rate * min(1., (step + 1) / max(1, train["warmup_updates"]))
             loss, diagnostic = learner.step(x, y, valid, micro, current_rate, signal_sample)
             synchronize(device)
@@ -198,6 +208,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     write_json(run / "done.json", {"run_id": run_id, "step": step, "tokens": tokens, "curve": curve,
         "best_trained_checkpoint": best, "final_checkpoint": final_checkpoint,
         "checkpoint_bytes": Path(final_checkpoint).stat().st_size, "capacity": learner.capacity(),
+        "diagnostic_state_bytes": sum(value.numel() * value.element_size()
+                                      for row in learner.audit.values() for value in row.values()),
         "fp32_workspace_tensor_sizes": fp32_workspace, "nominal_group_signal_bits": signal_bits,
         "training_seconds": train_seconds, "wall_seconds": elapsed, "test_used": False})
     return run

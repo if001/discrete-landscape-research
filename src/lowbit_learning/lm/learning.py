@@ -10,11 +10,12 @@ from ..accounting import memory
 from ..quantization import Codes, encode
 from ..signals import update_signal
 from ..state_transition import transition
+from ..strength import rms_displacement
 from .model import Decoder
 
 
 BOUNDS = (-8, 7)
-METHODS = ("R0", "D-SR", "D-counter", "sign-group", "R1", "SGD", "QAT-SGD")
+METHODS = ("R0", "D-SR", "D-counter", "sign-group", "R1", "SGD", "QAT-SGD", "D-counter-rms")
 WEIGHT_DECAY = 0.01
 
 
@@ -30,10 +31,15 @@ def calibrated(model):
 
 
 class Learner:
-    def __init__(self, specification, seed, method, rate, device):
+    def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
+        if method == "D-counter-rms" and (minimum_code_rms is None or minimum_code_rms <= 0):
+            raise ValueError("A positive code-space RMS floor is required")
+        self.minimum_code_rms = minimum_code_rms
+        self.counter_diagnostics = counter_diagnostics
+        self.audit = {}
         torch.manual_seed(seed)
         model = Decoder(**specification)
         self.parameters = sum(p.numel() for p in model.parameters())
@@ -85,20 +91,45 @@ class Learner:
     @torch.no_grad()
     def discrete_step(self, weights, rate, diagnostic=False):
         mode = "sr" if self.method == "D-SR" else "counter"
-        records, names = [], []
+        records, names, extended = [], [], {}
         for name, w in weights.items():
             source = w.grad
             scale = self.scales[name]
             q = self.codes.q[name]
             change = -rate * source / scale
+            rms = None
             if self.method == "sign-group":
                 change = update_signal(source, scale, rate, {"signal": "group"})
+            if self.method == "D-counter-rms":
+                change, rms = rms_displacement(source, scale, rate, self.minimum_code_rms)
             c = None
             if mode == "counter":
                 if name not in self.codes.counters:
                     self.codes.counters[name] = torch.zeros_like(q)
                 c = self.codes.counters[name]
-            after = transition(q, change, self.codes.rng, BOUNDS, mode, c)
+            observation = {} if diagnostic and self.counter_diagnostics and c is not None else None
+            after = transition(q, change, self.codes.rng, BOUNDS, mode, c, observations=observation)
+            if self.counter_diagnostics:
+                moved = (after != q).count_nonzero()
+                if name not in self.audit:
+                    sample = q.flatten()[::max(1, math.ceil(q.numel() / 128))].clone()
+                    self.audit[name] = {"initial": sample, "ever_changed": torch.zeros_like(sample, dtype=torch.bool),
+                                        "total_moves": moved.new_zeros(())}
+                audit = self.audit[name]
+                audit["total_moves"].add_(moved)
+                stride = max(1, math.ceil(q.numel() / 128))
+                audit["ever_changed"].logical_or_(after.flatten()[::stride] != q.flatten()[::stride])
+                if observation is not None:
+                    sample = change.flatten()[::stride].abs().clamp_max(1)
+                    probabilities = torch.quantile(sample, sample.new_tensor([0.1, 0.5, 0.9]))
+                    counts = c.float().histc(bins=7, min=-3, max=3)
+                    net = (after.flatten()[::stride].float() - audit["initial"].float()).abs().mean()
+                    input_rms = rms if rms is not None else torch.linalg.vector_norm(source) / (scale * math.sqrt(source.numel()))
+                    scalars = (*observation.values(), moved, audit["total_moves"],
+                               net, (~audit["ever_changed"]).float().mean(), input_rms)
+                    metrics = torch.cat((torch.stack([value.double() for value in scalars]),
+                                         probabilities, counts))
+                    extended[name] = (q.numel(), metrics)
             if diagnostic:
                 moves = (after != q).float().mean()
                 stats = (moves, ((after == -8) | (after == 7)).float().mean(), (source == 0).float().mean(),
@@ -114,8 +145,17 @@ class Learner:
         keys = ("changed_fraction", "at_bounds_fraction", "zero_gradient_fraction",
                 "mean_change_probability", "counter_pulse_fraction", "probability_clip_fraction",
                 "displacement_rms", "gradient_rms")
-        return {name: dict(zip(keys, row, strict=True)) for name, row in
-                zip(names, torch.stack(records).cpu().tolist(), strict=True)}
+        result = {name: dict(zip(keys, row, strict=True)) for name, row in
+                  zip(names, torch.stack(records).cpu().tolist(), strict=True)}
+        if extended:
+            keys = ("evidence_count", "cancelled_count", "threshold_count", "boundary_discard_count",
+                    "moved_count", "cumulative_moved_count", "sample_mean_absolute_net_code_change",
+                    "sample_unchanged_fraction", "code_gradient_rms", "sample_p10", "sample_p50", "sample_p90")
+            values = torch.stack([row[1] for row in extended.values()]).cpu().tolist()
+            for (name, (count, _)), row in zip(extended.items(), values, strict=True):
+                result[name].update(zip(keys, row[:-7], strict=True))
+                result[name].update(elements=count, counter_histogram=row[-7:])
+        return result
 
     def step(self, tokens, labels, valid, microbatch, rate, diagnostic=False):
         if valid < 1:
@@ -167,12 +207,18 @@ class Learner:
 
     def state(self):
         if self.codes is not None:
-            return self.codes.checkpoint()
+            result = self.codes.checkpoint()
+            if self.counter_diagnostics:
+                result["audit"] = self.audit
+            return result
         return {"model": self.model.state_dict(), "optimizer": self.optimizer.state_dict()}
 
     def restore(self, state):
         if self.codes is not None:
             self.codes.restore(state)
+            if self.counter_diagnostics:
+                self.audit = {name: {key: value.to(self.device) for key, value in entry.items()}
+                              for name, entry in state["audit"].items()}
         else:
             self.model.load_state_dict(state["model"])
             self.optimizer.load_state_dict(state["optimizer"])
