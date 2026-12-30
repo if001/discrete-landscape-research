@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--drive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--compact-output", type=Path)
     args = parser.parse_args()
     plan = read(ROOT / "configs/experiments/E563.json")
     runs = args.drive / "runs"
@@ -26,6 +27,7 @@ def main():
     if reset is not None:
         arms.extend(("fixed-reset", "narrower-reset"))
     rows = {}
+    sources = {}
     for file in sorted((args.drive / "runs/E563").glob("*/done.json")):
         path = file.parent
         entry = read(path / "config.json")
@@ -45,9 +47,25 @@ def main():
         history = [entry["resume"]]
         while Path(history[-1]).parent.parent == path.parent:
             history.append(read(Path(history[-1]).parent / "config.json")["resume"])
-        rows[arm] = dict(run=str(path), commit=entry["commit"], source_checkpoint=history[-1],
-                         done=result, progress=read(path / "progress.json"),
-                         diagnostics=snapshot(path, entry, final, width, include_grid=True),
+        source_path = history[-1]
+        if source_path not in sources:
+            start = torch.load(source_path, map_location="cpu", weights_only=True)
+            source_folder = Path(source_path).parent
+            initial = snapshot(source_folder, read(source_folder / "config.json"), start["curve"][-1],
+                               start["learner"]["matrix_pulse"]["width"], include_grid=False)
+            sources[source_path] = (start, initial)
+        start, initial = sources[source_path]
+        diagnostic = snapshot(path, entry, final, width, include_grid=True)
+        residue = {}
+        for name in diagnostic["grid"]:
+            prior = start["learner"]["codes"][name].to(torch.int16)
+            code = check["learner"]["codes"][name].to(torch.int16)
+            residue[name] = {"elements": code.numel(), "residue_changes_mod_16": int(((code - prior) % 16).count_nonzero())}
+        for group, metrics in diagnostic["groups"].items():
+            metrics["continuation_l1"] = metrics["cumulative_l1"] - initial["groups"][group]["cumulative_l1"]
+        rows[arm] = dict(run=str(path), commit=entry["commit"], source_checkpoint=source_path,
+                         done=result, progress=read(path / "progress.json"), diagnostics=diagnostic,
+                         residue_vs_source=residue,
                          switch=read(path / "matrix-width-switch.json") if switched else None)
     if any(arm not in rows for arm in arms):
         raise ValueError(f"Missing E563 results: {sorted(set(arms) - rows.keys())}")
@@ -66,8 +84,20 @@ def main():
         deltas["narrower_reset_minus_fixed_reset"] = nll["narrower-reset"] - nll["fixed-reset"]
         if nll["narrower-reset"] < min(nll["fixed"], nll["fixed-reset"]):
             candidates.append("narrower-reset")
-    write_json(args.output, {"rows": rows, "nll_deltas": deltas, "reset_trigger": reset,
-                             "winner": min(candidates, key=nll.get)})
+    comparison = {"rows": rows, "nll_deltas": deltas, "reset_trigger": reset, "winner": min(candidates, key=nll.get)}
+    write_json(args.output, comparison)
+    if args.compact_output:
+        for row in rows.values():
+            row["diagnostics"].pop("per_tensor")
+            row["diagnostics"].pop("grid")
+            residue = row["residue_vs_source"].values()
+            row["residue_vs_source"] = {key: sum(item[key] for item in residue)
+                                        for key in ("elements", "residue_changes_mod_16")}
+            if row["switch"] is not None:
+                per_tensor = row["switch"].pop("per_tensor")
+                keys = next(iter(per_tensor.values()))
+                row["switch"]["totals"] = {key: sum(tensor[key] for tensor in per_tensor.values()) for key in keys}
+        write_json(args.compact_output, comparison)
 
 
 if __name__ == "__main__":
