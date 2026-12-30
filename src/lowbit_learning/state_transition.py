@@ -4,8 +4,10 @@ import torch
 
 
 @torch.no_grad()
-def transition(code, displacement, rng, bounds, mode="sr", counter=None, threshold=4, *, observations=None):
+def transition(code, displacement, rng, bounds, mode="sr", counter=None, threshold=4, *, observations=None, width=1, measure_clamp=False):
     low, high = bounds
+    if type(width) is not int or not 1 <= width <= 255 or (width != 1 and mode != "counter"):
+        raise ValueError("Only the integer counter supports pulse widths from 1 through 255")
     if mode == "counter":
         if counter is None or not 1 <= threshold <= 7:
             raise ValueError("The signed four-bit counter needs a threshold between 1 and 7")
@@ -24,7 +26,11 @@ def transition(code, displacement, rng, bounds, mode="sr", counter=None, thresho
             observations["threshold_count"] = pulse.count_nonzero()
             observations["boundary_discard_count"] = outward.count_nonzero()
         counter.masked_fill_(outward, 0)
-        return (code.to(torch.int16) + pulse).clamp(low, high).to(code.dtype)
+        move = pulse if width == 1 else pulse.to(torch.int16) * width
+        proposed = code.to(torch.int16) + move
+        if observations is not None and measure_clamp:
+            observations["pulse_clamp_count"] = ((proposed < low) | (proposed > high)).count_nonzero()
+        return proposed.clamp(low, high).to(code.dtype)
     proposed = (code.float() + displacement).clamp(low, high)
     if mode == "round":
         return proposed.round().to(torch.int8)
