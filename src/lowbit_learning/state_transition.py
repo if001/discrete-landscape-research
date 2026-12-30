@@ -57,3 +57,21 @@ def residual_transition(code, displacement, bounds, counter, threshold=4, *, obs
         observations["boundary_discard_count"] = outward.count_nonzero()
     counter.masked_fill_(outward, 0)
     return (code.to(torch.int16) + pulse).clamp(low, high).to(code.dtype)
+
+
+@torch.no_grad()
+def convert_counter_width(code, counter, bounds, old_width, new_width, threshold=4):
+    """Carry the signed residual into the narrower code-step units."""
+    if not 1 <= new_width < old_width <= 255 or old_width % new_width or not 1 <= threshold <= 7:
+        raise ValueError("Counter conversion requires a narrower integer divisor and a valid threshold")
+    low, high = bounds
+    evidence = counter.to(torch.int16) * (old_width // new_width)
+    pulses = torch.div(evidence, threshold, rounding_mode="trunc")
+    proposed = code.to(torch.int16) + new_width * pulses
+    updated = proposed.clamp(low, high)
+    pending = evidence - threshold * pulses
+    outward = ((updated == low) & (pending < 0)) | ((updated == high) & (pending > 0))
+    pending.masked_fill_(outward, 0)
+    # The deficit is signed in code units multiplied by the threshold.
+    lost = old_width * counter.to(torch.int16) - (updated - code) * threshold - new_width * pending
+    return updated.to(code.dtype), pending.to(counter.dtype), lost, proposed != updated

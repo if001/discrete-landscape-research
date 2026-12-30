@@ -28,3 +28,17 @@ def matching_schedule_checkpoint(saved, requested, checkpoint, max_batch_tokens)
     curve = checkpoint["curve"]
     return (start <= tokens < start + max_batch_tokens and len(curve) >= 2
             and curve[-2]["tokens"] < start and curve[-1]["tokens"] == tokens)
+
+
+
+def matching_matrix_checkpoint(saved, requested, checkpoint, max_batch_tokens):
+    switch = requested.get("matrix_width_switch")
+    if switch is None or "matrix_width_switch" in saved:
+        return False
+    if saved != {key: value for key, value in requested.items() if key != "matrix_width_switch"}:
+        return False
+    start = switch["start_tokens"]
+    tokens = checkpoint["tokens"]
+    curve = checkpoint["curve"]
+    return (start <= tokens < start + max_batch_tokens and len(curve) >= 2
+            and curve[-2]["tokens"] < start and curve[-1]["tokens"] == tokens)

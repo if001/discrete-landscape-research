@@ -1,0 +1,7 @@
+{
+  "source_arm": "D8-wide",
+  "smoke_updates": 8,
+  "main_tokens": 16000000,
+  "new_width": 4,
+  "new_strength": 0.2
+}

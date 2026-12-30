@@ -9,7 +9,7 @@ from torch.nn import functional as F
 from ..accounting import memory
 from ..quantization import Codes, encode
 from ..signals import update_signal
-from ..state_transition import residual_transition, transition
+from ..state_transition import convert_counter_width, residual_transition, transition
 from ..strength import continuous_rms_delta, rms_displacement
 from .model import Decoder
 
@@ -240,6 +240,31 @@ class Learner:
                     scale = self.scales[name]
                     result[name]["real_change_rms"] = math.sqrt(result[name]["squared_code_distance"] / count) * scale
         return result
+
+    @torch.no_grad()
+    def narrow_matrix_pulse(self, new_width):
+        old_width = self.matrix_pulse["width"]
+        measurements = {}
+        for name, bounds in self.tensor_bounds.items():
+            before = self.codes.q[name]
+            first_counter = self.codes.counters[name]
+            after, counter, lost, clamped = convert_counter_width(before, first_counter, bounds, old_width, new_width)
+            code_change = (after.to(torch.int16) - before).to(torch.int32)
+            scale = self.scales[name]
+            measurements[name] = {
+                "elements": before.numel(),
+                "changed_count": int(code_change.count_nonzero()),
+                "changed_class_mod_old_width": int((code_change % old_width).count_nonzero()),
+                "clamped_count": int(clamped.count_nonzero()),
+                "real_l1": float(code_change.abs().sum()) * scale,
+                "real_squared_sum": float(code_change.square().sum()) * scale**2,
+                "lost_evidence_in_new_units": float(lost.abs().sum()) / new_width,
+                "signed_lost_evidence_in_new_units": float(lost.sum()) / new_width,
+                "outward_evidence_discard_count": int(lost.count_nonzero()),
+            }
+            self.codes.q[name], self.codes.counters[name] = after, counter
+        self.matrix_pulse = self.matrix_pulse | {"width": new_width}
+        return measurements
 
     def step(self, tokens, labels, valid, microbatch, rate, diagnostic=False):
         if valid < 1:
