@@ -29,6 +29,15 @@ class Phase12LMTest(unittest.TestCase):
         model = Decoder(layers=6, width=384, ff_width=1536, heads=6, context=512, vocab=8192)
         self.assertEqual(sum(p.numel() for p in model.parameters()), 16_947_200)
 
+    def test_context_diagnostic_preserves_absolute_positions(self):
+        tokens = torch.arange(8).view(1, -1)
+        spec = SMALL | {"layers": 0}
+        for method in ("R0", "R1", "D-counter"):
+            learner = Learner(spec, 548, method, .003, torch.device("cpu"))
+            expected = learner.logits(tokens)[:, -3:]
+            actual = learner.logits(tokens[:, -3:], position_offset=5)
+            torch.testing.assert_close(actual, expected)
+
     def test_microbatch_token_weighting(self):
         x, y, valid = batch_data(ROWS, 1)
         full = Learner(SMALL, 548, "R0", .0003, torch.device("cpu"))

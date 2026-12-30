@@ -112,3 +112,13 @@ MyDrive/discrete-landscape-research/
 再起動後は同じブランチを取得し、同じGPUと設定でsweepを再実行する。
 完了済みの条件を除外し、中断した条件は最後に保存されたcheckpointから新しいrun-idで再開する。
 checkpointには重み、カウンタまたはOptimizer、乱数、更新数、有効提示トークン数、データの位置を保持する。
+
+## Phase 13 の保存先
+
+自然言語のE551、E552、E554では、E548のデータとTokenizerを共用する。
+学習のログ、チェックポイントは `runs/E551`、`runs/E552`、`runs/E554` に実験別に保存する。
+E554の継続実行の `config.json` には、引き継いだE552のチェックポイントの参照先を記録する。
+E554の補助評価は独立したrun-idに保存し、E548でも参照したtestにはその旨を記録する。
+
+CPUで人工課題を測るE553では、run-idごとに `config.json`、`metadata.json`、`summary.json`、`observations.json`、`checkpoint.pt` を保存する。
+D2は低頻度・高頻度遷移の指標を `frequency-slices.json` に記録する。

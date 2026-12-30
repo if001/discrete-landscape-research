@@ -50,8 +50,9 @@ class Decoder(nn.Module):
             if getattr(module, "bias", None) is not None:
                 module.bias.zero_()
 
-    def forward(self, tokens):
-        h = self.embedding(tokens) + self.positions[:tokens.shape[1]]
+    def forward(self, tokens, *, position_offset=0):
+        positions = self.positions[position_offset:position_offset + tokens.shape[1]]
+        h = self.embedding(tokens) + positions
         for block in self.blocks:
             h = block(h)
         return self.output(self.norm(h))
