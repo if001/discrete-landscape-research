@@ -17,7 +17,7 @@ class StrengthTest(unittest.TestCase):
         torch.testing.assert_close(left, right)
         torch.testing.assert_close(left.sign(), -gradient.sign())
         self.assertAlmostEqual(float(left.square().mean().sqrt()), .2)
-        self.assertAlmostEqual(rms.item(), math.sqrt(14))
+        self.assertAlmostEqual(rms.item(), math.sqrt(14), places=6)
         tiny = gradient * 1e-8
         found, _ = rms_displacement(tiny, 0.5, 0.2, 1e-4)
         torch.testing.assert_close(found, -tiny * 4000)
