@@ -69,8 +69,8 @@ def baselines(runs, plan, config, dataset):
     return result
 
 
-def artifacts(runs, plan, stage, method, seed, rate):
-    folder = runs / "E551"
+def artifacts(runs, plan, stage, method, seed, rate, experiment="E551"):
+    folder = runs / experiment
     resume = None
     for path in sorted(folder.glob(f"*-{stage}-{method}-{seed}-*/config.json"), reverse=True):
         metadata = read(path)
