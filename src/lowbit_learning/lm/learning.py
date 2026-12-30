@@ -14,7 +14,8 @@ from .model import Decoder
 
 
 BOUNDS = (-8, 7)
-METHODS = ("R0", "D-SR", "D-counter", "sign-group", "R1")
+METHODS = ("R0", "D-SR", "D-counter", "sign-group", "R1", "SGD", "QAT-SGD")
+WEIGHT_DECAY = 0.01
 
 
 def calibrated(model):
@@ -38,7 +39,9 @@ class Learner:
         self.parameters = sum(p.numel() for p in model.parameters())
         self.scales, self.centers = calibrated(model)
         self.codes = self.model = self.optimizer = None
-        self.continuous = method in ("R0", "R1")
+        self.sgd = method in ("SGD", "QAT-SGD")
+        self.qat = method in ("R1", "QAT-SGD")
+        self.continuous = method in ("R0", "R1", "SGD", "QAT-SGD")
         if self.continuous:
             with torch.no_grad():
                 for name, p in model.named_parameters():
@@ -46,7 +49,11 @@ class Learner:
                     q = encode(p, scale, center, BOUNDS)
                     p.copy_(q.float() * scale + center)
             self.model = model.to(device)
-            self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=rate, fused=device.type == "cuda")
+            if self.sgd:
+                self.optimizer = torch.optim.SGD(self.model.parameters(), lr=rate, momentum=0)
+            else:
+                self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=rate, weight_decay=WEIGHT_DECAY,
+                                                   fused=device.type == "cuda")
         else:
             self.codes = Codes(model.to(device), self.scales, self.centers, BOUNDS, seed + 548000)
         self.initial = self._initial_distribution()
@@ -66,7 +73,7 @@ class Learner:
     def logits(self, tokens, weights=None):
         if self.codes is not None:
             return self.codes.logits(tokens, weights)
-        if self.method == "R1":
+        if self.qat:
             params = {}
             for name, param in self.model.named_parameters():
                 scale, center = self.scales[name], self.centers.get(name, 0.)
@@ -95,7 +102,9 @@ class Learner:
             if diagnostic:
                 moves = (after != q).float().mean()
                 stats = (moves, ((after == -8) | (after == 7)).float().mean(), (source == 0).float().mean(),
-                         change.abs().clamp_max(1).mean(), moves if c is not None else torch.zeros_like(moves))
+                         change.abs().clamp_max(1).mean(), moves if c is not None else torch.zeros_like(moves),
+                         (change.abs() > 1).float().mean(), change.square().mean().sqrt(),
+                         source.square().mean().sqrt())
                 names.append(name)
                 records.append(torch.stack(stats))
             self.codes.q[name] = after
@@ -103,7 +112,8 @@ class Learner:
         if not records:
             return {}
         keys = ("changed_fraction", "at_bounds_fraction", "zero_gradient_fraction",
-                "mean_change_probability", "counter_pulse_fraction")
+                "mean_change_probability", "counter_pulse_fraction", "probability_clip_fraction",
+                "displacement_rms", "gradient_rms")
         return {name: dict(zip(keys, row, strict=True)) for name, row in
                 zip(names, torch.stack(records).cpu().tolist(), strict=True)}
 
@@ -130,15 +140,30 @@ class Learner:
             return None, {}
         if self.optimizer is not None:
             self.optimizer.param_groups[0]["lr"] = rate
+            metrics = self.sgd_decay(weights, rate, diagnostic) if self.sgd else {}
             self.optimizer.step()
             self.optimizer.zero_grad(set_to_none=True)
-            if self.method == "R1":
+            if self.qat:
                 with torch.no_grad():
                     for name, p in weights.items():
                         center, scale = self.centers.get(name, 0.), self.scales[name]
                         p.clamp_(center + BOUNDS[0] * scale, center + BOUNDS[1] * scale)
-            return loss, {}
+            return loss, metrics
         return loss, self.discrete_step(weights, rate, diagnostic)
+
+    @torch.no_grad()
+    def sgd_decay(self, weights, rate, diagnostic):
+        records = []
+        for p in weights.values():
+            before = p.clone() if diagnostic else None
+            p.mul_(1. - rate * WEIGHT_DECAY)
+            if diagnostic:
+                records.append(torch.stack(((p - before).square().mean().sqrt(),
+                                            p.grad.square().mean().sqrt() * rate)))
+        if not records:
+            return {}
+        return {name: {"applied_decay_rms": decay, "sgd_gradient_update_rms": update}
+                for name, (decay, update) in zip(weights, torch.stack(records).cpu().tolist(), strict=True)}
 
     def state(self):
         if self.codes is not None:
@@ -159,4 +184,4 @@ class Learner:
                            "scales_offsets": scales, "buffers": self.codes.buffers,
                            "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 4})
         return memory({"weights": list(self.model.parameters()), "optimizer": self.optimizer.state_dict(),
-                       "buffers": list(self.model.buffers()), "qat_scales_offsets": scales if self.method == "R1" else None})
+                       "buffers": list(self.model.buffers()), "qat_scales_offsets": scales if self.qat else None})
