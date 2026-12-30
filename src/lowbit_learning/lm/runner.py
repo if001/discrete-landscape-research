@@ -91,8 +91,11 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     finer_matrix_grid = train.get("finer_matrix_grid", False)
     if finer_matrix_grid:
         identity["matrix_grid"] = [-128, 112]
+    matrix_pulse = train.get("matrix_pulse")
+    if matrix_pulse is not None:
+        identity["matrix_pulse"] = matrix_pulse
     learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
-                      counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid)
+                      counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid, matrix_pulse=matrix_pulse)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
     step = tokens = position = 0
     curve, diagnostics = [], []

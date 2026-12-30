@@ -32,7 +32,8 @@ def calibrated(model):
 
 
 class Learner:
-    def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False):
+    def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False,
+                 matrix_pulse=None):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
@@ -43,6 +44,9 @@ class Learner:
             raise ValueError("A positive code-space RMS floor is required")
         self.minimum_code_rms = minimum_code_rms
         self.counter_diagnostics = counter_diagnostics
+        if matrix_pulse is not None and (not finer_matrix_grid or method != "D-counter-rms"):
+            raise ValueError("Matrix pulse settings require fine-grid RMS D-counter")
+        self.matrix_pulse = matrix_pulse
         self.audit = {}
         torch.manual_seed(seed)
         model = Decoder(**specification)
@@ -123,6 +127,7 @@ class Learner:
             bounds = self.tensor_bounds.get(name, BOUNDS)
             change = -rate * source / scale
             rms = None
+            width = 1
             if self.method == "sign-group":
                 change = update_signal(source, scale, rate, {"signal": "group"})
             if self.method == "D-counter-rms" or self.residual:
@@ -132,7 +137,12 @@ class Learner:
                         floor *= 16
                     else:
                         strength = 0.05
-                change, rms = rms_displacement(source, scale, strength, floor)
+                signal_scale = scale
+                if self.matrix_pulse is not None and name in self.tensor_bounds:
+                    signal_scale *= self.matrix_pulse["signal_scale_multiplier"]
+                    floor = self.matrix_pulse["epsilon"]
+                    width = self.matrix_pulse["width"]
+                change, rms = rms_displacement(source, signal_scale, strength, floor)
             c = None
             if mode == "counter":
                 if name not in self.codes.counters:
@@ -142,7 +152,8 @@ class Learner:
             if self.residual:
                 after = residual_transition(q, change, bounds, c, observations=observation)
             else:
-                after = transition(q, change, self.codes.rng, bounds, mode, c, observations=observation)
+                after = transition(q, change, self.codes.rng, bounds, mode, c, observations=observation, width=width,
+                                   measure_clamp=self.matrix_pulse is not None)
             if self.counter_diagnostics:
                 moved = (after != q).count_nonzero()
                 if name not in self.audit:
@@ -151,6 +162,15 @@ class Learner:
                                         "total_moves": moved.new_zeros(())}
                 audit = self.audit[name]
                 audit["total_moves"].add_(moved)
+                if self.matrix_pulse is not None:
+                    distance = (after.to(torch.int16) - q).abs()
+                    if "total_code_distance" not in audit:
+                        audit["total_code_distance"] = moved.new_zeros(())
+                        audit["total_squared_code_distance"] = moved.new_zeros(())
+                    distance_sum = distance.sum()
+                    squared_sum = distance.to(torch.int32).square().sum()
+                    audit["total_code_distance"].add_(distance_sum)
+                    audit["total_squared_code_distance"].add_(squared_sum)
                 stride = max(1, math.ceil(q.numel() / 128))
                 sample_pulse = after.flatten()[::stride] != q.flatten()[::stride]
                 audit["ever_changed"].logical_or_(sample_pulse)
@@ -171,6 +191,11 @@ class Learner:
                     input_rms = rms if rms is not None else torch.linalg.vector_norm(source) / (scale * math.sqrt(source.numel()))
                     scalars = (*observation.values(), moved, audit["total_moves"],
                                net, (~audit["ever_changed"]).float().mean(), input_rms)
+                    if self.matrix_pulse is not None:
+                        scalars += (distance_sum, squared_sum, audit["total_code_distance"],
+                                    audit["total_squared_code_distance"],
+                                    ((after.to(torch.int16) - q) % width != 0).count_nonzero(),
+                                    (after == 0).count_nonzero())
                     if self.residual:
                         scalars += (audit["wait_count"], audit["wait_sum"], audit["wait_age"].double().mean())
                     metrics = torch.cat((torch.stack([value.double() for value in scalars]),
@@ -196,9 +221,14 @@ class Learner:
         result = {name: dict(zip(keys, row, strict=True)) for name, row in
                   zip(names, torch.stack(records).cpu().tolist(), strict=True)}
         if extended:
-            keys = ("evidence_count", "cancelled_count", "threshold_count", "boundary_discard_count",
-                    "moved_count", "cumulative_moved_count", "sample_mean_absolute_net_code_change",
+            keys = ("evidence_count", "cancelled_count", "threshold_count", "boundary_discard_count")
+            if self.matrix_pulse is not None:
+                keys += ("pulse_clamp_count",)
+            keys += ("moved_count", "cumulative_moved_count", "sample_mean_absolute_net_code_change",
                     "sample_unchanged_fraction", "code_gradient_rms")
+            if self.matrix_pulse is not None:
+                keys += ("code_distance", "squared_code_distance", "cumulative_code_distance",
+                         "cumulative_squared_code_distance", "residue_switch_count", "zero_count")
             if self.residual:
                 keys += ("sample_completed_waits", "sample_completed_wait_steps", "sample_pending_wait_mean")
             keys += ("sample_p10", "sample_p50", "sample_p90")
@@ -206,6 +236,9 @@ class Learner:
             for (name, (count, _)), row in zip(extended.items(), values, strict=True):
                 result[name].update(zip(keys, row[:-7], strict=True))
                 result[name].update(elements=count, counter_histogram=row[-7:])
+                if self.matrix_pulse is not None:
+                    scale = self.scales[name]
+                    result[name]["real_change_rms"] = math.sqrt(result[name]["squared_code_distance"] / count) * scale
         return result
 
     def step(self, tokens, labels, valid, microbatch, rate, diagnostic=False):
@@ -284,11 +317,17 @@ class Learner:
             result = self.codes.checkpoint()
             if self.counter_diagnostics:
                 result["audit"] = self.audit
+            if self.matrix_pulse is not None:
+                result["matrix_pulse"] = self.matrix_pulse
+                result["scales"] = self.scales
             return result
         return {"model": self.model.state_dict(), "optimizer": self.optimizer.state_dict() if self.optimizer else None}
 
     def restore(self, state):
         if self.codes is not None:
+            if self.matrix_pulse is not None and (
+                    state["matrix_pulse"] != self.matrix_pulse or state["scales"] != self.scales):
+                raise ValueError("Matrix pulse settings or scales differ from the checkpoint")
             self.codes.restore(state)
             if self.counter_diagnostics:
                 self.audit = {name: {key: value.to(self.device) for key, value in entry.items()}

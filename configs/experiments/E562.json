@@ -1,0 +1,22 @@
+{
+  "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "seed": 5480,
+  "smoke_updates": 8,
+  "main_tokens": 8000000,
+  "signal_scale_multiplier": 1,
+  "epsilon": 0.0048,
+  "arms": {
+    "D8-small": {"width": 1, "strength": 0.05},
+    "D8-wide": {"width": 16, "strength": 0.05},
+    "D8-mid": {"width": 4, "strength": 0.2}
+  },
+  "gate": {"earlier_tokens": 4000000, "primary_tokens": 8000000,
+           "old_ppl_minimum_improvement": 0.2, "int4_ppl_maximum_ratio": 1.1,
+           "optional_mid_maximum_int4_ppl_ratio": 1.5},
+  "reference": {
+    "D4-ref": "E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7",
+    "D8-old": "E558/20261230T121639Z-main-D-counter-rms-5480-dbf83f57",
+    "INT8-QAT": "E558/20261230T121040Z-main-R1-5480-85383514",
+    "R0": "E548/20261229T110614Z-main-R0-5480-15786dbb"
+  }
+}
