@@ -153,7 +153,7 @@ def main():
             row["timing"] = {key: row["progress"].get(key) for key in
                              ("training_seconds", "evaluation_seconds", "checkpoint_seconds",
                               "training_memory_peaks")}
-            row["artifacts"] = {key: row["done"][key] for key in
+            row["artifacts"] = {key: row["done"].get(key) for key in
                                 ("capacity", "diagnostic_state_bytes", "checkpoint_bytes",
                                  "fp32_workspace_tensor_sizes", "final_checkpoint", "test_used")}
             del row["progress"], row["done"]
