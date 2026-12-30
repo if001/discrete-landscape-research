@@ -1,0 +1,15 @@
+{
+  "tasks": ["D3", "D4"],
+  "seeds": [13, 14, 15],
+  "rates": {"R0": [0.002], "D-counter": [3.2], "D-counter-rms": [0.2, 0.05]},
+  "train_steps": 2048,
+  "validation_interval": 512,
+  "resume_step": 512,
+  "validation_atol": 0.000002,
+  "pair_seed": 556271,
+  "pairs": 64,
+  "minimum_passes": 2,
+  "max_nll_increase": 0.048790164169432,
+  "max_accuracy_deficit": 0.05,
+  "severe_accuracy_deficit": 0.20
+}
