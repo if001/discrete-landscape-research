@@ -260,4 +260,5 @@ class Learner:
                            "scales_offsets": scales, "buffers": self.codes.buffers,
                            "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 32 if self.residual else 4})
         return memory({"weights": list(self.model.parameters()), "optimizer": self.optimizer.state_dict() if self.optimizer else None,
-                       "buffers": list(self.model.buffers()), "fixed_scales_offsets": scales if self.qat or self.rms_continuous else None})
+                       "buffers": list(self.model.buffers()), "qat_scales_offsets": scales if self.qat else None,
+                       "rms_scales_offsets": scales if self.rms_continuous and not self.qat else None})

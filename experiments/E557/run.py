@@ -54,9 +54,13 @@ def main():
     for arm, method in plan["arms"].items():
         data, resume = artifacts(runs, plan, stage, method, plan["seed"], plan["strength"], "E557")
         if data is None and args.stage != "summary":
-            torch.cuda.empty_cache()
-            path = execute(config, "E557", dataset, runs, method, plan["seed"], plan["strength"], stage, "cuda", resume)
-            data = read(path / "done.json")
+            try:
+                torch.cuda.empty_cache()
+                path = execute(config, "E557", dataset, runs, method, plan["seed"], plan["strength"], stage, "cuda", resume)
+                data = read(path / "done.json")
+            except FloatingPointError as exc:
+                print(f"{arm} stopped: {exc}", flush=True)
+                continue
         if data is None:
             raise ValueError(f"Missing result for {arm}")
         rows[arm] = data
