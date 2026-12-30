@@ -56,16 +56,10 @@ def restore(path, args, config, plan):
     return state | {"validation_nll": record["curve"][-1]["nll"], "validation_atol": plan["validation_atol"]}
 
 
-def train(plan, command):
-    cli = parser("E556")
-    cli.add_argument("--resume-run")
-    args = cli.parse_args(command)
-    cfg = precision_config(settings("E553"), 4)
-    args.interval = plan["validation_interval"]
-    cfg["phase14"] = plan
-    sets, tags = dataset_set(args.task, cfg["learning"], cfg["ref"])
+def fixed_pair_probe(task, cfg, plan):
+    sets, tags = dataset_set(task, cfg["learning"], cfg["ref"])
     occupied = {tuple(row) for values in sets.values() for row in values.tolist()}
-    pairs = make_pairs(args.task, sets["validation"].numpy(), tags["validation"],
+    pairs = make_pairs(task, sets["validation"].numpy(), tags["validation"],
                        plan["pairs"], occupied, plan["pair_seed"])
     digest = hashlib.sha256()
     for before, after, position in pairs:
@@ -74,12 +68,22 @@ def train(plan, command):
     pair_sha = digest.hexdigest()
 
     def probe(model):
-        bounds = (4, 8) if args.task == "D3" else (0, 8)
+        bounds = (4, 8) if task == "D3" else (0, 8)
         scores = pair_following(model.logits, pairs, bounds, cfg["learning"]["batch_size"])
         return {"pairs": {k: v for k, v in scores.items() if k != "cases"} | {"sha256": pair_sha}}
 
+    return probe
+
+
+def train(plan, command):
+    cli = parser("E556")
+    cli.add_argument("--resume-run")
+    args = cli.parse_args(command)
+    cfg = precision_config(settings("E553"), 4)
+    args.interval = plan["validation_interval"]
+    cfg["phase14"] = plan
     resume = restore(Path(args.resume_run), args, cfg, plan) if args.resume_run else None
-    run(args, {"D-counter-rms": AdaptiveCounter}, cfg, resume=resume, validation_probe=probe)
+    run(args, {"D-counter-rms": AdaptiveCounter}, cfg, resume=resume, validation_probe=fixed_pair_probe(args.task, cfg, plan))
 
 
 def cases(plan):
