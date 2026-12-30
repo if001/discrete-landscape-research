@@ -67,7 +67,7 @@ def rss():
         return int(next(line.split()[1] for line in f if line.startswith("VmRSS:")))
 
 
-def run(args, custom, settings=None):
+def run(args, custom, settings=None, *, resume=None, validation_probe=None):
     cfg=config() if settings is None else settings
     torch.set_num_threads(cfg["plan"]["threads"])
     torch.set_float32_matmul_precision("highest")
@@ -97,8 +97,22 @@ def run(args, custom, settings=None):
     per_token+=4*spec["layers"]*spec["width"]*spec["context"]
     full_flops=per_token*batch*spec["context"]
     step_metrics=[]
-    validate=lambda: evaluate(model,sets["validation"],batch,None if tags is None else tags["validation"])
-    timeline=[{"step":0,"seconds":0,**validate()}]
+    if resume is not None:
+        model.load_state_dict(resume["model"])
+        rng.bit_generator.state = resume["data_rng"]
+        step = resume["step"]
+
+    def validate():
+        result = evaluate(model, sets["validation"], batch, None if tags is None else tags["validation"])
+        if validation_probe is not None:
+            result.update(validation_probe(model))
+        return result
+
+    start_step = step
+    initial = validate()
+    if resume is not None and abs(initial["nll"] - resume["validation_nll"]) > resume["validation_atol"]:
+        raise ValueError(f"Resume validation drift: {initial['nll']} versus {resume['validation_nll']}")
+    timeline=[{"step":step,"seconds":0,**initial}]
     best_state=None
     snapshots=0.
     failure=None
@@ -155,7 +169,7 @@ def run(args, custom, settings=None):
         "platform":platform.platform(),"cpu_model":next((x.split(":",1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")),None),"git":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
         "threads":torch.get_num_threads(),"cpu_count":os.cpu_count()})
     write_json(out/"summary.json",{"task":args.task,"method":args.method,"seed":args.seed,"lr":args.rate,
-        "step":step,"failure":failure,"training_seconds":total,"time_limit":args.seconds,"snapshot_seconds":snapshots,
+        "step":step,"start_step":start_step,"failure":failure,"training_seconds":total,"time_limit":args.seconds,"snapshot_seconds":snapshots,
         "presented_tokens":step*batch*cfg["ref"]["model"]["context"],
         "processed_full_forward_tokens":counters["full_f"]*batch*cfg["ref"]["model"]["context"],
         "budget":counters,"peak_rss_kib":high,"initial_rss_kib":base_rss,"before_training_rss_kib":model_before_training_rss,
