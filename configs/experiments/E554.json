@@ -1,0 +1,19 @@
+{
+  "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "gpu": "Tesla T4",
+  "seeds": [5480, 5481],
+  "main_tokens": 16000000,
+  "extended_tokens": 32000000,
+  "rates": {"R0": 0.0003, "D-counter-rms": 0.05, "D-counter": 25.6, "R1": 0.0003},
+  "reuse": {
+    "R0/5480": "20261229T110614Z-main-R0-5480-15786dbb",
+    "R0/5481": "20261229T111705Z-main-R0-5481-e5f3620e",
+    "R1/5480": "20261229T124030Z-diagnosis-R1-5480-d5c77536"
+  },
+  "resume": {
+    "D-counter/5480": "20261230T070948Z-main-D-counter-5480-54996a1e",
+    "D-counter-rms/5480": "20261230T071515Z-main-D-counter-rms-5480-eae318b7"
+  },
+  "gate": {"support_ppl_ratio": 1.05, "continue_ppl_ratio": 1.10, "gap_reduction_threshold": 0.25},
+  "auxiliary": {"rare_type_quantile": 0.25, "restricted_context": 32, "context_endings": [128, 256, 384, 512]}
+}

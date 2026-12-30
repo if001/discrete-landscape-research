@@ -76,17 +76,18 @@ class Learner:
         return {name: {"zero": float(z), "at_bounds": float(b)} for name, (z, b) in
                 zip(codes, torch.stack(stats).cpu().tolist(), strict=True)}
 
-    def logits(self, tokens, weights=None):
+    def logits(self, tokens, weights=None, *, position_offset=0):
+        options = {"position_offset": position_offset} if position_offset else {}
         if self.codes is not None:
-            return self.codes.logits(tokens, weights)
+            return self.codes.logits(tokens, weights, **options)
         if self.qat:
             params = {}
             for name, param in self.model.named_parameters():
                 scale, center = self.scales[name], self.centers.get(name, 0.)
                 q = encode(param, scale, center, BOUNDS)
                 params[name] = q.float() * scale + center + (param - param.detach())
-            return torch.func.functional_call(self.model, params, (tokens,))
-        return self.model(tokens)
+            return torch.func.functional_call(self.model, params, (tokens,), options)
+        return self.model(tokens, **options)
 
     @torch.no_grad()
     def discrete_step(self, weights, rate, diagnostic=False):

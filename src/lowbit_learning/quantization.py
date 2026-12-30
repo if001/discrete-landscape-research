@@ -25,8 +25,9 @@ class Codes:
         return {name.removeprefix(prefix): (code.float()*self.scales[name]+self.centers.get(name,0.)).requires_grad_(gradients)
                 for name, code in self.q.items() if name.startswith(prefix)}
 
-    def logits(self, tokens, params=None):
-        return functional_call(self.model, (self.decode() if params is None else params, self.buffers), (tokens,))
+    def logits(self, tokens, params=None, **forward_options):
+        return functional_call(self.model, (self.decode() if params is None else params, self.buffers),
+                               (tokens,), forward_options)
 
     def apply(self, gradients, rate, *, prefix="", mode="sr", threshold=4):
         for name, grad in gradients.items():
