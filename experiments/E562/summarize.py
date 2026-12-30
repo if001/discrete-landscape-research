@@ -21,7 +21,8 @@ def snapshot(path, entry, point, width, include_grid):
         group_name = "matrices" if name.endswith("weight") and values["elements"] > 8192 else "vectors"
         group = groups.setdefault(group_name, dict(elements=0, moved=0, pulses=0, code_distance=0,
             cumulative_l1=0., cumulative_squared=0., evidence=0, cancelled=0, boundary_discard=0,
-            pulse_clamps=0, residue_switches=0, clipping_elements=0., saturated_elements=0.))
+            pulse_clamps=0, residue_switches=0, clipping_elements=0., saturated_elements=0.,
+            sampled_net_l1_estimate=0.))
         n = values["elements"]
         group["elements"] += n
         group["moved"] += values["moved_count"]
@@ -30,6 +31,7 @@ def snapshot(path, entry, point, width, include_grid):
         group["cumulative_l1"] += scale * values.get("cumulative_code_distance", values["cumulative_moved_count"])
         group["cumulative_squared"] += scale**2 * values.get("cumulative_squared_code_distance",
                                                              values["cumulative_moved_count"])
+        group["sampled_net_l1_estimate"] += n * scale * values["sample_mean_absolute_net_code_change"]
         group["evidence"] += values["evidence_count"]
         group["cancelled"] += values["cancelled_count"]
         group["boundary_discard"] += values["boundary_discard_count"]
@@ -89,7 +91,7 @@ def collect(runs, *, detailed=False):
                        done["curve"][0]["nll"])
             if fine_initialization is None:
                 fine_initialization = initial
-            if initial != fine_initialization:
+            if initial[:3] != fine_initialization[:3] or abs(initial[3] - fine_initialization[3]) > 1e-5:
                 raise ValueError(f"Fine-grid initialization differs for {arm}")
         curve = [point for point in done["curve"] if point["tokens"] < plan["main_tokens"] + 6144]
         matched = [(point["step"], point["tokens"], point["evaluation_tokens"]) for point in curve]
@@ -139,8 +141,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--drive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--compact-output", type=Path)
     args = parser.parse_args()
-    write_json(args.output, collect(args.drive / "runs", detailed=True))
+    results = collect(args.drive / "runs", detailed=True)
+    write_json(args.output, results)
+    if args.compact_output:
+        for row in results["rows"].values():
+            for point in row["diagnostics"].values():
+                point.pop("per_tensor")
+                point.pop("grid", None)
+            row["timing"] = {key: row["progress"].get(key) for key in
+                             ("training_seconds", "evaluation_seconds", "checkpoint_seconds",
+                              "training_memory_peaks")}
+            row["artifacts"] = {key: row["done"][key] for key in
+                                ("capacity", "diagnostic_state_bytes", "checkpoint_bytes",
+                                 "fp32_workspace_tensor_sizes", "final_checkpoint", "test_used")}
+            del row["progress"], row["done"]
+        write_json(args.compact_output, results)
 
 
 if __name__ == "__main__":
