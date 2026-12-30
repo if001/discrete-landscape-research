@@ -1,0 +1,11 @@
+{
+  "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "gpu": "Tesla T4",
+  "source_runs": {
+    "5480": "20261229T110614Z-main-R0-5480-15786dbb",
+    "5481": "20261229T111705Z-main-R0-5481-e5f3620e"
+  },
+  "checkpoints": [1304, 2607],
+  "methods": ["FP32", "fixed-int4", "tensor-int4", "row-int4", "tensor-int8"],
+  "baseline_nll_tolerance": 0.00001
+}
