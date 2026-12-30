@@ -8,7 +8,7 @@
   "confirmation_tokens": 8000000,
   "smoke_updates": 8,
   "control_rate": 25.6,
-  "strengths": [0.05, 0.2, 0.8],
+  "strengths": [0.05, 0.2, 0.8, 0.09],
   "minimum_code_rms": 0.0003,
   "change_rate_match": {"first_update": 164, "last_update": 326, "stride": 9, "relative_tolerance": 0.1}
 }
