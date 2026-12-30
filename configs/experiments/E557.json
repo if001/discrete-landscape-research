@@ -6,6 +6,7 @@
   "strength": 0.05,
   "floor": 0.0003,
   "arms": {"C1": "RMS-continuous", "C2": "RMS-QAT", "C3": "RMS-residual"},
+  "artificial_strengths": {"D3": 0.2},
   "references": {
     "C0": ["E548", "20261229T110614Z-main-R0-5480-15786dbb", "R0", 0.0003],
     "C4": ["E552", "20261230T071515Z-main-D-counter-rms-5480-eae318b7", "D-counter-rms", 0.05]
