@@ -53,5 +53,6 @@
 | D049 | Phase 11の独立確認はINT4のsign-group、閾値4、LR 6.4に絞る | 両タスクで現行の検証NLLと長距離精度に達した。INT2/INT8は実数変位を近づける比較でも長距離精度が届かなかった。[E545](../reports/E545/report.md) |
 | D050 | Phase 11を終了し、E547の拡張は見送る | INT4 sign-groupはD1/D2/D4で5/5 seedが現行対照に対する基準を満たした。D3は3/5で、事前条件の4/5に届かなかった。[E546](../reports/E546/report.md) |
 | D051 | E548の自然言語比較を完了し、E549・E550は見送る | 1,600万トークン・2 seedでD-counterの最終検証PPLはAdamWの4.52〜5.49倍だった。同じ格子のQATは1 seedでD-counterより67.4%低いPPLを得た。D-counter系に100Mへ進める候補は得られなかった。[E548](../reports/E548/report.md) |
+| D052 | E552の固定LR対照に25.6のD-counterを使用し、同じ格子でテンソル単位RMS適応を比較する | E551の再調整で8M検証PPLは旧D0から1.96%改善した。AdamWとSGDの品質差はFP32とQATの双方に見られた。[E551](../reports/E551/report.md) |
 
 今後は日付、決定、理由、根拠となる実験レポート、保留事項を追記する。
