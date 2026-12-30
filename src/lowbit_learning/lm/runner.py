@@ -84,8 +84,11 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         identity["minimum_code_rms"] = rms_floor
     if observe_counter:
         identity["counter_diagnostics"] = True
+    finer_matrix_grid = train.get("finer_matrix_grid", False)
+    if finer_matrix_grid:
+        identity["matrix_grid"] = [-128, 112]
     learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
-                      counter_diagnostics=observe_counter)
+                      counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
     step = tokens = position = 0
     curve, diagnostics = [], []
@@ -108,6 +111,9 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     run.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     update_rule = {"bounds": [-8, 7], "counter_threshold": 4}
+    if finer_matrix_grid:
+        update_rule.update(matrix_bounds=[-128, 112], matrix_scale_divisor=16,
+                           initial_matrix_error=learner.initial_grid_errors)
     if learner.rms_continuous:
         update_rule.update(optimizer="continuous-RMS", weight_decay=0)
     elif learner.residual:
