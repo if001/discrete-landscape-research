@@ -14,7 +14,7 @@ import torch
 from torch.nn import functional as F
 
 from .data import BatchStream, Packs, batch_data
-from .learning import Learner
+from .learning import Learner, WEIGHT_DECAY
 
 
 def write_json(path, value):
@@ -99,11 +99,15 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     run = runs / experiment / run_id
     run.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    update_rule = {"bounds": [-8, 7], "counter_threshold": 4}
+    if learner.sgd:
+        update_rule.update(optimizer="SGD", momentum=0, decoupled_weight_decay=WEIGHT_DECAY)
+    elif learner.optimizer is not None:
+        update_rule.update(optimizer="AdamW", adamw_betas=[0.9, 0.999], adamw_weight_decay=WEIGHT_DECAY)
     write_json(run / "config.json", {"run_id": run_id, "commit": commit, "stage": stage, "config": config,
         "dataset": str(dataset), "training_identity": identity, "parameters": learner.parameters,
         "initial_quantization": learner.initial, "scales": learner.scales, "centers": learner.centers,
-        "update_rule": {"bounds": [-8, 7], "counter_threshold": 4,
-                        "adamw_betas": [0.9, 0.999], "adamw_weight_decay": 0.01},
+        "update_rule": update_rule,
         "environment": hardware, "resume": str(resume) if resume else None})
     print(f"{run.name} {hardware.get('gpu', device)} {learner.parameters:,} parameters", flush=True)
     started = time.perf_counter()
@@ -188,7 +192,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         write_json(run / "failed.json", {"step": step, "tokens": tokens, "type": type(exc).__name__, "error": str(exc)})
         raise
     elapsed = time.perf_counter() - started
-    fp32_workspace = {"decoded_weight_bytes": 4 * learner.parameters if learner.codes is not None or method == "R1" else 0,
+    fp32_workspace = {"decoded_weight_bytes": 4 * learner.parameters if learner.codes is not None or learner.qat else 0,
                       "gradient_bytes": 4 * learner.parameters}
     signal_bits = 2 * learner.parameters + 32 * len(learner.scales) if method == "sign-group" else None
     write_json(run / "done.json", {"run_id": run_id, "step": step, "tokens": tokens, "curve": curve,

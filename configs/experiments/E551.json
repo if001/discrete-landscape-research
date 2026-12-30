@@ -1,0 +1,22 @@
+{
+  "base_config": "E548.json",
+  "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "gpu": "Tesla T4",
+  "pilot_seed": 551100,
+  "confirmation_seed": 5480,
+  "pilot_tokens": 2000000,
+  "confirmation_tokens": 8000000,
+  "smoke_updates": 8,
+  "arms": {
+    "A1": {"method": "SGD", "rates": [0.01, 0.05, 0.2, 0.4]},
+    "Q1": {"method": "QAT-SGD", "rates": [0.01, 0.05, 0.2, 0.4]},
+    "D0": {"method": "D-counter", "rates": [12.8, 25.6, 51.2]}
+  },
+  "selected_rates": {"A1":0.2,"Q1":0.2,"D0":25.6},
+  "reference_runs": {
+    "A0": "20261229T110614Z-main-R0-5480-15786dbb",
+    "Q0": "20261229T124030Z-diagnosis-R1-5480-d5c77536",
+    "D0-original": "20261229T114942Z-main-D-counter-5480-30e097b5"
+  },
+  "ngram_alpha": 0.1
+}

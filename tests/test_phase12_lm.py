@@ -39,7 +39,7 @@ class Phase12LMTest(unittest.TestCase):
 
     def check_resume(self, device):
         x, y, valid = batch_data(ROWS, 1)
-        for method in ("R0", "D-SR", "D-counter", "sign-group", "R1"):
+        for method in ("R0", "D-SR", "D-counter", "sign-group", "R1", "SGD", "QAT-SGD"):
             with self.subTest(method=method):
                 model = Learner(SMALL, 548, method, .8, device)
                 restored = Learner(SMALL, 548, method, .8, device)
@@ -61,6 +61,19 @@ class Phase12LMTest(unittest.TestCase):
                     for a, b in zip(model.codes.counters.values(), restored.codes.counters.values(), strict=True):
                         self.assertTrue(torch.equal(a, b))
                         self.assertLess(a.abs().max().item(), 4)
+
+    def test_sgd_decoupled_decay(self):
+        learner = Learner(SMALL, 548, "SGD", .2, torch.device("cpu"))
+        weights = dict(learner.model.named_parameters())
+        p = weights["embedding.weight"]
+        initial = p.detach().clone()
+        p.grad = torch.full_like(p, 0.1)
+        metrics = learner.sgd_decay({"embedding.weight": p}, .2, True)
+        learner.optimizer.step()
+        torch.testing.assert_close(p, initial * .998 - .02)
+        self.assertAlmostEqual(metrics["embedding.weight"]["applied_decay_rms"],
+                               float((initial * .998 - initial).square().mean().sqrt()))
+        self.assertEqual(len(learner.optimizer.state), 0)
 
     def test_cpu_checkpoint_resume(self):
         self.check_resume(torch.device("cpu"))
