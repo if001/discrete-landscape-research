@@ -24,7 +24,7 @@ def rows_at_budget(runs):
     rows = {seed0: {"candidate": Path(chosen["run"])}, seed1: {}}
     for seed, references in plan["references"].items():
         rows[int(seed)].update({arm: runs / folder for arm, folder in references.items()})
-    for path in sorted((runs / "E564").glob("*/done.json")):
+    for path in sorted((runs / "E564").glob("*-main-*/done.json")):
         entry = read(path.parent / "config.json")
         case = entry["config"].get("phase15_confirmation")
         if entry["stage"] != "main" or case is None or case["plan"] != plan:
