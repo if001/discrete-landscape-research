@@ -32,7 +32,7 @@ def calibrated(model):
 
 
 class Learner:
-    def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False):
+    def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
@@ -48,6 +48,23 @@ class Learner:
         model = Decoder(**specification)
         self.parameters = sum(p.numel() for p in model.parameters())
         self.scales, self.centers = calibrated(model)
+        self.tensor_bounds = {}
+        self.initial_grid_errors = None
+        if finer_matrix_grid:
+            errors = [0.0, 0.0]
+            elements = 0
+            for name, p in model.named_parameters():
+                if p.ndim == 2:
+                    old_scale = self.scales[name]
+                    self.scales[name] /= 16
+                    self.tensor_bounds[name] = (-128, 112)
+                    for i, (scale, bounds) in enumerate(((old_scale, BOUNDS),
+                            (self.scales[name], self.tensor_bounds[name]))):
+                        q = encode(p, scale, 0., bounds)
+                        errors[i] += float((q.float() * scale - p.detach()).square().sum())
+                    elements += p.numel()
+            self.initial_grid_errors = {key: math.sqrt(value / elements) for key, value in
+                                        zip(("fixed_int4_rmse", "finer_int8_rmse"), errors, strict=True)}
         self.codes = self.model = self.optimizer = None
         self.sgd = method in ("SGD", "QAT-SGD")
         self.qat = method in ("R1", "QAT-SGD", "RMS-QAT")
@@ -56,7 +73,7 @@ class Learner:
             with torch.no_grad():
                 for name, p in model.named_parameters():
                     scale, center = self.scales[name], self.centers.get(name, 0.)
-                    q = encode(p, scale, center, BOUNDS)
+                    q = encode(p, scale, center, self.tensor_bounds.get(name, BOUNDS))
                     p.copy_(q.float() * scale + center)
             self.model = model.to(device)
             if self.sgd:
@@ -65,18 +82,20 @@ class Learner:
                 self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=rate, weight_decay=WEIGHT_DECAY,
                                                    fused=device.type == "cuda")
         else:
-            self.codes = Codes(model.to(device), self.scales, self.centers, BOUNDS, seed + 548000)
+            self.codes = Codes(model.to(device), self.scales, self.centers, BOUNDS, seed + 548000,
+                               tensor_bounds=self.tensor_bounds)
         self.initial = self._initial_distribution()
 
     @torch.no_grad()
     def _initial_distribution(self):
         codes = self.codes.q if self.codes is not None else {
-            name: encode(p, self.scales[name], self.centers.get(name, 0.), BOUNDS)
+            name: encode(p, self.scales[name], self.centers.get(name, 0.), self.tensor_bounds.get(name, BOUNDS))
             for name, p in self.model.named_parameters()
         }
         stats = []
-        for q in codes.values():
-            stats.append(torch.stack(((q == 0).float().mean(), ((q == -8) | (q == 7)).float().mean())))
+        for name, q in codes.items():
+            low, high = self.tensor_bounds.get(name, BOUNDS)
+            stats.append(torch.stack(((q == 0).float().mean(), ((q == low) | (q == high)).float().mean())))
         return {name: {"zero": float(z), "at_bounds": float(b)} for name, (z, b) in
                 zip(codes, torch.stack(stats).cpu().tolist(), strict=True)}
 
@@ -88,7 +107,7 @@ class Learner:
             params = {}
             for name, param in self.model.named_parameters():
                 scale, center = self.scales[name], self.centers.get(name, 0.)
-                q = encode(param, scale, center, BOUNDS)
+                q = encode(param, scale, center, self.tensor_bounds.get(name, BOUNDS))
                 params[name] = q.float() * scale + center + (param - param.detach())
             return torch.func.functional_call(self.model, params, (tokens,), options)
         return self.model(tokens, **options)
@@ -101,12 +120,19 @@ class Learner:
             source = w.grad
             scale = self.scales[name]
             q = self.codes.q[name]
+            bounds = self.tensor_bounds.get(name, BOUNDS)
             change = -rate * source / scale
             rms = None
             if self.method == "sign-group":
                 change = update_signal(source, scale, rate, {"signal": "group"})
             if self.method == "D-counter-rms" or self.residual:
-                change, rms = rms_displacement(source, scale, rate, self.minimum_code_rms)
+                floor, strength = self.minimum_code_rms, rate
+                if self.tensor_bounds:
+                    if name in self.tensor_bounds:
+                        floor *= 16
+                    else:
+                        strength = 0.05
+                change, rms = rms_displacement(source, scale, strength, floor)
             c = None
             if mode == "counter":
                 if name not in self.codes.counters:
@@ -114,9 +140,9 @@ class Learner:
                 c = self.codes.counters[name]
             observation = {} if diagnostic and self.counter_diagnostics and c is not None else None
             if self.residual:
-                after = residual_transition(q, change, BOUNDS, c, observations=observation)
+                after = residual_transition(q, change, bounds, c, observations=observation)
             else:
-                after = transition(q, change, self.codes.rng, BOUNDS, mode, c, observations=observation)
+                after = transition(q, change, self.codes.rng, bounds, mode, c, observations=observation)
             if self.counter_diagnostics:
                 moved = (after != q).count_nonzero()
                 if name not in self.audit:
@@ -152,7 +178,7 @@ class Learner:
                     extended[name] = (q.numel(), metrics)
             if diagnostic:
                 moves = (after != q).float().mean()
-                stats = (moves, ((after == -8) | (after == 7)).float().mean(), (source == 0).float().mean(),
+                stats = (moves, ((after == bounds[0]) | (after == bounds[1])).float().mean(), (source == 0).float().mean(),
                          change.abs().clamp_max(1).mean(), moves if c is not None else torch.zeros_like(moves),
                          (change.abs() > 1).float().mean(), change.square().mean().sqrt(),
                          source.square().mean().sqrt(),
@@ -214,7 +240,8 @@ class Learner:
                 with torch.no_grad():
                     for name, p in weights.items():
                         center, scale = self.centers.get(name, 0.), self.scales[name]
-                        p.clamp_(center + BOUNDS[0] * scale, center + BOUNDS[1] * scale)
+                        low, high = self.tensor_bounds.get(name, BOUNDS)
+                        p.clamp_(center + low * scale, center + high * scale)
             return loss, metrics
         return loss, self.discrete_step(weights, rate, diagnostic)
 
@@ -227,7 +254,8 @@ class Learner:
             before = p.clone() if diagnostic else None
             p.add_(delta)
             if self.qat:
-                p.clamp_(center + BOUNDS[0] * scale, center + BOUNDS[1] * scale)
+                low, high = self.tensor_bounds.get(name, BOUNDS)
+                p.clamp_(center + low * scale, center + high * scale)
             if diagnostic:
                 applied = p - before
                 records.append(torch.stack((rms, applied.abs().mean(), applied.square().mean().sqrt())))
@@ -273,9 +301,12 @@ class Learner:
     def capacity(self):
         scales = np.array([*self.scales.values(), *self.centers.values()], dtype=np.float64)
         if self.codes is not None:
-            return memory({"integer_codes": self.codes.q, "counter": self.codes.counters,
+            result = memory({"integer_codes": self.codes.q, "counter": self.codes.counters,
                            "scales_offsets": scales, "buffers": self.codes.buffers,
                            "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 32 if self.residual else 4})
+            result["integer_codes"]["logical_bits"] += 4 * sum(
+                self.codes.q[name].numel() for name in self.tensor_bounds)
+            return result
         return memory({"weights": list(self.model.parameters()), "optimizer": self.optimizer.state_dict() if self.optimizer else None,
                        "buffers": list(self.model.buffers()), "qat_scales_offsets": scales if self.qat else None,
                        "rms_scales_offsets": scales if self.rms_continuous and not self.qat else None})
