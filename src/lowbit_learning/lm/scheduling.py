@@ -28,5 +28,3 @@ def matching_schedule_checkpoint(saved, requested, checkpoint, max_batch_tokens)
     curve = checkpoint["curve"]
     return (start <= tokens < start + max_batch_tokens and len(curve) >= 2
             and curve[-2]["tokens"] < start and curve[-1]["tokens"] == tokens)
-
-
