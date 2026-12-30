@@ -9,13 +9,14 @@ from torch.nn import functional as F
 from ..accounting import memory
 from ..quantization import Codes, encode
 from ..signals import update_signal
-from ..state_transition import transition
-from ..strength import rms_displacement
+from ..state_transition import residual_transition, transition
+from ..strength import continuous_rms_delta, rms_displacement
 from .model import Decoder
 
 
 BOUNDS = (-8, 7)
-METHODS = ("R0", "D-SR", "D-counter", "sign-group", "R1", "SGD", "QAT-SGD", "D-counter-rms")
+METHODS = ("R0", "D-SR", "D-counter", "sign-group", "R1", "SGD", "QAT-SGD", "D-counter-rms",
+           "RMS-continuous", "RMS-QAT", "RMS-residual")
 WEIGHT_DECAY = 0.01
 
 
@@ -35,7 +36,10 @@ class Learner:
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
-        if method == "D-counter-rms" and (minimum_code_rms is None or minimum_code_rms <= 0):
+        self.rms_continuous = method in ("RMS-continuous", "RMS-QAT")
+        self.residual = method == "RMS-residual"
+        if method in ("D-counter-rms", "RMS-continuous", "RMS-QAT", "RMS-residual") and (
+                minimum_code_rms is None or minimum_code_rms <= 0):
             raise ValueError("A positive code-space RMS floor is required")
         self.minimum_code_rms = minimum_code_rms
         self.counter_diagnostics = counter_diagnostics
@@ -46,8 +50,8 @@ class Learner:
         self.scales, self.centers = calibrated(model)
         self.codes = self.model = self.optimizer = None
         self.sgd = method in ("SGD", "QAT-SGD")
-        self.qat = method in ("R1", "QAT-SGD")
-        self.continuous = method in ("R0", "R1", "SGD", "QAT-SGD")
+        self.qat = method in ("R1", "QAT-SGD", "RMS-QAT")
+        self.continuous = self.rms_continuous or method in ("R0", "R1", "SGD", "QAT-SGD")
         if self.continuous:
             with torch.no_grad():
                 for name, p in model.named_parameters():
@@ -57,7 +61,7 @@ class Learner:
             self.model = model.to(device)
             if self.sgd:
                 self.optimizer = torch.optim.SGD(self.model.parameters(), lr=rate, momentum=0)
-            else:
+            elif not self.rms_continuous:
                 self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=rate, weight_decay=WEIGHT_DECAY,
                                                    fused=device.type == "cuda")
         else:
@@ -101,15 +105,18 @@ class Learner:
             rms = None
             if self.method == "sign-group":
                 change = update_signal(source, scale, rate, {"signal": "group"})
-            if self.method == "D-counter-rms":
+            if self.method == "D-counter-rms" or self.residual:
                 change, rms = rms_displacement(source, scale, rate, self.minimum_code_rms)
             c = None
             if mode == "counter":
                 if name not in self.codes.counters:
-                    self.codes.counters[name] = torch.zeros_like(q)
+                    self.codes.counters[name] = torch.zeros_like(q, dtype=torch.float32 if self.residual else q.dtype)
                 c = self.codes.counters[name]
             observation = {} if diagnostic and self.counter_diagnostics and c is not None else None
-            after = transition(q, change, self.codes.rng, BOUNDS, mode, c, observations=observation)
+            if self.residual:
+                after = residual_transition(q, change, BOUNDS, c, observations=observation)
+            else:
+                after = transition(q, change, self.codes.rng, BOUNDS, mode, c, observations=observation)
             if self.counter_diagnostics:
                 moved = (after != q).count_nonzero()
                 if name not in self.audit:
@@ -123,7 +130,7 @@ class Learner:
                 if observation is not None:
                     sample = change.flatten()[::stride].abs().clamp_max(1)
                     probabilities = torch.quantile(sample, sample.new_tensor([0.1, 0.5, 0.9]))
-                    counts = c.float().histc(bins=7, min=-3, max=3)
+                    counts = c.float().histc(bins=7, min=-4, max=4) if self.residual else c.float().histc(bins=7, min=-3, max=3)
                     net = (after.flatten()[::stride].float() - audit["initial"].float()).abs().mean()
                     input_rms = rms if rms is not None else torch.linalg.vector_norm(source) / (scale * math.sqrt(source.numel()))
                     scalars = (*observation.values(), moved, audit["total_moves"],
@@ -136,7 +143,9 @@ class Learner:
                 stats = (moves, ((after == -8) | (after == 7)).float().mean(), (source == 0).float().mean(),
                          change.abs().clamp_max(1).mean(), moves if c is not None else torch.zeros_like(moves),
                          (change.abs() > 1).float().mean(), change.square().mean().sqrt(),
-                         source.square().mean().sqrt())
+                         source.square().mean().sqrt(),
+                         ((change != 0) & (change.abs() < .01)).float().mean(),
+                         (after.to(torch.int16) - q).abs().float().mean() * scale)
                 names.append(name)
                 records.append(torch.stack(stats))
             self.codes.q[name] = after
@@ -145,7 +154,7 @@ class Learner:
             return {}
         keys = ("changed_fraction", "at_bounds_fraction", "zero_gradient_fraction",
                 "mean_change_probability", "counter_pulse_fraction", "probability_clip_fraction",
-                "displacement_rms", "gradient_rms")
+                "displacement_rms", "gradient_rms", "weak_signal_fraction", "real_mean_absolute_change")
         result = {name: dict(zip(keys, row, strict=True)) for name, row in
                   zip(names, torch.stack(records).cpu().tolist(), strict=True)}
         if extended:
@@ -161,8 +170,8 @@ class Learner:
     def step(self, tokens, labels, valid, microbatch, rate, diagnostic=False):
         if valid < 1:
             raise ValueError("Update has no valid prediction tokens")
-        if self.optimizer is not None:
-            self.optimizer.zero_grad(set_to_none=True)
+        if self.continuous:
+            self.model.zero_grad(set_to_none=True)
             weights = dict(self.model.named_parameters())
         else:
             weights = self.codes.decode(gradients=True)
@@ -179,6 +188,8 @@ class Learner:
             if self.optimizer is not None:
                 self.optimizer.zero_grad(set_to_none=True)
             return None, {}
+        if self.rms_continuous:
+            return loss, self.continuous_rms_step(weights, rate, diagnostic)
         if self.optimizer is not None:
             self.optimizer.param_groups[0]["lr"] = rate
             metrics = self.sgd_decay(weights, rate, diagnostic) if self.sgd else {}
@@ -191,6 +202,23 @@ class Learner:
                         p.clamp_(center + BOUNDS[0] * scale, center + BOUNDS[1] * scale)
             return loss, metrics
         return loss, self.discrete_step(weights, rate, diagnostic)
+
+    @torch.no_grad()
+    def continuous_rms_step(self, weights, rate, diagnostic):
+        records = []
+        for name, p in weights.items():
+            scale, center = self.scales[name], self.centers.get(name, 0.)
+            delta, rms = continuous_rms_delta(p.grad, scale, rate, self.minimum_code_rms)
+            p.add_(delta)
+            if self.qat:
+                p.clamp_(center + BOUNDS[0] * scale, center + BOUNDS[1] * scale)
+            if diagnostic:
+                records.append(torch.stack((rms, delta.abs().mean(), delta.square().mean().sqrt())))
+            p.grad = None
+        if not records:
+            return {}
+        return {name: {"code_gradient_rms": r, "requested_real_mean_absolute": a, "requested_real_rms": v}
+                for name, (r, a, v) in zip(weights, torch.stack(records).cpu().tolist(), strict=True)}
 
     @torch.no_grad()
     def sgd_decay(self, weights, rate, diagnostic):
@@ -212,7 +240,7 @@ class Learner:
             if self.counter_diagnostics:
                 result["audit"] = self.audit
             return result
-        return {"model": self.model.state_dict(), "optimizer": self.optimizer.state_dict()}
+        return {"model": self.model.state_dict(), "optimizer": self.optimizer.state_dict() if self.optimizer else None}
 
     def restore(self, state):
         if self.codes is not None:
@@ -222,13 +250,14 @@ class Learner:
                               for name, entry in state["audit"].items()}
         else:
             self.model.load_state_dict(state["model"])
-            self.optimizer.load_state_dict(state["optimizer"])
+            if self.optimizer is not None:
+                self.optimizer.load_state_dict(state["optimizer"])
 
     def capacity(self):
         scales = np.array([*self.scales.values(), *self.centers.values()], dtype=np.float64)
         if self.codes is not None:
             return memory({"integer_codes": self.codes.q, "counter": self.codes.counters,
                            "scales_offsets": scales, "buffers": self.codes.buffers,
-                           "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 4})
-        return memory({"weights": list(self.model.parameters()), "optimizer": self.optimizer.state_dict(),
-                       "buffers": list(self.model.buffers()), "qat_scales_offsets": scales if self.qat else None})
+                           "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 32 if self.residual else 4})
+        return memory({"weights": list(self.model.parameters()), "optimizer": self.optimizer.state_dict() if self.optimizer else None,
+                       "buffers": list(self.model.buffers()), "fixed_scales_offsets": scales if self.qat or self.rms_continuous else None})

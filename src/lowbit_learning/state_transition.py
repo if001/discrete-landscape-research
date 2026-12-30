@@ -32,3 +32,22 @@ def transition(code, displacement, rng, bounds, mode="sr", counter=None, thresho
         raise ValueError(mode)
     floor = proposed.floor()
     return (floor + (torch.rand(code.shape, generator=rng, device=code.device) < proposed - floor)).to(torch.int8)
+
+
+@torch.no_grad()
+def residual_transition(code, displacement, bounds, counter, threshold=4, *, observations=None):
+    """Accumulate clipped real-valued evidence without Bernoulli draws."""
+    low, high = bounds
+    evidence = displacement.clamp(-1, 1)
+    if observations is not None:
+        observations["evidence_count"] = evidence.count_nonzero()
+        observations["cancelled_count"] = (counter * evidence < 0).count_nonzero()
+    counter.add_(evidence)
+    pulse = ((counter.abs() >= threshold) * counter.sign()).to(code.dtype)
+    counter.sub_(threshold * pulse)
+    outward = ((code == low) & (counter < 0)) | ((code == high) & (counter > 0))
+    if observations is not None:
+        observations["threshold_count"] = pulse.count_nonzero()
+        observations["boundary_discard_count"] = outward.count_nonzero()
+    counter.masked_fill_(outward, 0)
+    return (code.to(torch.int16) + pulse).clamp(low, high).to(code.dtype)

@@ -1,0 +1,13 @@
+{
+  "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "gpu": "Tesla T4",
+  "seed": 5480,
+  "tokens": 8000000,
+  "strength": 0.05,
+  "floor": 0.0003,
+  "arms": {"C1": "RMS-continuous", "C2": "RMS-QAT", "C3": "RMS-residual"},
+  "references": {
+    "C0": ["E548", "20261229T110614Z-main-R0-5480-15786dbb", "R0", 0.0003],
+    "C4": ["E552", "20261230T071515Z-main-D-counter-rms-5480-eae318b7", "D-counter-rms", 0.05]
+  }
+}

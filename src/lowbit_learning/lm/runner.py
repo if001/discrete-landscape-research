@@ -78,8 +78,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     identity = {"dataset_sha256": packs.identity, "model": config["model"],
                 "seed": seed, "method": method, "rate": rate, "batch": batch, "microbatch": micro,
                 "warmup": train["warmup_updates"], "environment": {k: v for k, v in hardware.items() if k != "platform"}}
-    rms_floor = train.get("minimum_code_rms") if method == "D-counter-rms" else None
-    observe_counter = train.get("counter_diagnostics", False) and method in ("D-counter", "D-counter-rms")
+    rms_floor = train.get("minimum_code_rms") if method in ("D-counter-rms", "RMS-continuous", "RMS-QAT", "RMS-residual") else None
+    observe_counter = train.get("counter_diagnostics", False) and method in ("D-counter", "D-counter-rms", "RMS-residual")
     if rms_floor is not None:
         identity["minimum_code_rms"] = rms_floor
     if observe_counter:
@@ -108,7 +108,11 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     run.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     update_rule = {"bounds": [-8, 7], "counter_threshold": 4}
-    if learner.sgd:
+    if learner.rms_continuous:
+        update_rule.update(optimizer="continuous-RMS", weight_decay=0)
+    elif learner.residual:
+        update_rule.update(counter_dtype="float32", evidence="clipped-continuous", weight_decay=0)
+    elif learner.sgd:
         update_rule.update(optimizer="SGD", momentum=0, decoupled_weight_decay=WEIGHT_DECAY)
     elif learner.optimizer is not None:
         update_rule.update(optimizer="AdamW", adamw_betas=[0.9, 0.999], adamw_weight_decay=WEIGHT_DECAY)
