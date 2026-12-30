@@ -1,0 +1,1629 @@
+{
+  "rows": {
+    "5480": {
+      "candidate": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E563/20261230T133620Z-main-D-counter-rms-5480-adbcdec1",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.061515054592068,
+            "ppl": 8617.19629191447,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.674855150559949,
+            "ppl": 2153.511728134602,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.65988128964565,
+            "ppl": 2121.5055689517476,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.451846302105935,
+            "ppl": 1723.0414654898461,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.767528957613212,
+            "ppl": 869.1615033160612,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001715,
+            "nll": 6.258174026908541,
+            "ppl": 522.2644281242299,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 400.10047403297176,
+          "evaluation_seconds": 7.599791740998626,
+          "checkpoint_seconds": 2.3592396060012106,
+          "training_memory_peaks": {
+            "allocated_bytes": 52849152,
+            "reserved_bytes": 788529152,
+            "peak_allocated_bytes": 700205568,
+            "peak_reserved_bytes": 788529152
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 16947200,
+              "logical_bits": 135421952
+            },
+            "counter": {
+              "actual_bytes": 16947200,
+              "logical_bits": 67788800
+            },
+            "scales_offsets": {
+              "actual_bytes": 720,
+              "logical_bits": 5760
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            }
+          },
+          "diagnostic_state_bytes": 21560,
+          "checkpoint_bytes": 35166031,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E563/20261230T133620Z-main-D-counter-rms-5480-adbcdec1/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 67788800,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "56d8e6d264305f9ee3da4302964ea6c6868f6097",
+        "resume": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T132103Z-main-D-counter-rms-5480-594831ab/checkpoint-0001304.pt",
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          }
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 10.857192685458015,
+            "ppl": 51906.15655130589,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 6.216999746527533,
+            "ppl": 501.19725518853244,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 6.293625785360987,
+            "ppl": 541.1117315605982,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 8.175514435129505,
+            "ppl": 3552.882181305921,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 6.248199523314221,
+            "ppl": 517.0809937762178,
+            "evaluation_tokens": 200004
+          }
+        }
+      },
+      "adamw": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.065866947966077,
+            "ppl": 8654.779130297436,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.652795145968005,
+            "ppl": 2106.5254141256337,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.645110060323425,
+            "ppl": 2090.3986331234705,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.284954426985914,
+            "ppl": 1458.194677016244,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.4183319671287915,
+            "ppl": 612.9797904541957,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001715,
+            "nll": 5.764851673090088,
+            "ppl": 318.89174030169016,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 610.0150253230092,
+          "evaluation_seconds": 14.458555582999907,
+          "checkpoint_seconds": 13.955789069000048,
+          "training_memory_peaks": {
+            "allocated_bytes": 223132160,
+            "reserved_bytes": 878706688,
+            "peak_allocated_bytes": 797391360,
+            "peak_reserved_bytes": 878706688
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "weights": {
+              "actual_bytes": 67788800,
+              "logical_bits": 542310400
+            },
+            "optimizer": {
+              "actual_bytes": 135577908,
+              "logical_bits": 1084623264
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "qat_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            }
+          },
+          "diagnostic_state_bytes": null,
+          "checkpoint_bytes": 204255408,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 0,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "8d687ef388a898553c50aa0678451126069d71b9",
+        "resume": null,
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "R0",
+          "rate": 0.0003,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          }
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 10.33490019946235,
+            "ppl": 30788.613204795594,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 5.7239368014453555,
+            "ppl": 306.10763897202673,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 5.759521041769886,
+            "ppl": 317.19636871810144,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 9.202617338269341,
+            "ppl": 9923.06712292268,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 5.78255947576361,
+            "ppl": 324.58890558334133,
+            "evaluation_tokens": 200004
+          }
+        }
+      },
+      "int4": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E554/20261230T073526Z-main-D-counter-rms-5480-692c5208",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.065866947966077,
+            "ppl": 8654.779130297436,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.677120781210253,
+            "ppl": 2158.3963215645294,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.662921762071855,
+            "ppl": 2127.965764182162,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.49631341043933,
+            "ppl": 1801.3891755814852,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.790614209867722,
+            "ppl": 889.4597090191917,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001715,
+            "nll": 6.290072243423202,
+            "ppl": 539.1922807737515,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 323.91869777299326,
+          "evaluation_seconds": 2.162590721000015,
+          "checkpoint_seconds": 1.1960636419998991,
+          "training_memory_peaks": {
+            "allocated_bytes": 52246016,
+            "reserved_bytes": 786432000,
+            "peak_allocated_bytes": 698095104,
+            "peak_reserved_bytes": 786432000
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 16947200,
+              "logical_bits": 67788800
+            },
+            "counter": {
+              "actual_bytes": 16947200,
+              "logical_bits": 67788800
+            },
+            "scales_offsets": {
+              "actual_bytes": 720,
+              "logical_bits": 5760
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            }
+          },
+          "diagnostic_state_bytes": 20328,
+          "checkpoint_bytes": 34823717,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E554/20261230T073526Z-main-D-counter-rms-5480-692c5208/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 67788800,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "72c08b71c15eb9d21567e24e0fc3ce9eb0fc9e7f",
+        "resume": "/content/drive/MyDrive/discrete-landscape-research/runs/E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7/checkpoint-0001304.pt",
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 11.369802835752886,
+            "ppl": 86664.77860392164,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 6.244594262061365,
+            "ppl": 515.2201381557032,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 6.311398261205332,
+            "ppl": 550.8145932817571,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 7.257474735588292,
+            "ppl": 1418.6694944054263,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 6.281581765825621,
+            "ppl": 534.6336606094413,
+            "evaluation_tokens": 200004
+          }
+        }
+      },
+      "qat": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E564/20261230T191203Z-main-R1-5480-50247bef",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.061514898721613,
+            "ppl": 8617.194948748274,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.6518987836882815,
+            "ppl": 2104.6380502104125,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.644891992685311,
+            "ppl": 2089.942834530096,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.471738041501756,
+            "ppl": 1757.6589164975983,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.433877672905537,
+            "ppl": 622.583448335528,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001715,
+            "nll": 5.838050026895447,
+            "ppl": 343.10963336458826,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 340.94683509299966,
+          "evaluation_seconds": 3.098259049000035,
+          "checkpoint_seconds": 3.3764047959996333,
+          "training_memory_peaks": {
+            "allocated_bytes": 223263232,
+            "reserved_bytes": 966787072,
+            "peak_allocated_bytes": 851236352,
+            "peak_reserved_bytes": 966787072
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "weights": {
+              "actual_bytes": 67788800,
+              "logical_bits": 542310400
+            },
+            "optimizer": {
+              "actual_bytes": 135577908,
+              "logical_bits": 1084623264
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "qat_scales_offsets": {
+              "actual_bytes": 720,
+              "logical_bits": 5760
+            },
+            "rms_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            }
+          },
+          "diagnostic_state_bytes": 0,
+          "checkpoint_bytes": 204257136,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E564/20261230T191203Z-main-R1-5480-50247bef/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 67788800,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "c0231711bdd12f96d96a6bd97cc60016211507be",
+        "resume": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121040Z-main-R1-5480-85383514/checkpoint-0001304.pt",
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "R1",
+          "rate": 0.0003,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "matrix_grid": [
+            -128,
+            112
+          ]
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 10.405655499855543,
+            "ppl": 33045.989777043265,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 5.79715699976945,
+            "ppl": 329.36185176850273,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 5.8534597038173795,
+            "ppl": 348.437789108763,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 9.445645410491496,
+            "ppl": 12652.946734806257,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 5.8418563464668205,
+            "ppl": 344.41810693169344,
+            "evaluation_tokens": 200004
+          }
+        }
+      }
+    },
+    "5481": {
+      "adamw": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T111705Z-main-R0-5481-e5f3620e",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.100383963486411,
+            "ppl": 8958.731869105535,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000495,
+            "nll": 7.644068529069217,
+            "ppl": 2088.222551038785,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001001,
+            "nll": 7.643108698288418,
+            "ppl": 2086.219172363204,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002006,
+            "nll": 7.214677275482638,
+            "ppl": 1359.2349388548369,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8004001,
+            "nll": 6.1834842607469565,
+            "ppl": 484.6777614541895,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001890,
+            "nll": 5.662765321715061,
+            "ppl": 287.9437998589289,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 607.4208305459888,
+          "evaluation_seconds": 14.605852354000262,
+          "checkpoint_seconds": 14.93347214600044,
+          "training_memory_peaks": {
+            "allocated_bytes": 223132160,
+            "reserved_bytes": 878706688,
+            "peak_allocated_bytes": 797391360,
+            "peak_reserved_bytes": 878706688
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "weights": {
+              "actual_bytes": 67788800,
+              "logical_bits": 542310400
+            },
+            "optimizer": {
+              "actual_bytes": 135577908,
+              "logical_bits": 1084623264
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "qat_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            }
+          },
+          "diagnostic_state_bytes": null,
+          "checkpoint_bytes": 204255408,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T111705Z-main-R0-5481-e5f3620e/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 0,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "8d687ef388a898553c50aa0678451126069d71b9",
+        "resume": null,
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5481,
+          "method": "R0",
+          "rate": 0.0003,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          }
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 10.256915080004559,
+            "ppl": 28478.79573381355,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 5.621634682787766,
+            "ppl": 276.3407436759458,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 5.679079108341711,
+            "ppl": 292.6797794147423,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 8.613934695112462,
+            "ppl": 5507.877917986616,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 5.681338765802809,
+            "ppl": 293.34188324421035,
+            "evaluation_tokens": 200004
+          }
+        }
+      },
+      "int4": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E554/20261230T074054Z-main-D-counter-rms-5481-30b430c8",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.100383963486411,
+            "ppl": 8958.731869105535,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000495,
+            "nll": 7.672700606834857,
+            "ppl": 2148.8768877299253,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001001,
+            "nll": 7.651924253894891,
+            "ppl": 2104.691656459068,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002006,
+            "nll": 7.409899287812302,
+            "ppl": 1652.2599357720342,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8004001,
+            "nll": 6.745390145893188,
+            "ppl": 850.1307370006847,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001890,
+            "nll": 6.287270959081823,
+            "ppl": 537.6839634797744,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 664.3636156480188,
+          "evaluation_seconds": 12.729875371001071,
+          "checkpoint_seconds": 2.3347158299984585,
+          "training_memory_peaks": {
+            "allocated_bytes": 51852800,
+            "reserved_bytes": 788529152,
+            "peak_allocated_bytes": 693310976,
+            "peak_reserved_bytes": 788529152
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 16947200,
+              "logical_bits": 67788800
+            },
+            "counter": {
+              "actual_bytes": 16947200,
+              "logical_bits": 67788800
+            },
+            "scales_offsets": {
+              "actual_bytes": 720,
+              "logical_bits": 5760
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            }
+          },
+          "diagnostic_state_bytes": 20328,
+          "checkpoint_bytes": 34823077,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E554/20261230T074054Z-main-D-counter-rms-5481-30b430c8/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 67788800,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "72c08b71c15eb9d21567e24e0fc3ce9eb0fc9e7f",
+        "resume": null,
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5481,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 11.47426745246943,
+            "ppl": 96207.96721136483,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 6.240832652579519,
+            "ppl": 513.285721739297,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 6.3268310644483305,
+            "ppl": 559.3811394088123,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 6.853363815143856,
+            "ppl": 947.0612936775178,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 6.2802884518481505,
+            "ppl": 533.9426583610999,
+            "evaluation_tokens": 200004
+          }
+        }
+      },
+      "candidate": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E564/20261230T185828Z-main-D-counter-rms-5481-c043be4f",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.092254374270526,
+            "ppl": 8886.19630079195,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000495,
+            "nll": 7.673640929453967,
+            "ppl": 2150.8984755965807,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001001,
+            "nll": 7.654946616122554,
+            "ppl": 2111.0624195497207,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002006,
+            "nll": 7.415935419908772,
+            "ppl": 1662.2633556110673,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8004001,
+            "nll": 6.733391087233835,
+            "ppl": 839.9909241820703,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001890,
+            "nll": 6.201766813044611,
+            "ppl": 493.6204060696098,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 775.8990391479948,
+          "evaluation_seconds": 19.722390539000287,
+          "checkpoint_seconds": 3.103639482000176,
+          "training_memory_peaks": {
+            "allocated_bytes": 52455936,
+            "reserved_bytes": 788529152,
+            "peak_allocated_bytes": 700664320,
+            "peak_reserved_bytes": 788529152
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 16947200,
+              "logical_bits": 135421952
+            },
+            "counter": {
+              "actual_bytes": 16947200,
+              "logical_bits": 67788800
+            },
+            "scales_offsets": {
+              "actual_bytes": 720,
+              "logical_bits": 5760
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            }
+          },
+          "diagnostic_state_bytes": 21560,
+          "checkpoint_bytes": 35165071,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E564/20261230T185828Z-main-D-counter-rms-5481-c043be4f/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 67788800,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "c0231711bdd12f96d96a6bd97cc60016211507be",
+        "resume": null,
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5481,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          }
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 11.190694444430148,
+            "ppl": 72453.07894998374,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 6.157101748026102,
+            "ppl": 472.0579474287493,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 6.221726902418447,
+            "ppl": 503.5721014578144,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 8.024861309012133,
+            "ppl": 3055.997429066887,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 6.195679050286182,
+            "ppl": 490.6244906086172,
+            "evaluation_tokens": 200004
+          }
+        }
+      },
+      "qat": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E564/20261230T191755Z-main-R1-5481-d57f8a3a",
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.09225565045988,
+            "ppl": 8886.207641268296,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 163,
+            "tokens": 1000495,
+            "nll": 7.644316806349975,
+            "ppl": 2088.7410736214,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 326,
+            "tokens": 2001001,
+            "nll": 7.642917182208198,
+            "ppl": 2085.81966610199,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 652,
+            "tokens": 4002006,
+            "nll": 7.406146190276676,
+            "ppl": 1646.0704651875444,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 1304,
+            "tokens": 8004001,
+            "nll": 6.426929050808157,
+            "ppl": 618.2723466832513,
+            "evaluation_tokens": 200487
+          },
+          {
+            "step": 2607,
+            "tokens": 16001890,
+            "nll": 5.83468355628264,
+            "ppl": 341.9565069390511,
+            "evaluation_tokens": 200487
+          }
+        ],
+        "timing": {
+          "training_seconds": 678.0189291079928,
+          "evaluation_seconds": 18.534533994999947,
+          "checkpoint_seconds": 6.926104593000218,
+          "training_memory_peaks": {
+            "allocated_bytes": 223001088,
+            "reserved_bytes": 899678208,
+            "peak_allocated_bytes": 857331200,
+            "peak_reserved_bytes": 899678208
+          }
+        },
+        "artifacts": {
+          "capacity": {
+            "weights": {
+              "actual_bytes": 67788800,
+              "logical_bits": 542310400
+            },
+            "optimizer": {
+              "actual_bytes": 135577908,
+              "logical_bits": 1084623264
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "qat_scales_offsets": {
+              "actual_bytes": 720,
+              "logical_bits": 5760
+            },
+            "rms_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            }
+          },
+          "diagnostic_state_bytes": 0,
+          "checkpoint_bytes": 204256944,
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E564/20261230T191755Z-main-R1-5481-d57f8a3a/checkpoint-0002607.pt",
+          "test_used": false,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 67788800,
+            "gradient_bytes": 67788800
+          }
+        },
+        "commit": "c0231711bdd12f96d96a6bd97cc60016211507be",
+        "resume": null,
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5481,
+          "method": "R1",
+          "rate": 0.0003,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "matrix_grid": [
+            -128,
+            112
+          ]
+        },
+        "supplemental": {
+          "validation_rare": {
+            "nll": 10.550205063324018,
+            "ppl": 38185.267906958376,
+            "tokens": 1779
+          },
+          "validation_other": {
+            "nll": 5.792466257849733,
+            "ppl": 327.8205181489377,
+            "tokens": 198708
+          },
+          "context_full": {
+            "nll": 5.8623412659531935,
+            "ppl": 351.5462445196949,
+            "tokens": 1568
+          },
+          "context_limited": {
+            "nll": 8.887254077256943,
+            "ppl": 7239.113819429744,
+            "tokens": 1568
+          },
+          "e548_test_reused": {
+            "nll": 5.846354689117155,
+            "ppl": 345.97090748771586,
+            "evaluation_tokens": 200004
+          }
+        }
+      }
+    }
+  },
+  "judgments": {
+    "5480": {
+      "ppl_ratio": 1.6377483707484468,
+      "early_nll_gap": 0.34919699048442077,
+      "late_nll_gap": 0.4933223538184528,
+      "nll_gap_reduction": 0.06073299165421164,
+      "quality_improved_vs_int4": true,
+      "stable": true
+    },
+    "5481": {
+      "ppl_ratio": 1.7142942696159709,
+      "early_nll_gap": 0.5499068264868789,
+      "late_nll_gap": 0.5390014913295502,
+      "nll_gap_reduction": 0.13691493066058058,
+      "quality_improved_vs_int4": true,
+      "stable": true
+    }
+  },
+  "verdict": "improved-below-gate",
+  "confirmation_run_id": "20261230T192945Z-confirmation-dcde9914",
+  "auxiliary": {
+    "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+    "rare_max_train_count": 975,
+    "train_tokens_counted": 70000419,
+    "previously_referenced_test_used": true,
+    "gpu": "Tesla T4",
+    "settings": {
+      "rare_type_quantile": 0.25,
+      "restricted_context": 32,
+      "context_endings": [
+        128,
+        256,
+        384,
+        512
+      ]
+    }
+  },
+  "artificial": [
+    {
+      "task": "D3",
+      "seed": 13,
+      "long_accuracy": {
+        "candidate": 0.8021077283372365,
+        "legacy_discrete": 0.955503512880562,
+        "int4_rms": 0.8957845433255269,
+        "adamw": 0.990632318501171
+      },
+      "nll_increase": 0.13839322328567505,
+      "long_accuracy_deficit": 0.15339578454332548,
+      "pass": false,
+      "runs": {
+        "candidate": {
+          "id": "20261230T190239Z_2ee5b958",
+          "nll": 1.046565055847168,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.828125,
+            "mean_margin_shift": 8.212528314441442,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "legacy_discrete": {
+          "id": "20261230T111554Z_f5316bff",
+          "nll": 0.9081718325614929,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.984375,
+            "mean_margin_shift": 13.99037203937769,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "int4_rms": {
+          "id": "20261230T111847Z_13dc5480",
+          "nll": 0.9831223487854004,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.953125,
+            "mean_margin_shift": 11.021327905356884,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "adamw": {
+          "id": "20261230T111315Z_6efdd08e",
+          "nll": 0.8825706243515015,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.984375,
+            "mean_margin_shift": 17.896366387605667,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        }
+      }
+    },
+    {
+      "task": "D3",
+      "seed": 14,
+      "long_accuracy": {
+        "candidate": 0.7950819672131147,
+        "legacy_discrete": 0.9437939110070258,
+        "int4_rms": 0.8185011709601874,
+        "adamw": 0.9918032786885246
+      },
+      "nll_increase": 0.12372899055480957,
+      "long_accuracy_deficit": 0.14871194379391106,
+      "pass": false,
+      "runs": {
+        "candidate": {
+          "id": "20261230T190315Z_b9224616",
+          "nll": 1.0305256843566895,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.859375,
+            "mean_margin_shift": 8.340476140379906,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "legacy_discrete": {
+          "id": "20261230T111654Z_8de9341c",
+          "nll": 0.9067966938018799,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.984375,
+            "mean_margin_shift": 13.611124105751514,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "int4_rms": {
+          "id": "20261230T111945Z_fc29d6f8",
+          "nll": 1.0038856267929077,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.90625,
+            "mean_margin_shift": 10.861147947609425,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "adamw": {
+          "id": "20261230T111355Z_927b9a62",
+          "nll": 0.8707444071769714,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 19.483473375439644,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        }
+      }
+    },
+    {
+      "task": "D3",
+      "seed": 15,
+      "long_accuracy": {
+        "candidate": 0.8360655737704918,
+        "legacy_discrete": 0.9637002341920374,
+        "int4_rms": 0.8782201405152225,
+        "adamw": 0.990632318501171
+      },
+      "nll_increase": 0.1173938512802124,
+      "long_accuracy_deficit": 0.1276346604215456,
+      "pass": false,
+      "runs": {
+        "candidate": {
+          "id": "20261230T190349Z_34afe3c4",
+          "nll": 1.0378501415252686,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.828125,
+            "mean_margin_shift": 8.10349839180708,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "legacy_discrete": {
+          "id": "20261230T111740Z_fb249c44",
+          "nll": 0.9204562902450562,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.953125,
+            "mean_margin_shift": 13.545476600527763,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "int4_rms": {
+          "id": "20261230T112040Z_5fe9cca4",
+          "nll": 1.006819248199463,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.984375,
+            "mean_margin_shift": 10.4493218511343,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        },
+        "adamw": {
+          "id": "20261230T111444Z_a85e5043",
+          "nll": 0.8728146553039551,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 20.17761865258217,
+            "sha256": "dd65dbed2de13bc98392a8451f91ffd330f2e74600389c84ce891bdb9f1301eb"
+          }
+        }
+      }
+    },
+    {
+      "task": "D4",
+      "seed": 13,
+      "long_accuracy": {
+        "candidate": 0.33984375,
+        "legacy_discrete": 0.9921875,
+        "int4_rms": 0.9921875,
+        "adamw": 0.96875
+      },
+      "nll_increase": -0.03327333927154541,
+      "long_accuracy_deficit": 0.65234375,
+      "pass": false,
+      "runs": {
+        "candidate": {
+          "id": "20261230T190422Z_1160a870",
+          "nll": 1.5877084732055664,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.3125,
+            "mean_margin_shift": 1.58622569963336,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "legacy_discrete": {
+          "id": "20261230T112757Z_f67b1969",
+          "nll": 1.6209818124771118,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 12.05680388957262,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "int4_rms": {
+          "id": "20261230T113034Z_4496d606",
+          "nll": 1.467256784439087,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 11.325947672128677,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "adamw": {
+          "id": "20261230T112609Z_d5304e74",
+          "nll": 1.8790467977523804,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.984375,
+            "mean_margin_shift": 15.752248093485832,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        }
+      }
+    },
+    {
+      "task": "D4",
+      "seed": 14,
+      "long_accuracy": {
+        "candidate": 0.2578125,
+        "legacy_discrete": 0.9765625,
+        "int4_rms": 0.9921875,
+        "adamw": 0.9921875
+      },
+      "nll_increase": -0.06753206253051758,
+      "long_accuracy_deficit": 0.71875,
+      "pass": false,
+      "runs": {
+        "candidate": {
+          "id": "20261230T190457Z_fee98e3a",
+          "nll": 1.581841230392456,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.28125,
+            "mean_margin_shift": 0.7674590311944485,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "legacy_discrete": {
+          "id": "20261230T112838Z_785ba15d",
+          "nll": 1.6493732929229736,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 11.555289179086685,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "int4_rms": {
+          "id": "20261230T113139Z_d1245a3c",
+          "nll": 1.4793208837509155,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 10.909370213747025,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "adamw": {
+          "id": "20261230T112636Z_21ce7814",
+          "nll": 1.9038996696472168,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 15.431116253137589,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        }
+      }
+    },
+    {
+      "task": "D4",
+      "seed": 15,
+      "long_accuracy": {
+        "candidate": 0.3671875,
+        "legacy_discrete": 0.98828125,
+        "int4_rms": 0.9765625,
+        "adamw": 0.98828125
+      },
+      "nll_increase": -0.051244139671325684,
+      "long_accuracy_deficit": 0.62109375,
+      "pass": false,
+      "runs": {
+        "candidate": {
+          "id": "20261230T190533Z_ced14c2a",
+          "nll": 1.6027517318725586,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 0.328125,
+            "mean_margin_shift": 2.358587756752968,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "legacy_discrete": {
+          "id": "20261230T112924Z_c80073f8",
+          "nll": 1.6539958715438843,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 11.660172119736671,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "int4_rms": {
+          "id": "20261230T113249Z_8cd2cbfc",
+          "nll": 1.4938573837280273,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 10.957993738353252,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        },
+        "adamw": {
+          "id": "20261230T112712Z_298fa858",
+          "nll": 1.859720230102539,
+          "pairs": {
+            "forwards": 16,
+            "both_correct_rate": 1.0,
+            "mean_margin_shift": 14.424177527427673,
+            "sha256": "4132e328d9fd73ace44cf2f51a39e3947549ac1298585fe76817d5439d90b247"
+          }
+        }
+      }
+    }
+  ]
+}
