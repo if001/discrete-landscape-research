@@ -168,6 +168,7 @@ def run(args, custom, settings=None):
     if best_state is not None:
         torch.save(best_state, out / "validation-best.pt")
     print(out.resolve(),flush=True)
+    return out
 
 
 def parser(experiment):
