@@ -15,6 +15,7 @@ from torch.nn import functional as F
 
 from .data import BatchStream, Packs, batch_data
 from .learning import Learner, WEIGHT_DECAY
+from .scheduling import matching_schedule_checkpoint, strength_at
 
 
 def write_json(path, value):
@@ -84,6 +85,9 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         identity["minimum_code_rms"] = rms_floor
     if observe_counter:
         identity["counter_diagnostics"] = True
+    strength_schedule = train.get("strength_schedule")
+    if strength_schedule is not None:
+        identity["strength_schedule"] = strength_schedule
     learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
                       counter_diagnostics=observe_counter)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
@@ -92,7 +96,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     best = None
     if resume:
         checkpoint = torch.load(resume, map_location="cpu", weights_only=True)
-        if checkpoint["identity"] != identity:
+        if not matching_schedule_checkpoint(checkpoint["identity"], identity, checkpoint,
+                                            batch * config["model"]["context"]):
             raise ValueError("Checkpoint training identity differs from the requested run")
         learner.restore(checkpoint["learner"])
         torch.set_rng_state(checkpoint["cpu_rng"])
@@ -176,7 +181,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             x, y, valid = batch_data(stream.take(batch), eos)
             reaches_eval = not smoke and any(before < n <= before + valid for n in evaluations)
             signal_sample = (step + 1) in sampled_steps or reaches_eval
-            current_rate = rate * min(1., (step + 1) / max(1, train["warmup_updates"]))
+            current_rate = strength_at(tokens, rate, strength_schedule) * min(1., (step + 1) / max(1, train["warmup_updates"]))
             loss, diagnostic = learner.step(x, y, valid, micro, current_rate, signal_sample)
             synchronize(device)
             train_seconds += time.perf_counter() - clock

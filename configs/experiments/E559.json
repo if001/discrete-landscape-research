@@ -1,0 +1,12 @@
+{
+  "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "gpu": "Tesla T4",
+  "seed": 5480,
+  "strength": 0.05,
+  "source_e552": "20261230T071515Z-main-D-counter-rms-5480-eae318b7",
+  "constant_e554": "20261230T073526Z-main-D-counter-rms-5480-692c5208",
+  "main_tokens": 16000000,
+  "smoke_stop_tokens": 8052000,
+  "strength_schedule": {"start_tokens": 8000000, "end_tokens": 16000000, "end_strength": 0.0125},
+  "small_nll_difference": 0.02
+}
