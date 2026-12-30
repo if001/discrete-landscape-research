@@ -11,10 +11,11 @@ def encode(value, scale, center, bounds):
 
 
 class Codes:
-    def __init__(self, model, scales, centers, bounds, seed):
+    def __init__(self, model, scales, centers, bounds, seed, *, tensor_bounds=None):
         self.scales, self.centers, self.bounds = scales, centers, bounds
         self.layout = {name: tensor.shape for name, tensor in model.named_parameters()}
-        self.q = {name: encode(p, scales[name], centers.get(name, 0.), bounds)
+        self.tensor_bounds = {} if tensor_bounds is None else tensor_bounds
+        self.q = {name: encode(p, scales[name], centers.get(name, 0.), self.tensor_bounds.get(name, bounds))
                   for name, p in model.named_parameters()}
         self.buffers = {name: value.detach().clone() for name, value in model.named_buffers()}
         self.model = model.to_empty(device="meta")
@@ -34,7 +35,7 @@ class Codes:
             key = prefix+name
             if mode=="counter" and key not in self.counters:
                 self.counters[key]=torch.zeros_like(self.q[key])
-            self.q[key]=transition(self.q[key], -rate*grad.detach()/self.scales[key], self.rng, self.bounds,
+            self.q[key]=transition(self.q[key], -rate*grad.detach()/self.scales[key], self.rng, self.tensor_bounds.get(key, self.bounds),
                                    mode, self.counters.get(key), threshold)
 
     def checkpoint(self):
