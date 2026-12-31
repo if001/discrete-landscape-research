@@ -1,0 +1,4556 @@
+{
+  "selected": [],
+  "eligible": [],
+  "rows": {
+    "P15": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T072843Z-main-D-counter-rms-5480-4b1d51b0",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.674855150559949,
+          "ppl": 2153.511728134602,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.65988128964565,
+          "ppl": 2121.5055689517476,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.452941969117698,
+          "ppl": 1724.9303798050676,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.765179575818818,
+          "ppl": 867.1219079360541,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.018660228699445724,
+          "at_bounds": 3.178914482759865e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.018482349812984467,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.0158962681889534,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.0178205706179142,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.01619805209338665,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.016746237874031067,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.01714409701526165,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.016448974609375,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.0174577496945858,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.016712330281734467,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.0174085833132267,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.01750861294567585,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.018218994140625,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.0181749127805233,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.0171034075319767,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.01615227572619915,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.01836480014026165,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.015593351796269417,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.0160997174680233,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.017425537109375,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.0182172991335392,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.015785500407218933,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.0156385637819767,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.01816474087536335,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.0176662877202034,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.018163364380598068,
+          "at_bounds": 0.0
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "integer_codes": {
+          "actual_bytes": 16947200,
+          "logical_bits": 135421952
+        },
+        "counter": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "rounding_rng": {
+          "actual_bytes": 16,
+          "logical_bits": 128
+        }
+      },
+      "capacity_bytes": 34681568,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.765179575818818,
+          "ppl": 867.1219079360541,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T072843Z-main-D-counter-rms-5480-4b1d51b0/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T072843Z-main-D-counter-rms-5480-4b1d51b0/checkpoint-0001304.pt",
+        "training_seconds": 345.6141987339988,
+        "evaluation_seconds": 10.21447871099997,
+        "checkpoint_seconds": 1.4860706079998636,
+        "memory_before_training": {
+          "allocated_bytes": 17740800,
+          "reserved_bytes": 121634816,
+          "peak_allocated_bytes": 107541504,
+          "peak_reserved_bytes": 121634816
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 786432000,
+          "peak_allocated_bytes": 699353600,
+          "peak_reserved_bytes": 786432000
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699353600,
+          "peak_reserved_bytes": 788529152
+        },
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 342.9260044279987
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T072843Z-main-D-counter-rms-5480-4b1d51b0/checkpoint-0001304.pt",
+      "diagnostic_examples": {
+        "embedding.weight": {
+          "changed_fraction": 0.0005814234609715641,
+          "at_bounds_fraction": 0.0012553533306345344,
+          "zero_gradient_fraction": 0.7445068359375,
+          "mean_change_probability": 0.00828784704208374,
+          "counter_pulse_fraction": 0.0005814234609715641,
+          "probability_clip_fraction": 0.00033124288893304765,
+          "displacement_rms": 0.05000000074505806,
+          "gradient_rms": 0.0001378356828354299,
+          "weak_signal_fraction": 0.10913022607564926,
+          "real_mean_absolute_change": 8.72836790222209e-06,
+          "evidence_count": 26044.0,
+          "cancelled_count": 9363.0,
+          "threshold_count": 1829.0,
+          "boundary_discard_count": 83.0,
+          "pulse_clamp_count": 3.0,
+          "moved_count": 1829.0,
+          "cumulative_moved_count": 2043272.0,
+          "sample_mean_absolute_net_code_change": 1.0,
+          "sample_unchanged_fraction": 0.9375,
+          "code_gradient_rms": 0.14684130251407623,
+          "code_distance": 29251.0,
+          "squared_code_distance": 467883.0,
+          "cumulative_code_distance": 32640092.0,
+          "cumulative_squared_code_distance": 521928304.0,
+          "residue_switch_count": 3.0,
+          "zero_count": 51952.0,
+          "sample_p10": 0.0,
+          "sample_p50": 0.0,
+          "sample_p90": 0.002888566581532359,
+          "elements": 3145728,
+          "counter_histogram": [
+            141034.0,
+            288534.0,
+            525287.0,
+            1234319.0,
+            528567.0,
+            287449.0,
+            140538.0
+          ],
+          "real_change_rms": 0.0003620107773058092
+        },
+        "output.weight": {
+          "changed_fraction": 0.0009937286376953125,
+          "at_bounds_fraction": 0.0005842844839207828,
+          "zero_gradient_fraction": 0.0,
+          "mean_change_probability": 0.015805359929800034,
+          "counter_pulse_fraction": 0.0009937286376953125,
+          "probability_clip_fraction": 0.00027815502835437655,
+          "displacement_rms": 0.05000000447034836,
+          "gradient_rms": 0.0002418162621324882,
+          "weak_signal_fraction": 0.6936925649642944,
+          "real_mean_absolute_change": 1.4568939150194637e-05,
+          "evidence_count": 50017.0,
+          "cancelled_count": 18471.0,
+          "threshold_count": 3126.0,
+          "boundary_discard_count": 51.0,
+          "pulse_clamp_count": 10.0,
+          "moved_count": 3126.0,
+          "cumulative_moved_count": 3075751.0,
+          "sample_mean_absolute_net_code_change": 9.625,
+          "sample_unchanged_fraction": 0.4375,
+          "code_gradient_rms": 0.26363450288772583,
+          "code_distance": 49965.0,
+          "squared_code_distance": 798979.0,
+          "cumulative_code_distance": 49184065.0,
+          "cumulative_squared_code_distance": 786767207.0,
+          "residue_switch_count": 10.0,
+          "zero_count": 49136.0,
+          "sample_p10": 0.0016359008150175214,
+          "sample_p50": 0.007925913669168949,
+          "sample_p90": 0.04373534768819809,
+          "elements": 3145728,
+          "counter_histogram": [
+            185861.0,
+            367661.0,
+            585755.0,
+            864679.0,
+            588575.0,
+            367298.0,
+            185899.0
+          ],
+          "real_change_rms": 0.0004622642360677513
+        }
+      },
+      "matrix_diagnostic_summary": {
+        "probability_clip_fraction": 0.00011550549008995594,
+        "at_bounds_fraction": 0.0009963161465684819,
+        "sign_overlap": 0,
+        "sign_agreement_on_overlap": null,
+        "matrix_pulse_fraction": 0.001366134761839874
+      },
+      "cumulative_real_l1": 339939.94680245727
+    },
+    "A": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T073442Z-main-D-counter-rms-5480-1fd85d22",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.681981538040808,
+          "ppl": 2168.9133007598384,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.6771979273437925,
+          "ppl": 2158.5628399184243,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.515664888223737,
+          "ppl": 1836.588196291121,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.928247115734125,
+          "ppl": 1020.7032359555227,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.018660228699445724,
+          "at_bounds": 3.178914482759865e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.018482349812984467,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.0158962681889534,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.0178205706179142,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.01619805209338665,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.016746237874031067,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.01714409701526165,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.016448974609375,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.0174577496945858,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.016712330281734467,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.0174085833132267,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.01750861294567585,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.018218994140625,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.0181749127805233,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.0171034075319767,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.01615227572619915,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.01836480014026165,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.015593351796269417,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.0160997174680233,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.017425537109375,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.0182172991335392,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.015785500407218933,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.0156385637819767,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.01816474087536335,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.0176662877202034,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.018163364380598068,
+          "at_bounds": 0.0
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "integer_codes": {
+          "actual_bytes": 16947200,
+          "logical_bits": 135421952
+        },
+        "counter": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "rounding_rng": {
+          "actual_bytes": 16,
+          "logical_bits": 128
+        },
+        "matrix_history": {
+          "actual_bytes": 0,
+          "logical_bits": 0
+        }
+      },
+      "capacity_bytes": 34681568,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.928247115734125,
+          "ppl": 1020.7032359555227,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T073442Z-main-D-counter-rms-5480-1fd85d22/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T073442Z-main-D-counter-rms-5480-1fd85d22/checkpoint-0001304.pt",
+        "training_seconds": 362.3955243059995,
+        "evaluation_seconds": 10.303018799000029,
+        "checkpoint_seconds": 1.5389758579997306,
+        "memory_before_training": {
+          "allocated_bytes": 34780160,
+          "reserved_bytes": 142606336,
+          "peak_allocated_bytes": 125170688,
+          "peak_reserved_bytes": 788529152
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 786432000,
+          "peak_allocated_bytes": 699091456,
+          "peak_reserved_bytes": 786432000
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699091456,
+          "peak_reserved_bytes": 788529152
+        },
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 359.83278933499923
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T073442Z-main-D-counter-rms-5480-1fd85d22/checkpoint-0001304.pt",
+      "nll_gain": -0.16306753991530698,
+      "stable": true,
+      "diagnostic_examples": {
+        "embedding.weight": {
+          "changed_fraction": 0.0015551249962300062,
+          "at_bounds_fraction": 0.002391815185546875,
+          "zero_gradient_fraction": 0.7445068359375,
+          "mean_change_probability": 0.019923122599720955,
+          "counter_pulse_fraction": 0.0015551249962300062,
+          "probability_clip_fraction": 2.956390380859375e-05,
+          "displacement_rms": 0.04999999701976776,
+          "gradient_rms": 7.19040835974738e-05,
+          "weak_signal_fraction": 0.021475475281476974,
+          "real_mean_absolute_change": 2.329454400751274e-05,
+          "evidence_count": 62783.0,
+          "cancelled_count": 21602.0,
+          "threshold_count": 4892.0,
+          "boundary_discard_count": 156.0,
+          "pulse_clamp_count": 26.0,
+          "moved_count": 4892.0,
+          "cumulative_moved_count": 3888137.0,
+          "sample_mean_absolute_net_code_change": 5.75,
+          "sample_unchanged_fraction": 0.71875,
+          "code_gradient_rms": 0.03957917168736458,
+          "code_distance": 78066.0,
+          "squared_code_distance": 1247898.0,
+          "cumulative_code_distance": 62137716.0,
+          "cumulative_squared_code_distance": 993754250.0,
+          "residue_switch_count": 26.0,
+          "zero_count": 45587.0,
+          "sample_p10": 0.0,
+          "sample_p50": 0.0,
+          "sample_p90": 0.037207819521427155,
+          "elements": 3145728,
+          "counter_histogram": [
+            177898.0,
+            336776.0,
+            543396.0,
+            1017060.0,
+            549274.0,
+            340817.0,
+            180507.0
+          ],
+          "real_change_rms": 0.0005912108713163604,
+          "raw_code_gradient_rms": 0.07660199701786041,
+          "sign_agreement": 1.0,
+          "sign_samples_with_both_nonzero": 41.0,
+          "gain_p10": 2.43743634223938,
+          "gain_p50": 4.0,
+          "gain_p90": 4.0,
+          "positive_update_fraction": 0.0007766088237985969,
+          "negative_update_fraction": 0.0007785161724314094
+        },
+        "output.weight": {
+          "changed_fraction": 0.0026826858520507812,
+          "at_bounds_fraction": 0.03421243280172348,
+          "zero_gradient_fraction": 0.0,
+          "mean_change_probability": 0.03232507407665253,
+          "counter_pulse_fraction": 0.0026826858520507812,
+          "probability_clip_fraction": 8.58306884765625e-06,
+          "displacement_rms": 0.05000000074505806,
+          "gradient_rms": 0.00025233879568986595,
+          "weak_signal_fraction": 0.31406912207603455,
+          "real_mean_absolute_change": 3.910447412636131e-05,
+          "evidence_count": 101755.0,
+          "cancelled_count": 32208.0,
+          "threshold_count": 8439.0,
+          "boundary_discard_count": 4160.0,
+          "pulse_clamp_count": 124.0,
+          "moved_count": 8439.0,
+          "cumulative_moved_count": 12026816.0,
+          "sample_mean_absolute_net_code_change": 51.484375,
+          "sample_unchanged_fraction": 0.0078125,
+          "code_gradient_rms": 0.1793508529663086,
+          "code_distance": 134111.0,
+          "squared_code_distance": 2140341.0,
+          "cumulative_code_distance": 191529700.0,
+          "cumulative_squared_code_distance": 3059058438.0,
+          "residue_switch_count": 124.0,
+          "zero_count": 26374.0,
+          "sample_p10": 0.0007782268803566694,
+          "sample_p50": 0.005179637111723423,
+          "sample_p90": 0.08531961590051651,
+          "elements": 3145728,
+          "counter_histogram": [
+            240770.0,
+            395314.0,
+            548623.0,
+            839693.0,
+            526246.0,
+            372346.0,
+            222736.0
+          ],
+          "real_change_rms": 0.0007565960991338262,
+          "raw_code_gradient_rms": 0.2751064896583557,
+          "sign_agreement": 1.0,
+          "sign_samples_with_both_nonzero": 128.0,
+          "gain_p10": 1.5962796211242676,
+          "gain_p50": 4.0,
+          "gain_p90": 4.0,
+          "positive_update_fraction": 0.0013055801391601562,
+          "negative_update_fraction": 0.001377105712890625
+        }
+      },
+      "matrix_diagnostic_summary": {
+        "probability_clip_fraction": 7.097111191860465e-06,
+        "at_bounds_fraction": 0.007958582676216137,
+        "sign_overlap": 3188,
+        "sign_agreement_on_overlap": 1.0,
+        "matrix_pulse_fraction": 0.002281543820403343
+      },
+      "cumulative_real_l1": 620449.3405519949
+    },
+    "B": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074058Z-main-D-counter-rms-5480-a1518b24",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.6553329069497025,
+          "ppl": 2111.878061125218,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.643768507668203,
+          "ppl": 2087.596133557418,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.645303836525248,
+          "ppl": 2090.803741879844,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.556153636987685,
+          "ppl": 1912.4752739962141,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.018660228699445724,
+          "at_bounds": 3.178914482759865e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.018482349812984467,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.0158962681889534,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.0178205706179142,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.01619805209338665,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.016746237874031067,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.01714409701526165,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.016448974609375,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.0174577496945858,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.016712330281734467,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.0174085833132267,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.01750861294567585,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.018218994140625,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.0181749127805233,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.0171034075319767,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.01615227572619915,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.01836480014026165,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.015593351796269417,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.0160997174680233,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.017425537109375,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.0182172991335392,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.015785500407218933,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.0156385637819767,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.01816474087536335,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.0176662877202034,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.018163364380598068,
+          "at_bounds": 0.0
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "integer_codes": {
+          "actual_bytes": 16947200,
+          "logical_bits": 135421952
+        },
+        "counter": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "rounding_rng": {
+          "actual_bytes": 16,
+          "logical_bits": 128
+        },
+        "matrix_history": {
+          "actual_bytes": 216064,
+          "logical_bits": 1728512
+        }
+      },
+      "capacity_bytes": 34897632,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.556153636987685,
+          "ppl": 1912.4752739962141,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074058Z-main-D-counter-rms-5480-a1518b24/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074058Z-main-D-counter-rms-5480-a1518b24/checkpoint-0001304.pt",
+        "training_seconds": 359.6105508040057,
+        "evaluation_seconds": 10.200762643999724,
+        "checkpoint_seconds": 1.4848702259994297,
+        "memory_before_training": {
+          "allocated_bytes": 34780160,
+          "reserved_bytes": 142606336,
+          "peak_allocated_bytes": 125170688,
+          "peak_reserved_bytes": 788529152
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 52147712,
+          "reserved_bytes": 786432000,
+          "peak_allocated_bytes": 699307520,
+          "peak_reserved_bytes": 786432000
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 52147712,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699307520,
+          "peak_reserved_bytes": 788529152
+        },
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 357.0784415920057
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074058Z-main-D-counter-rms-5480-a1518b24/checkpoint-0001304.pt",
+      "nll_gain": -0.7909740611688667,
+      "stable": true,
+      "diagnostic_examples": {
+        "embedding.weight": {
+          "changed_fraction": 0.0013402303447946906,
+          "at_bounds_fraction": 3.814697265625e-05,
+          "zero_gradient_fraction": 0.7445068359375,
+          "mean_change_probability": 0.015426399186253548,
+          "counter_pulse_fraction": 0.0013402303447946906,
+          "probability_clip_fraction": 8.551280188839883e-05,
+          "displacement_rms": 0.05000000447034836,
+          "gradient_rms": 2.5531184292049147e-05,
+          "weak_signal_fraction": 0.05566851422190666,
+          "real_mean_absolute_change": 2.0122897694818676e-05,
+          "evidence_count": 48156.0,
+          "cancelled_count": 14198.0,
+          "threshold_count": 4216.0,
+          "boundary_discard_count": 6.0,
+          "pulse_clamp_count": 2.0,
+          "moved_count": 4216.0,
+          "cumulative_moved_count": 463547.0,
+          "sample_mean_absolute_net_code_change": 1.875,
+          "sample_unchanged_fraction": 0.890625,
+          "code_gradient_rms": 0.024986539036035538,
+          "code_distance": 67437.0,
+          "squared_code_distance": 1078881.0,
+          "cumulative_code_distance": 7415868.0,
+          "cumulative_squared_code_distance": 118648144.0,
+          "residue_switch_count": 2.0,
+          "zero_count": 56474.0,
+          "sample_p10": 0.0,
+          "sample_p50": 0.0,
+          "sample_p90": 0.018731873482465744,
+          "elements": 3145728,
+          "counter_histogram": [
+            137471.0,
+            282380.0,
+            527824.0,
+            1246100.0,
+            529960.0,
+            283333.0,
+            138660.0
+          ],
+          "real_change_rms": 0.0005497175971045007,
+          "raw_code_gradient_rms": 0.027199283242225647,
+          "sign_agreement": 1.0,
+          "sign_samples_with_both_nonzero": 41.0,
+          "gain_p10": 2.4769577980041504,
+          "gain_p50": 4.0,
+          "gain_p90": 4.0,
+          "positive_update_fraction": 0.0006872813100926578,
+          "negative_update_fraction": 0.0006529490347020328
+        },
+        "output.weight": {
+          "changed_fraction": 0.0014368693809956312,
+          "at_bounds_fraction": 0.0006395975942723453,
+          "zero_gradient_fraction": 0.0,
+          "mean_change_probability": 0.020495878532528877,
+          "counter_pulse_fraction": 0.0014368693809956312,
+          "probability_clip_fraction": 0.00011348724365234375,
+          "displacement_rms": 0.05000000447034836,
+          "gradient_rms": 0.0002644409833010286,
+          "weak_signal_fraction": 0.5877892374992371,
+          "real_mean_absolute_change": 2.1072404706501402e-05,
+          "evidence_count": 64965.0,
+          "cancelled_count": 23543.0,
+          "threshold_count": 4520.0,
+          "boundary_discard_count": 24.0,
+          "pulse_clamp_count": 6.0,
+          "moved_count": 4520.0,
+          "cumulative_moved_count": 5575202.0,
+          "sample_mean_absolute_net_code_change": 12.0,
+          "sample_unchanged_fraction": 0.375,
+          "code_gradient_rms": 0.17278994619846344,
+          "code_distance": 72269.0,
+          "squared_code_distance": 1156011.0,
+          "cumulative_code_distance": 89184987.0,
+          "cumulative_squared_code_distance": 1426835591.0,
+          "residue_switch_count": 6.0,
+          "zero_count": 43230.0,
+          "sample_p10": 0.0003569060063455254,
+          "sample_p50": 0.0068897465243935585,
+          "sample_p90": 0.03170076757669449,
+          "elements": 3145728,
+          "counter_histogram": [
+            193765.0,
+            386369.0,
+            587272.0,
+            805682.0,
+            589583.0,
+            386629.0,
+            196428.0
+          ],
+          "real_change_rms": 0.0005560368773513444,
+          "raw_code_gradient_rms": 0.28830060362815857,
+          "sign_agreement": 1.0,
+          "sign_samples_with_both_nonzero": 128.0,
+          "gain_p10": 3.789606809616089,
+          "gain_p50": 4.0,
+          "gain_p90": 4.0,
+          "positive_update_fraction": 0.0007098516216501594,
+          "negative_update_fraction": 0.0007270177593454719
+        }
+      },
+      "matrix_diagnostic_summary": {
+        "probability_clip_fraction": 3.702326428664978e-05,
+        "at_bounds_fraction": 0.000716098532118553,
+        "sign_overlap": 2510,
+        "sign_agreement_on_overlap": 1.0,
+        "matrix_pulse_fraction": 0.0014686288759689923
+      },
+      "cumulative_real_l1": 286030.3488381772
+    },
+    "C": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074711Z-main-D-counter-rms-5480-08995915",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.654287152580342,
+          "ppl": 2109.6707097900558,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.644457820402632,
+          "ppl": 2089.0356362333882,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.64600105481434,
+          "ppl": 2092.261996789507,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.502496942406179,
+          "ppl": 1812.5626332473557,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.018660228699445724,
+          "at_bounds": 3.178914482759865e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.018482349812984467,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.0158962681889534,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.0178205706179142,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.01619805209338665,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.016746237874031067,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.01714409701526165,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.016448974609375,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.0174577496945858,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.016712330281734467,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.0174085833132267,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.01750861294567585,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.018218994140625,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.0181749127805233,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.0171034075319767,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.01615227572619915,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.01836480014026165,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.015593351796269417,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.0160997174680233,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.017425537109375,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.0182172991335392,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.015785500407218933,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.0156385637819767,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.01816474087536335,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.0176662877202034,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.018163364380598068,
+          "at_bounds": 0.0
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "integer_codes": {
+          "actual_bytes": 16947200,
+          "logical_bits": 135421952
+        },
+        "counter": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "rounding_rng": {
+          "actual_bytes": 16,
+          "logical_bits": 128
+        },
+        "matrix_history": {
+          "actual_bytes": 17172480,
+          "logical_bits": 137379840
+        }
+      },
+      "capacity_bytes": 51854048,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.502496942406179,
+          "ppl": 1812.5626332473557,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074711Z-main-D-counter-rms-5480-08995915/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074711Z-main-D-counter-rms-5480-08995915/checkpoint-0001304.pt",
+        "training_seconds": 366.10148344900176,
+        "evaluation_seconds": 10.230586454000104,
+        "checkpoint_seconds": 1.8075636540004325,
+        "memory_before_training": {
+          "allocated_bytes": 34780160,
+          "reserved_bytes": 142606336,
+          "peak_allocated_bytes": 125170688,
+          "peak_reserved_bytes": 788529152
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 69107200,
+          "reserved_bytes": 799014912,
+          "peak_allocated_bytes": 717905408,
+          "peak_reserved_bytes": 799014912
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 70090240,
+          "reserved_bytes": 799014912,
+          "peak_allocated_bytes": 719216128,
+          "peak_reserved_bytes": 799014912
+        },
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 363.44365502700157
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T074711Z-main-D-counter-rms-5480-08995915/checkpoint-0001304.pt",
+      "nll_gain": -0.7373173665873605,
+      "stable": true,
+      "diagnostic_examples": {
+        "embedding.weight": {
+          "changed_fraction": 0.0014495849609375,
+          "at_bounds_fraction": 5.340576171875e-05,
+          "zero_gradient_fraction": 0.7445068359375,
+          "mean_change_probability": 0.015133405104279518,
+          "counter_pulse_fraction": 0.0014495849609375,
+          "probability_clip_fraction": 4.132588856009534e-06,
+          "displacement_rms": 0.04999999329447746,
+          "gradient_rms": 3.305348218418658e-05,
+          "weak_signal_fraction": 0.062167804688215256,
+          "real_mean_absolute_change": 2.1764373741461895e-05,
+          "evidence_count": 47655.0,
+          "cancelled_count": 13640.0,
+          "threshold_count": 4560.0,
+          "boundary_discard_count": 5.0,
+          "pulse_clamp_count": 2.0,
+          "moved_count": 4560.0,
+          "cumulative_moved_count": 547342.0,
+          "sample_mean_absolute_net_code_change": 1.625,
+          "sample_unchanged_fraction": 0.8984375,
+          "code_gradient_rms": 0.028354736045002937,
+          "code_distance": 72938.0,
+          "squared_code_distance": 1166900.0,
+          "cumulative_code_distance": 8756140.0,
+          "cumulative_squared_code_distance": 140090164.0,
+          "residue_switch_count": 2.0,
+          "zero_count": 56129.0,
+          "sample_p10": 0.0,
+          "sample_p50": 0.0,
+          "sample_p90": 0.014806370250880718,
+          "elements": 3145728,
+          "counter_histogram": [
+            147058.0,
+            292010.0,
+            532826.0,
+            1202848.0,
+            532944.0,
+            291467.0,
+            146575.0
+          ],
+          "real_change_rms": 0.0005717019676521482,
+          "raw_code_gradient_rms": 0.035213056951761246,
+          "history_zero_fraction": 0.046875,
+          "history_endpoint_fraction": 0.0,
+          "quantization_sample_rmse": 3.32994204654824e-05,
+          "sign_agreement": 1.0,
+          "sign_samples_with_both_nonzero": 41.0,
+          "gain_p10": 4.0,
+          "gain_p50": 4.0,
+          "gain_p90": 4.0,
+          "positive_update_fraction": 0.0007162094116210938,
+          "negative_update_fraction": 0.0007333755493164062
+        },
+        "output.weight": {
+          "changed_fraction": 0.0015172958374023438,
+          "at_bounds_fraction": 0.0005976359243504703,
+          "zero_gradient_fraction": 0.0,
+          "mean_change_probability": 0.022184615954756737,
+          "counter_pulse_fraction": 0.0015172958374023438,
+          "probability_clip_fraction": 3.751119220396504e-05,
+          "displacement_rms": 0.05000000447034836,
+          "gradient_rms": 0.00025866919895634055,
+          "weak_signal_fraction": 0.555461585521698,
+          "real_mean_absolute_change": 2.2260896002990194e-05,
+          "evidence_count": 70185.0,
+          "cancelled_count": 25475.0,
+          "threshold_count": 4773.0,
+          "boundary_discard_count": 19.0,
+          "pulse_clamp_count": 5.0,
+          "moved_count": 4773.0,
+          "cumulative_moved_count": 5955883.0,
+          "sample_mean_absolute_net_code_change": 18.875,
+          "sample_unchanged_fraction": 0.109375,
+          "code_gradient_rms": 0.20055407285690308,
+          "code_distance": 76345.0,
+          "squared_code_distance": 1221309.0,
+          "cumulative_code_distance": 95277536.0,
+          "cumulative_squared_code_distance": 1524325738.0,
+          "residue_switch_count": 5.0,
+          "zero_count": 42310.0,
+          "sample_p10": 0.0009306309511885047,
+          "sample_p50": 0.012385789304971695,
+          "sample_p90": 0.050924334675073624,
+          "elements": 3145728,
+          "counter_histogram": [
+            198582.0,
+            386135.0,
+            584251.0,
+            797964.0,
+            587452.0,
+            390972.0,
+            200372.0
+          ],
+          "real_change_rms": 0.0005715252090106623,
+          "raw_code_gradient_rms": 0.2820080816745758,
+          "history_zero_fraction": 0.0,
+          "history_endpoint_fraction": 0.0,
+          "quantization_sample_rmse": 0.00017300307808909565,
+          "sign_agreement": 1.0,
+          "sign_samples_with_both_nonzero": 128.0,
+          "gain_p10": 2.298135280609131,
+          "gain_p50": 4.0,
+          "gain_p90": 4.0,
+          "positive_update_fraction": 0.0007603963604196906,
+          "negative_update_fraction": 0.0007568995351903141
+        }
+      },
+      "matrix_diagnostic_summary": {
+        "probability_clip_fraction": 7.747680197204572e-06,
+        "at_bounds_fraction": 0.000684634664689521,
+        "history_zero_fraction": 0.00872093023255814,
+        "history_endpoint_fraction": 0.0,
+        "sign_overlap": 2591,
+        "sign_agreement_on_overlap": 1.0,
+        "matrix_pulse_fraction": 0.001611931379451308
+      },
+      "cumulative_real_l1": 311344.6250633808
+    },
+    "D": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T075330Z-main-D-counter-rms-5480-348a1051",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.709704681600304,
+          "ppl": 2229.8836352720386,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.696595109268307,
+          "ppl": 2200.8415947602607,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.685506319455875,
+          "ppl": 2176.571735277994,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.681476780796573,
+          "ppl": 2167.8188023104112,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.018660228699445724,
+          "at_bounds": 3.178914482759865e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.018482349812984467,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.0158962681889534,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.0178205706179142,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.01619805209338665,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.016746237874031067,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.01714409701526165,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.016448974609375,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.0174577496945858,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.016712330281734467,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.0174085833132267,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.01750861294567585,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.018218994140625,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.0181749127805233,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.0171034075319767,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.01615227572619915,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.01836480014026165,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.015593351796269417,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.0160997174680233,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.017425537109375,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.0182172991335392,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.015785500407218933,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.0156385637819767,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.01816474087536335,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.0176662877202034,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.018163364380598068,
+          "at_bounds": 0.0
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "integer_codes": {
+          "actual_bytes": 16947200,
+          "logical_bits": 135421952
+        },
+        "counter": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "rounding_rng": {
+          "actual_bytes": 16,
+          "logical_bits": 128
+        },
+        "matrix_history": {
+          "actual_bytes": 17172480,
+          "logical_bits": 137379840
+        }
+      },
+      "capacity_bytes": 51854048,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.681476780796573,
+          "ppl": 2167.8188023104112,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T075330Z-main-D-counter-rms-5480-348a1051/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T075330Z-main-D-counter-rms-5480-348a1051/checkpoint-0001304.pt",
+        "training_seconds": 357.4996874559897,
+        "evaluation_seconds": 10.106440728000052,
+        "checkpoint_seconds": 1.8134774840004866,
+        "memory_before_training": {
+          "allocated_bytes": 34780160,
+          "reserved_bytes": 142606336,
+          "peak_allocated_bytes": 125170688,
+          "peak_reserved_bytes": 799014912
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 69107200,
+          "reserved_bytes": 799014912,
+          "peak_allocated_bytes": 718233088,
+          "peak_reserved_bytes": 799014912
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 70090240,
+          "reserved_bytes": 799014912,
+          "peak_allocated_bytes": 718953984,
+          "peak_reserved_bytes": 799014912
+        },
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 354.9749062299893
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E567/20261231T075330Z-main-D-counter-rms-5480-348a1051/checkpoint-0001304.pt",
+      "nll_gain": -0.9162972049777549,
+      "stable": true,
+      "diagnostic_examples": {
+        "embedding.weight": {
+          "changed_fraction": 4.132588856009534e-06,
+          "at_bounds_fraction": 0.00014495849609375,
+          "zero_gradient_fraction": 0.7445068359375,
+          "mean_change_probability": 7.528586138505489e-05,
+          "counter_pulse_fraction": 4.132588856009534e-06,
+          "probability_clip_fraction": 0.0,
+          "displacement_rms": 0.0003173649020027369,
+          "gradient_rms": 4.67652903068938e-08,
+          "weak_signal_fraction": 0.9420115351676941,
+          "real_mean_absolute_change": 6.0574294025173e-08,
+          "evidence_count": 244.0,
+          "cancelled_count": 36.0,
+          "threshold_count": 13.0,
+          "boundary_discard_count": 11.0,
+          "pulse_clamp_count": 1.0,
+          "moved_count": 13.0,
+          "cumulative_moved_count": 28975.0,
+          "sample_mean_absolute_net_code_change": 0.125,
+          "sample_unchanged_fraction": 0.9921875,
+          "code_gradient_rms": 3.0467026590486057e-05,
+          "code_distance": 203.0,
+          "squared_code_distance": 3193.0,
+          "cumulative_code_distance": 460281.0,
+          "cumulative_squared_code_distance": 7344683.0,
+          "residue_switch_count": 1.0,
+          "zero_count": 58633.0,
+          "sample_p10": 1.842022312459335e-09,
+          "sample_p50": 3.271798777859658e-05,
+          "sample_p90": 0.0001671240315772593,
+          "elements": 3145728,
+          "counter_histogram": [
+            9204.0,
+            37383.0,
+            227387.0,
+            2597805.0,
+            227207.0,
+            37455.0,
+            9287.0
+          ],
+          "real_change_rms": 2.9905586651666623e-05,
+          "raw_code_gradient_rms": 4.9820737331174314e-05,
+          "history_zero_fraction": 0.0546875,
+          "history_endpoint_fraction": 0.0,
+          "quantization_sample_rmse": 8.690686570389516e-08,
+          "sign_agreement": 0.7804877758026123,
+          "sign_samples_with_both_nonzero": 41.0,
+          "positive_update_fraction": 1.9073486328125e-06,
+          "negative_update_fraction": 2.2252402231970336e-06
+        },
+        "output.weight": {
+          "changed_fraction": 0.0004908244009129703,
+          "at_bounds_fraction": 0.0007546743145212531,
+          "zero_gradient_fraction": 0.0,
+          "mean_change_probability": 0.005647954996675253,
+          "counter_pulse_fraction": 0.0004908244009129703,
+          "probability_clip_fraction": 0.00020949046302121133,
+          "displacement_rms": 0.05000000074505806,
+          "gradient_rms": 0.00021696490875910968,
+          "weak_signal_fraction": 0.720515251159668,
+          "real_mean_absolute_change": 7.195682428573491e-06,
+          "evidence_count": 17726.0,
+          "cancelled_count": 5334.0,
+          "threshold_count": 1544.0,
+          "boundary_discard_count": 61.0,
+          "pulse_clamp_count": 4.0,
+          "moved_count": 1544.0,
+          "cumulative_moved_count": 1737501.0,
+          "sample_mean_absolute_net_code_change": 2.625,
+          "sample_unchanged_fraction": 0.84375,
+          "code_gradient_rms": 0.07131891697645187,
+          "code_distance": 24678.0,
+          "squared_code_distance": 394684.0,
+          "cumulative_code_distance": 27759184.0,
+          "cumulative_squared_code_distance": 443895442.0,
+          "residue_switch_count": 4.0,
+          "zero_count": 54142.0,
+          "sample_p10": 0.0003719487867783755,
+          "sample_p50": 0.0014552446082234383,
+          "sample_p90": 0.007615773007273674,
+          "elements": 3145728,
+          "counter_histogram": [
+            138030.0,
+            323705.0,
+            618347.0,
+            1013181.0,
+            607156.0,
+            311860.0,
+            133449.0
+          ],
+          "real_change_rms": 0.00032489825059161273,
+          "raw_code_gradient_rms": 0.23654091358184814,
+          "history_zero_fraction": 0.046875,
+          "history_endpoint_fraction": 0.0,
+          "quantization_sample_rmse": 0.0006322289118543267,
+          "sign_agreement": 0.6393442749977112,
+          "sign_samples_with_both_nonzero": 122.0,
+          "positive_update_fraction": 0.00024127960205078125,
+          "negative_update_fraction": 0.00024954479886218905
+        }
+      },
+      "matrix_diagnostic_summary": {
+        "probability_clip_fraction": 3.897496986441141e-05,
+        "at_bounds_fraction": 0.00146927946336164,
+        "history_zero_fraction": 0.26594295058139533,
+        "history_endpoint_fraction": 0.0,
+        "sign_overlap": 2287,
+        "sign_agreement_on_overlap": 0.5824223881759235,
+        "matrix_pulse_fraction": 0.00036981863568919573
+      },
+      "cumulative_real_l1": 167493.98754955322
+    },
+    "FP32 AdamW": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.065866947966077,
+          "ppl": 8654.779130297436,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.652795145968005,
+          "ppl": 2106.5254141256337,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.645110060323425,
+          "ppl": 2090.3986331234705,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.284954426985914,
+          "ppl": 1458.194677016244,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.4183319671287915,
+          "ppl": 612.9797904541957,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.29283714294433594,
+          "at_bounds": 9.5367431640625e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.2852851152420044,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.2502780556678772,
+          "at_bounds": 1.3563368156610522e-05
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.2792138159275055,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.2557474672794342,
+          "at_bounds": 1.0172526344831567e-05
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.26317906379699707,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.2624376118183136,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.2586093544960022,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.2712436318397522,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.26629412174224854,
+          "at_bounds": 4.521122718870174e-06
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.2824774980545044,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.2762925922870636,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.2869601845741272,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.28303584456443787,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.2604098916053772,
+          "at_bounds": 1.3563368156610522e-05
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.2566138505935669,
+          "at_bounds": 1.0172526344831567e-05
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.2895033061504364,
+          "at_bounds": 3.3908420391526306e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.2459242045879364,
+          "at_bounds": 1.8084490875480697e-05
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.2597249448299408,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.2742665708065033,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.2850341796875,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.2508929371833801,
+          "at_bounds": 1.3563368156610522e-05
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.2464735209941864,
+          "at_bounds": 2.0345052689663135e-05
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.2828029990196228,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.2766384482383728,
+          "at_bounds": 5.086263172415784e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.2860301434993744,
+          "at_bounds": 1.9073486328125e-06
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "weights": {
+          "actual_bytes": 67788800,
+          "logical_bits": 542310400
+        },
+        "optimizer": {
+          "actual_bytes": 135577908,
+          "logical_bits": 1084623264
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "qat_scales_offsets": {
+          "actual_bytes": 0,
+          "logical_bits": 0
+        }
+      },
+      "capacity_bytes": 204153140,
+      "progress": {
+        "step": 2607,
+        "tokens": 16001715,
+        "best_trained_checkpoint": {
+          "step": 2607,
+          "tokens": 16001715,
+          "nll": 5.764851673090088,
+          "ppl": 318.89174030169016,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb/checkpoint-0002607.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb/checkpoint-0002607.pt",
+        "training_seconds": 610.0150253230092,
+        "evaluation_seconds": 14.458555582999907,
+        "checkpoint_seconds": 13.955789069000048,
+        "memory_before_training": {
+          "allocated_bytes": 68575232,
+          "reserved_bytes": 123731968,
+          "peak_allocated_bytes": 107541504,
+          "peak_reserved_bytes": 123731968
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 223132160,
+          "reserved_bytes": 878706688,
+          "peak_allocated_bytes": 797391360,
+          "peak_reserved_bytes": 878706688
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 223132160,
+          "reserved_bytes": 878706688,
+          "peak_allocated_bytes": 797391360,
+          "peak_reserved_bytes": 878706688
+        }
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E548/20261229T110614Z-main-R0-5480-15786dbb/checkpoint-0001304.pt",
+      "diagnostic_examples": {}
+    },
+    "INT8 QAT": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121040Z-main-R1-5480-85383514",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061514898721613,
+          "ppl": 8617.194948748274,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.6518987836882815,
+          "ppl": 2104.6380502104125,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.644891992685311,
+          "ppl": 2089.942834530096,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.471738041501756,
+          "ppl": 1757.6589164975983,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.433877672905537,
+          "ppl": 622.583448335528,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.018660228699445724,
+          "at_bounds": 3.178914482759865e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.018482349812984467,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.0158962681889534,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.0178205706179142,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.01619805209338665,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.016746237874031067,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.01714409701526165,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.016448974609375,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.0174577496945858,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.016712330281734467,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.0174085833132267,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.01750861294567585,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.018218994140625,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.0181749127805233,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.0171034075319767,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.01615227572619915,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.01836480014026165,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.015593351796269417,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.0160997174680233,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.017425537109375,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.0182172991335392,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.015785500407218933,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.0156385637819767,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.01816474087536335,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.0176662877202034,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.018163364380598068,
+          "at_bounds": 0.0
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "weights": {
+          "actual_bytes": 67788800,
+          "logical_bits": 542310400
+        },
+        "optimizer": {
+          "actual_bytes": 135577908,
+          "logical_bits": 1084623264
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "qat_scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "rms_scales_offsets": {
+          "actual_bytes": 0,
+          "logical_bits": 0
+        }
+      },
+      "capacity_bytes": 204153860,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.433877672905537,
+          "ppl": 622.583448335528,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121040Z-main-R1-5480-85383514/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121040Z-main-R1-5480-85383514/checkpoint-0001304.pt",
+        "training_seconds": 332.87990984000135,
+        "evaluation_seconds": 15.599840414999562,
+        "checkpoint_seconds": 5.179247281997959,
+        "memory_before_training": {
+          "allocated_bytes": 68575232,
+          "reserved_bytes": 123731968,
+          "peak_allocated_bytes": 107541504,
+          "peak_reserved_bytes": 123731968
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 223001088,
+          "reserved_bytes": 899678208,
+          "peak_allocated_bytes": 857331200,
+          "peak_reserved_bytes": 899678208
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 223001088,
+          "reserved_bytes": 899678208,
+          "peak_allocated_bytes": 857331200,
+          "peak_reserved_bytes": 899678208
+        }
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E558/20261230T121040Z-main-R1-5480-85383514/checkpoint-0001304.pt",
+      "diagnostic_examples": {}
+    },
+    "INT4 RMS": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.065866947966077,
+          "ppl": 8654.779130297436,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.677120781210253,
+          "ppl": 2158.3963215645294,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.662921762071855,
+          "ppl": 2127.965764182162,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.49631341043933,
+          "ppl": 1801.3891755814852,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.790614209867722,
+          "ppl": 889.4597090191917,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.29283714294433594,
+          "at_bounds": 9.5367431640625e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.2852851152420044,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.2502780556678772,
+          "at_bounds": 1.3563368156610522e-05
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.2792138159275055,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.2557474672794342,
+          "at_bounds": 1.0172526344831567e-05
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.26317906379699707,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.2624376118183136,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.2586093544960022,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.2712436318397522,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.26629412174224854,
+          "at_bounds": 4.521122718870174e-06
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.2824774980545044,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.2762925922870636,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.2869601845741272,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.28303584456443787,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.2604098916053772,
+          "at_bounds": 1.3563368156610522e-05
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.2566138505935669,
+          "at_bounds": 1.0172526344831567e-05
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.2895033061504364,
+          "at_bounds": 3.3908420391526306e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.2459242045879364,
+          "at_bounds": 1.8084490875480697e-05
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.2597249448299408,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.2742665708065033,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.2850341796875,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.2508929371833801,
+          "at_bounds": 1.3563368156610522e-05
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.2464735209941864,
+          "at_bounds": 2.0345052689663135e-05
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.2828029990196228,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.2766384482383728,
+          "at_bounds": 5.086263172415784e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.2860301434993744,
+          "at_bounds": 1.9073486328125e-06
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "integer_codes": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "counter": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "rounding_rng": {
+          "actual_bytes": 16,
+          "logical_bits": 128
+        }
+      },
+      "capacity_bytes": 34681568,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.790614209867722,
+          "ppl": 889.4597090191917,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7/checkpoint-0001304.pt",
+        "training_seconds": 331.5217133880069,
+        "evaluation_seconds": 10.514628419999553,
+        "checkpoint_seconds": 1.213078360000054,
+        "memory_before_training": {
+          "allocated_bytes": 34780160,
+          "reserved_bytes": 142606336,
+          "peak_allocated_bytes": 125170688,
+          "peak_reserved_bytes": 788529152
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 51852800,
+          "reserved_bytes": 786432000,
+          "peak_allocated_bytes": 699012608,
+          "peak_reserved_bytes": 786432000
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 51852800,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699012608,
+          "peak_reserved_bytes": 788529152
+        }
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7/checkpoint-0001304.pt",
+      "diagnostic_examples": {
+        "embedding.weight": {
+          "changed_fraction": 0.0006841024151071906,
+          "at_bounds_fraction": 0.00159454345703125,
+          "zero_gradient_fraction": 0.7445068359375,
+          "mean_change_probability": 0.01057548075914383,
+          "counter_pulse_fraction": 0.0006841024151071906,
+          "probability_clip_fraction": 0.0002791087026707828,
+          "displacement_rms": 0.05000000819563866,
+          "gradient_rms": 0.0001022891083266586,
+          "evidence_count": 33413.0,
+          "cancelled_count": 12010.0,
+          "threshold_count": 2152.0,
+          "boundary_discard_count": 115.0,
+          "moved_count": 2152.0,
+          "cumulative_moved_count": 2044208.0,
+          "sample_mean_absolute_net_code_change": 0.0703125,
+          "sample_unchanged_fraction": 0.9296875,
+          "code_gradient_rms": 0.0068107652477920055,
+          "sample_p10": 0.0,
+          "sample_p50": 0.0,
+          "sample_p90": 0.0039107175543904305,
+          "elements": 3145728,
+          "counter_histogram": [
+            141960.0,
+            288505.0,
+            526952.0,
+            1231474.0,
+            528197.0,
+            287835.0,
+            140805.0
+          ]
+        },
+        "output.weight": {
+          "changed_fraction": 0.0010477702599018812,
+          "at_bounds_fraction": 0.0008713404531590641,
+          "zero_gradient_fraction": 0.0,
+          "mean_change_probability": 0.015619232319295406,
+          "counter_pulse_fraction": 0.0010477702599018812,
+          "probability_clip_fraction": 0.00026830038405023515,
+          "displacement_rms": 0.05000000447034836,
+          "gradient_rms": 0.00024622250930406153,
+          "evidence_count": 49282.0,
+          "cancelled_count": 17938.0,
+          "threshold_count": 3296.0,
+          "boundary_discard_count": 74.0,
+          "moved_count": 3296.0,
+          "cumulative_moved_count": 3108274.0,
+          "sample_mean_absolute_net_code_change": 0.234375,
+          "sample_unchanged_fraction": 0.7421875,
+          "code_gradient_rms": 0.016777396202087402,
+          "sample_p10": 0.0008928531315177679,
+          "sample_p50": 0.0047059440985322,
+          "sample_p90": 0.03065701760351658,
+          "elements": 3145728,
+          "counter_histogram": [
+            185743.0,
+            367694.0,
+            584174.0,
+            867984.0,
+            587821.0,
+            367087.0,
+            185225.0
+          ]
+        }
+      },
+      "matrix_diagnostic_summary": {
+        "probability_clip_fraction": 0.00010610181780436484,
+        "counter_pulse_fraction": 0.0013904423986935209,
+        "at_bounds_fraction": 0.0015343954508479814
+      }
+    },
+    "previous P15": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T132103Z-main-D-counter-rms-5480-594831ab",
+      "curve": [
+        {
+          "step": 0,
+          "tokens": 0,
+          "nll": 9.061515054592068,
+          "ppl": 8617.19629191447,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 163,
+          "tokens": 1000480,
+          "nll": 7.674855150559949,
+          "ppl": 2153.511728134602,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 326,
+          "tokens": 2001048,
+          "nll": 7.65988128964565,
+          "ppl": 2121.5055689517476,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 652,
+          "tokens": 4002022,
+          "nll": 7.451846302105935,
+          "ppl": 1723.0414654898461,
+          "evaluation_tokens": 200487
+        },
+        {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.767528957613212,
+          "ppl": 869.1615033160612,
+          "evaluation_tokens": 200487
+        }
+      ],
+      "model": {
+        "layers": 6,
+        "width": 384,
+        "ff_width": 1536,
+        "heads": 6,
+        "context": 512,
+        "vocab": 8192
+      },
+      "dataset": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+      "seed": 5480,
+      "batch": 12,
+      "microbatch": 4,
+      "initial": {
+        "embedding.weight": {
+          "zero": 0.018660228699445724,
+          "at_bounds": 3.178914482759865e-07
+        },
+        "blocks.0.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "zero": 0.018482349812984467,
+          "at_bounds": 0.0
+        },
+        "blocks.0.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.weight": {
+          "zero": 0.0158962681889534,
+          "at_bounds": 0.0
+        },
+        "blocks.0.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.up.weight": {
+          "zero": 0.0178205706179142,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.0.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.weight": {
+          "zero": 0.01619805209338665,
+          "at_bounds": 0.0
+        },
+        "blocks.0.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.weight": {
+          "zero": 0.016746237874031067,
+          "at_bounds": 0.0
+        },
+        "blocks.1.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.attention_out.weight": {
+          "zero": 0.01714409701526165,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.1.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.up.weight": {
+          "zero": 0.016448974609375,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.1.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.weight": {
+          "zero": 0.0174577496945858,
+          "at_bounds": 0.0
+        },
+        "blocks.1.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.weight": {
+          "zero": 0.016712330281734467,
+          "at_bounds": 0.0
+        },
+        "blocks.2.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.attention_out.weight": {
+          "zero": 0.0174085833132267,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.2.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.up.weight": {
+          "zero": 0.01750861294567585,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.2.down.weight": {
+          "zero": 0.018218994140625,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.2.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.weight": {
+          "zero": 0.0181749127805233,
+          "at_bounds": 0.0
+        },
+        "blocks.3.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.attention_out.weight": {
+          "zero": 0.0171034075319767,
+          "at_bounds": 6.781684078305261e-06
+        },
+        "blocks.3.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.up.weight": {
+          "zero": 0.01615227572619915,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.3.down.weight": {
+          "zero": 0.01836480014026165,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.3.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.weight": {
+          "zero": 0.015593351796269417,
+          "at_bounds": 0.0
+        },
+        "blocks.4.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.weight": {
+          "zero": 0.0160997174680233,
+          "at_bounds": 0.0
+        },
+        "blocks.4.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.weight": {
+          "zero": 0.017425537109375,
+          "at_bounds": 0.0
+        },
+        "blocks.4.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.4.down.weight": {
+          "zero": 0.0182172991335392,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.4.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm1.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.norm2.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.qkv.weight": {
+          "zero": 0.015785500407218933,
+          "at_bounds": 2.260561359435087e-06
+        },
+        "blocks.5.qkv.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.weight": {
+          "zero": 0.0156385637819767,
+          "at_bounds": 0.0
+        },
+        "blocks.5.attention_out.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.up.weight": {
+          "zero": 0.01816474087536335,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.up.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "blocks.5.down.weight": {
+          "zero": 0.0176662877202034,
+          "at_bounds": 1.6954210195763153e-06
+        },
+        "blocks.5.down.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.weight": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "norm.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        },
+        "output.weight": {
+          "zero": 0.018163364380598068,
+          "at_bounds": 0.0
+        },
+        "output.bias": {
+          "zero": 1.0,
+          "at_bounds": 0.0
+        }
+      },
+      "capacity": {
+        "integer_codes": {
+          "actual_bytes": 16947200,
+          "logical_bits": 135421952
+        },
+        "counter": {
+          "actual_bytes": 16947200,
+          "logical_bits": 67788800
+        },
+        "scales_offsets": {
+          "actual_bytes": 720,
+          "logical_bits": 5760
+        },
+        "buffers": {
+          "actual_bytes": 786432,
+          "logical_bits": 6291456
+        },
+        "rounding_rng": {
+          "actual_bytes": 16,
+          "logical_bits": 128
+        }
+      },
+      "capacity_bytes": 34681568,
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.767528957613212,
+          "ppl": 869.1615033160612,
+          "evaluation_tokens": 200487,
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T132103Z-main-D-counter-rms-5480-594831ab/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T132103Z-main-D-counter-rms-5480-594831ab/checkpoint-0001304.pt",
+        "training_seconds": 407.3100958279847,
+        "evaluation_seconds": 11.517177096999148,
+        "checkpoint_seconds": 2.09626170300362,
+        "memory_before_training": {
+          "allocated_bytes": 17740800,
+          "reserved_bytes": 121634816,
+          "peak_allocated_bytes": 107541504,
+          "peak_reserved_bytes": 121634816
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 786432000,
+          "peak_allocated_bytes": 699353600,
+          "peak_reserved_bytes": 786432000
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 51931648,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699353600,
+          "peak_reserved_bytes": 788529152
+        }
+      },
+      "checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E562/20261230T132103Z-main-D-counter-rms-5480-594831ab/checkpoint-0001304.pt",
+      "diagnostic_examples": {
+        "embedding.weight": {
+          "changed_fraction": 0.0005083084106445312,
+          "at_bounds_fraction": 0.0012254714965820312,
+          "zero_gradient_fraction": 0.7445068359375,
+          "mean_change_probability": 0.007623015902936459,
+          "counter_pulse_fraction": 0.0005083084106445312,
+          "probability_clip_fraction": 0.0002962748403660953,
+          "displacement_rms": 0.05000000074505806,
+          "gradient_rms": 0.0001371318503515795,
+          "weak_signal_fraction": 0.11377207934856415,
+          "real_mean_absolute_change": 7.61952969696722e-06,
+          "evidence_count": 24044.0,
+          "cancelled_count": 8580.0,
+          "threshold_count": 1599.0,
+          "boundary_discard_count": 65.0,
+          "pulse_clamp_count": 7.0,
+          "moved_count": 1599.0,
+          "cumulative_moved_count": 2003682.0,
+          "sample_mean_absolute_net_code_change": 0.875,
+          "sample_unchanged_fraction": 0.953125,
+          "code_gradient_rms": 0.14609146118164062,
+          "code_distance": 25535.0,
+          "squared_code_distance": 408247.0,
+          "cumulative_code_distance": 32007152.0,
+          "cumulative_squared_code_distance": 511807886.0,
+          "residue_switch_count": 7.0,
+          "zero_count": 52143.0,
+          "sample_p10": 0.0,
+          "sample_p50": 0.0,
+          "sample_p90": 0.0037386498879641294,
+          "elements": 3145728,
+          "counter_histogram": [
+            140093.0,
+            286935.0,
+            524345.0,
+            1241825.0,
+            526809.0,
+            285848.0,
+            139873.0
+          ],
+          "real_change_rms": 0.0003381538746416116
+        },
+        "output.weight": {
+          "changed_fraction": 0.001016299007460475,
+          "at_bounds_fraction": 0.0005753835430368781,
+          "zero_gradient_fraction": 0.0,
+          "mean_change_probability": 0.015673592686653137,
+          "counter_pulse_fraction": 0.001016299007460475,
+          "probability_clip_fraction": 0.00026098889065906405,
+          "displacement_rms": 0.05000000074505806,
+          "gradient_rms": 0.00024443198344670236,
+          "weak_signal_fraction": 0.6960328817367554,
+          "real_mean_absolute_change": 1.489784426667029e-05,
+          "evidence_count": 49683.0,
+          "cancelled_count": 18341.0,
+          "threshold_count": 3197.0,
+          "boundary_discard_count": 61.0,
+          "pulse_clamp_count": 6.0,
+          "moved_count": 3197.0,
+          "cumulative_moved_count": 3081912.0,
+          "sample_mean_absolute_net_code_change": 9.125,
+          "sample_unchanged_fraction": 0.453125,
+          "code_gradient_rms": 0.2664862871170044,
+          "code_distance": 51093.0,
+          "squared_code_distance": 817171.0,
+          "cumulative_code_distance": 49282514.0,
+          "cumulative_squared_code_distance": 788342842.0,
+          "residue_switch_count": 6.0,
+          "zero_count": 49078.0,
+          "sample_p10": 0.0013163049006834626,
+          "sample_p50": 0.006141940131783485,
+          "sample_p90": 0.03601261228322983,
+          "elements": 3145728,
+          "counter_histogram": [
+            186866.0,
+            366612.0,
+            585466.0,
+            864005.0,
+            589010.0,
+            368203.0,
+            185566.0
+          ],
+          "real_change_rms": 0.0004674972767069708
+        }
+      },
+      "matrix_diagnostic_summary": {
+        "probability_clip_fraction": 0.0001052738232638783,
+        "counter_pulse_fraction": 0.0013807430108034506,
+        "at_bounds_fraction": 0.0009917621551552615
+      }
+    }
+  },
+  "p15_replay": [
+    {
+      "step": 0,
+      "tokens": 0,
+      "nll_difference": 0.0,
+      "within_atol": true
+    },
+    {
+      "step": 163,
+      "tokens": 1000480,
+      "nll_difference": 0.0,
+      "within_atol": true
+    },
+    {
+      "step": 326,
+      "tokens": 2001048,
+      "nll_difference": 0.0,
+      "within_atol": true
+    },
+    {
+      "step": 652,
+      "tokens": 4002022,
+      "nll_difference": 0.001095667011763446,
+      "within_atol": false
+    },
+    {
+      "step": 1304,
+      "tokens": 8003964,
+      "nll_difference": -0.0023493817943940343,
+      "within_atol": false
+    }
+  ]
+}
