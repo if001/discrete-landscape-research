@@ -1,0 +1,20 @@
+{
+  "seeds": [5480, 5481],
+  "switch_tokens": 8000000,
+  "recovery_tokens": 9000000,
+  "tokens": 16000000,
+  "minimum_gap_closure": 0.2,
+  "minimum_ppl_improvement": 0.05,
+  "references": {
+    "5480": {
+      "P15": "E563/20261230T133620Z-main-D-counter-rms-5480-adbcdec1",
+      "R0": "E548/20261229T110614Z-main-R0-5480-15786dbb",
+      "QAT": "E564/20261230T191203Z-main-R1-5480-50247bef"
+    },
+    "5481": {
+      "P15": "E564/20261230T185828Z-main-D-counter-rms-5481-c043be4f",
+      "R0": "E548/20261229T111705Z-main-R0-5481-e5f3620e",
+      "QAT": "E564/20261230T191755Z-main-R1-5481-d57f8a3a"
+    }
+  }
+}
