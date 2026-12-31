@@ -1,0 +1,11 @@
+{
+  "reference": "E556.json",
+  "initial_width": 16,
+  "initial_strength": 0.2,
+  "narrow_width": 4,
+  "narrow_strength": 0.8,
+  "matrix_floor": 0.0048,
+  "switch_step": 1024,
+  "smoke_updates": 8,
+  "minimum_switch_nll_jump": 0.05
+}
