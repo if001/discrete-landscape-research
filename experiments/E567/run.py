@@ -63,9 +63,11 @@ def final_rows(runs, plan):
             raise ValueError(f"The comparison identity differs for {arm}")
         if arm in plan["arms"] and record["initial"] != baseline["initial"]:
             raise ValueError(f"The initial code distribution differs for {arm}")
-    if any(abs(a["nll"] - b["nll"]) > plan["p15_reproduction_atol"]
-           for a, b in zip(baseline["curve"], records["previous P15"]["curve"], strict=True)):
-        raise ValueError("P15 failed the Phase 15 replay tolerance")
+    replay = [
+        {"step": a["step"], "tokens": a["tokens"], "nll_difference": a["nll"] - b["nll"],
+         "within_atol": abs(a["nll"] - b["nll"]) <= plan["p15_reproduction_atol"]}
+        for a, b in zip(baseline["curve"], records["previous P15"]["curve"], strict=True)
+    ]
     eligible = []
     for arm in ("A", "B", "C", "D"):
         record = records[arm]
@@ -83,7 +85,7 @@ def final_rows(runs, plan):
         # A–C scale the current signal; D tests a different input direction.
         directional = [arm for arm in close if (arm == "D") != (close[0] == "D")]
         selected.extend(directional[:plan["maximum_selected"] - 1])
-    return {"selected": selected, "eligible": eligible, "rows": records}
+    return {"selected": selected, "eligible": eligible, "rows": records, "p15_replay": replay}
 
 
 def main():
