@@ -69,6 +69,13 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         props = torch.cuda.get_device_properties(device)
         hardware.update(gpu=props.name, vram_bytes=props.total_memory, capability=[props.major, props.minor],
                         tf32_supported=props.major >= 8)
+    if config["train"].get("deterministic_replay", False):
+        hardware.update(deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
+                        cudnn_sdp=torch.backends.cuda.cudnn_sdp_enabled(),
+                        flash_sdp=torch.backends.cuda.flash_sdp_enabled(),
+                        mem_efficient_sdp=torch.backends.cuda.mem_efficient_sdp_enabled(),
+                        math_sdp=torch.backends.cuda.math_sdp_enabled(),
+                        cublas_workspace_config=os.environ.get("CUBLAS_WORKSPACE_CONFIG"))
     packs = Packs(dataset)
     if (packs.manifest["context"], packs.manifest["vocab"]) != (config["model"]["context"], config["model"]["vocab"]):
         raise ValueError("Dataset and model specifications differ")

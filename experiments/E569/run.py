@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import os
 from pathlib import Path
 
 import torch
@@ -42,6 +43,8 @@ def config_for_arm(plan, arm, microbatch, smoke):
             "new_width": 4,
             "new_strength": .2,
         }
+    if smoke:
+        cfg["train"]["deterministic_replay"] = plan["deterministic_smoke"]
     cfg["phase16_scale"] = {"plan": plan, "arm": arm}
     return cfg, source
 
@@ -94,6 +97,13 @@ def main():
     confirmation = read(args.comparison)
     selected = confirmation["eligible_for_scale"]
     smoke = args.stage == "smoke"
+    if smoke and plan["deterministic_smoke"]:
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        torch.use_deterministic_algorithms(True)
+        torch.backends.cuda.enable_cudnn_sdp(False)
+        torch.backends.cuda.enable_flash_sdp(False)
+        torch.backends.cuda.enable_mem_efficient_sdp(False)
+        torch.backends.cuda.enable_math_sdp(True)
     if not smoke and not selected:
         raise ValueError("Short 100M training requires E568 to pass")
     # Even a confirmed arm below the quality gate can be checked mechanically.

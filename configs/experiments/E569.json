@@ -2,6 +2,7 @@
   "model": {"layers": 12, "width": 768, "ff_width": 3072, "heads": 12, "context": 512, "vocab": 8192},
   "seeds": [5480, 5481],
   "microbatches": [4, 2, 1],
+  "deterministic_smoke": true,
   "smoke_prefix_updates": 32,
   "smoke_switch_tokens": 180000,
   "main_tokens": 16000000,
