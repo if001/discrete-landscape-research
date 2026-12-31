@@ -203,7 +203,12 @@ class Learner:
                 if observation is not None:
                     sample = change.flatten()[::stride].abs().clamp_max(1)
                     probabilities = torch.quantile(sample, sample.new_tensor([0.1, 0.5, 0.9]))
-                    counts = c.float().histc(bins=7, min=-4, max=4) if self.residual else c.float().histc(bins=7, min=-3, max=3)
+                    if self.residual:
+                        counts = c.float().histc(bins=7, min=-4, max=4)
+                    elif torch.are_deterministic_algorithms_enabled():
+                        counts = torch.stack([(c == value).count_nonzero() for value in range(-3, 4)])
+                    else:
+                        counts = c.float().histc(bins=7, min=-3, max=3)
                     net = (after.flatten()[::stride].float() - audit["initial"].float()).abs().mean()
                     input_rms = rms if rms is not None else torch.linalg.vector_norm(source) / (scale * math.sqrt(source.numel()))
                     scalars = (*observation.values(), moved, audit["total_moves"],

@@ -28,6 +28,23 @@ def equal_tree(first, second):
     return first == second
 
 
+def verified_r0_smoke(runs, ids, plan, cfg):
+    prefix, split, full = (runs / "E569" / run_id for run_id in ids)
+    for folder, resume, steps in ((prefix, None, plan["smoke_prefix_updates"]),
+                                  (split, str(checkpoint(prefix)), 2 * plan["smoke_prefix_updates"]),
+                                  (full, None, 2 * plan["smoke_prefix_updates"])):
+        old = read(folder / "config.json")
+        old_env = old["environment"]
+        if (old["config"]["train"] != cfg["train"] or old["config"]["model"] != cfg["model"]
+                or old["config"]["phase16_scale"] != cfg["phase16_scale"] or old["resume"] != resume
+                or old["training_identity"]["method"] != "R0" or old["training_identity"]["seed"] != plan["seeds"][0]
+                or not old_env.get("deterministic_algorithms") or old_env.get("gpu") != torch.cuda.get_device_name()
+                or old_env["torch"] != str(torch.__version__) or old_env["cuda"] != torch.version.cuda
+                or read(folder / "done.json")["step"] != steps):
+            raise ValueError("The saved AdamW smoke does not match this replay")
+    return prefix, split, full
+
+
 def config_for_arm(plan, arm, microbatch, smoke):
     _, cfg, source = settings_for("P15" if arm == "R0" else arm)
     cfg["model"] = plan["model"]
@@ -92,6 +109,7 @@ def main():
     cli.add_argument("--stage", choices=("smoke", "main"), required=True)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--smoke-result", type=Path)
+    cli.add_argument("--reuse-r0", nargs=3, metavar=("PREFIX_RUN", "RESUMED_RUN", "CONTINUOUS_RUN"))
     args = cli.parse_args()
     plan = read(ROOT / "configs/experiments/E569.json")
     confirmation = read(args.comparison)
@@ -128,10 +146,13 @@ def main():
                 seed = plan["seeds"][0]
                 torch.cuda.empty_cache()
                 if smoke:
-                    prefix = execute(cfg, "E569", data, runs, method, seed, rate, "smoke", "cuda")
-                    split = execute(cfg, "E569", data, runs, method, seed, rate, "smoke", "cuda", checkpoint(prefix))
-                    cfg["budget"]["smoke_updates"] *= 2
-                    full = execute(cfg, "E569", data, runs, method, seed, rate, "smoke", "cuda")
+                    if args.reuse_r0 and arm == "R0" and microbatch == microbatches[0]:
+                        prefix, split, full = verified_r0_smoke(runs, args.reuse_r0, plan, cfg)
+                    else:
+                        prefix = execute(cfg, "E569", data, runs, method, seed, rate, "smoke", "cuda")
+                        split = execute(cfg, "E569", data, runs, method, seed, rate, "smoke", "cuda", checkpoint(prefix))
+                        cfg["budget"]["smoke_updates"] *= 2
+                        full = execute(cfg, "E569", data, runs, method, seed, rate, "smoke", "cuda")
                     verify_restart(full, split, arm)
                     diagnostics = read(full / "diagnostics.json")
                     sampled_pulses = None
