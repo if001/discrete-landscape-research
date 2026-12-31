@@ -8,9 +8,10 @@ from torch.nn import functional as F
 
 from ..accounting import memory
 from ..quantization import Codes, encode
+from ..signal_state import MatrixSignal
 from ..signals import update_signal
 from ..state_transition import convert_counter_width, residual_transition, transition
-from ..strength import continuous_rms_delta, rms_displacement
+from ..strength import continuous_rms_delta, normalize_signal, rms_displacement
 from .model import Decoder
 
 
@@ -33,7 +34,7 @@ def calibrated(model):
 
 class Learner:
     def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False,
-                 matrix_pulse=None):
+                 matrix_pulse=None, matrix_signal=None):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
@@ -46,6 +47,10 @@ class Learner:
         self.counter_diagnostics = counter_diagnostics
         if matrix_pulse is not None and (not finer_matrix_grid or method != "D-counter-rms"):
             raise ValueError("Matrix pulse settings require fine-grid RMS D-counter")
+        if matrix_signal is not None and matrix_pulse is None:
+            raise ValueError("Matrix signal adaptation requires matrix pulse settings")
+        self.signal_transform = MatrixSignal(matrix_signal) if matrix_signal is not None else None
+        self.matrix_signal = matrix_signal
         self.matrix_pulse = matrix_pulse
         self.audit = {}
         torch.manual_seed(seed)
@@ -120,17 +125,18 @@ class Learner:
     def discrete_step(self, weights, rate, diagnostic=False):
         mode = "sr" if self.method == "D-SR" else "counter"
         records, names, extended = [], [], {}
+        signal_samples = {}
         for name, w in weights.items():
             source = w.grad
             scale = self.scales[name]
             q = self.codes.q[name]
             bounds = self.tensor_bounds.get(name, BOUNDS)
-            change = -rate * source / scale
+            signal_stats = {}
             rms = None
             width = 1
             if self.method == "sign-group":
                 change = update_signal(source, scale, rate, {"signal": "group"})
-            if self.method == "D-counter-rms" or self.residual:
+            elif self.method == "D-counter-rms" or self.residual:
                 floor, strength = self.minimum_code_rms, rate
                 if self.tensor_bounds:
                     if name in self.tensor_bounds:
@@ -142,7 +148,18 @@ class Learner:
                     signal_scale *= self.matrix_pulse["signal_scale_multiplier"]
                     floor = self.matrix_pulse["epsilon"]
                     width = self.matrix_pulse["width"]
-                change, rms = rms_displacement(source, signal_scale, strength, floor)
+                if self.signal_transform is not None and name in self.tensor_bounds:
+                    raw = -source / signal_scale
+                    if diagnostic:
+                        signal_stats["raw_code_gradient_rms"] = torch.linalg.vector_norm(raw) / math.sqrt(raw.numel())
+                    transformed, stats = self.signal_transform.transform(name, raw, diagnostic)
+                    signal_stats.update(stats)
+                    change, rms = normalize_signal(transformed, strength, floor)
+                    del raw, transformed
+                else:
+                    change, rms = rms_displacement(source, signal_scale, strength, floor)
+            else:
+                change = -rate * source / scale
             c = None
             if mode == "counter":
                 if name not in self.codes.counters:
@@ -202,6 +219,10 @@ class Learner:
                                          probabilities, counts))
                     extended[name] = (q.numel(), metrics)
             if diagnostic:
+                if signal_stats:
+                    signal_stats.update(positive_update_fraction=(after > q).float().mean(),
+                                        negative_update_fraction=(after < q).float().mean())
+                    signal_samples[name] = signal_stats
                 moves = (after != q).float().mean()
                 stats = (moves, ((after == bounds[0]) | (after == bounds[1])).float().mean(), (source == 0).float().mean(),
                          change.abs().clamp_max(1).mean(), moves if c is not None else torch.zeros_like(moves),
@@ -239,6 +260,13 @@ class Learner:
                 if self.matrix_pulse is not None:
                     scale = self.scales[name]
                     result[name]["real_change_rms"] = math.sqrt(result[name]["squared_code_distance"] / count) * scale
+        if signal_samples:
+            # A mode uses the same fields for every sampled matrix.
+            keys = tuple(next(iter(signal_samples.values())))
+            values = torch.stack([torch.stack([row[key].float() for key in keys])
+                                  for row in signal_samples.values()]).cpu().tolist()
+            for name, row in zip(signal_samples, values, strict=True):
+                result[name].update(zip(keys, row, strict=True))
         return result
 
     @torch.no_grad()
@@ -350,6 +378,9 @@ class Learner:
             if self.matrix_pulse is not None:
                 result["matrix_pulse"] = self.matrix_pulse
                 result["scales"] = self.scales
+            if self.signal_transform is not None:
+                result["matrix_signal"] = self.matrix_signal
+                result["signal_history"] = self.signal_transform.history
             return result
         return {"model": self.model.state_dict(), "optimizer": self.optimizer.state_dict() if self.optimizer else None}
 
@@ -359,6 +390,11 @@ class Learner:
                     state["matrix_pulse"] != self.matrix_pulse or state["scales"] != self.scales):
                 raise ValueError("Matrix pulse settings or scales differ from the checkpoint")
             self.codes.restore(state)
+            if self.signal_transform is not None:
+                if state["matrix_signal"] != self.matrix_signal:
+                    raise ValueError("Signal settings differ from the checkpoint")
+                self.signal_transform.history = {name: tuple(value.to(self.device, copy=True) for value in row)
+                                                 for name, row in state["signal_history"].items()}
             if self.counter_diagnostics:
                 self.audit = {name: {key: value.to(self.device) for key, value in entry.items()}
                               for name, entry in state["audit"].items()}
@@ -375,6 +411,8 @@ class Learner:
                            "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 32 if self.residual else 4})
             result["integer_codes"]["logical_bits"] += 4 * sum(
                 self.codes.q[name].numel() for name in self.tensor_bounds)
+            if self.signal_transform is not None:
+                result.update(memory({"matrix_history": self.signal_transform.history}))
             return result
         return memory({"weights": list(self.model.parameters()), "optimizer": self.optimizer.state_dict() if self.optimizer else None,
                        "buffers": list(self.model.buffers()), "qat_scales_offsets": scales if self.qat else None,
