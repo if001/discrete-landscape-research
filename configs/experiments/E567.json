@@ -1,0 +1,22 @@
+{
+  "seed": 5480,
+  "smoke_updates": 8,
+  "main_tokens": 8000000,
+  "p15_reference": "E562/20261230T132103Z-main-D-counter-rms-5480-594831ab",
+  "references": {
+    "FP32 AdamW": "E548/20261229T110614Z-main-R0-5480-15786dbb",
+    "INT8 QAT": "E558/20261230T121040Z-main-R1-5480-85383514",
+    "INT4 RMS": "E552/20261230T071515Z-main-D-counter-rms-5480-eae318b7"
+  },
+  "arms": {
+    "P15": null,
+    "A": {"mode": "A"},
+    "B": {"mode": "B", "beta": 0.99},
+    "C": {"mode": "C", "beta": 0.99, "block_width": 256},
+    "D": {"mode": "D", "beta": 0.9, "block_width": 256}
+  },
+  "minimum_nll_gain": 0.05,
+  "near_equivalent_nll": 0.02,
+  "maximum_selected": 2,
+  "p15_reproduction_atol": 1e-5
+}

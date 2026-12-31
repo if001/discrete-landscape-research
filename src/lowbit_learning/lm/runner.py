@@ -94,6 +94,9 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     matrix_pulse = train.get("matrix_pulse")
     if matrix_pulse is not None:
         identity["matrix_pulse"] = matrix_pulse
+    matrix_signal = train.get("matrix_signal")
+    if matrix_signal is not None:
+        identity["matrix_signal"] = matrix_signal
     width_switch = train.get("matrix_width_switch")
     if width_switch is not None:
         if matrix_pulse is None:
@@ -108,7 +111,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         identity["matrix_width_switch"] = width_switch
     switch_record = None
     learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
-                      counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid, matrix_pulse=matrix_pulse)
+                      counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid, matrix_pulse=matrix_pulse,
+                      matrix_signal=matrix_signal)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
     step = tokens = position = 0
     curve, diagnostics = [], []
@@ -155,6 +159,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         "update_rule": update_rule,
         "environment": hardware, "resume": str(resume) if resume else None})
     print(f"{run.name} {hardware.get('gpu', device)} {learner.parameters:,} parameters", flush=True)
+    elapsed_after_warmup = 0.
+    tokens_after_warmup = 0
     started = time.perf_counter()
     peaks = {}
     warmup_memory = None
@@ -198,7 +204,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             "best_trained_checkpoint": best, "last_checkpoint": final_checkpoint,
             "training_seconds": train_seconds, "evaluation_seconds": evaluation_seconds,
             "checkpoint_seconds": checkpoint_seconds, "memory_before_training": initial_memory,
-            "memory_after_warmup": warmup_memory, "training_memory_peaks": peaks})
+            "memory_after_warmup": warmup_memory, "training_memory_peaks": peaks,
+            "timed_tokens_after_warmup": tokens_after_warmup, "training_seconds_after_warmup": elapsed_after_warmup})
 
     if switch_record is not None:
         write_json(run / "matrix-width-switch.json", switch_record)
@@ -232,7 +239,11 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             current_rate = scheduled_rate * min(1., (step + 1) / max(1, train["warmup_updates"]))
             loss, diagnostic = learner.step(x, y, valid, micro, current_rate, signal_sample)
             synchronize(device)
-            train_seconds += time.perf_counter() - clock
+            seconds = time.perf_counter() - clock
+            train_seconds += seconds
+            if step >= train["warmup_updates"]:
+                elapsed_after_warmup += seconds
+                tokens_after_warmup += valid
             if loss is None:
                 raise FloatingPointError(f"Nonfinite training loss or gradient before update {step + 1}")
             step += 1
