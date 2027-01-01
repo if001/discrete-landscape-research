@@ -1,0 +1,11 @@
+{
+  "seed": 5480,
+  "smoke_updates": 8,
+  "main_tokens": 8000000,
+  "minimum_nll_improvement": 0.05,
+  "arms": {"A1": null, "A2": "continuous", "A3": "quantized-forward"},
+  "references": {
+    "R0": "E548/20261229T110614Z-main-R0-5480-15786dbb",
+    "QAT": "E558/20261230T121040Z-main-R1-5480-85383514"
+  }
+}

@@ -34,7 +34,7 @@ def calibrated(model):
 
 class Learner:
     def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False,
-                 matrix_pulse=None, matrix_signal=None):
+                 matrix_pulse=None, matrix_signal=None, matrix_dynamics=None):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
@@ -51,7 +51,14 @@ class Learner:
             raise ValueError("Matrix signal adaptation requires matrix pulse settings")
         self.signal_transform = MatrixSignal(matrix_signal) if matrix_signal is not None else None
         self.matrix_signal = matrix_signal
+        if matrix_dynamics is not None and (
+                matrix_dynamics not in ("continuous", "quantized-forward")
+                or matrix_pulse is None or matrix_signal is not None):
+            raise ValueError("Continuous matrix probes require unmodified P15 RMS")
         self.matrix_pulse = matrix_pulse
+        self.matrix_dynamics = matrix_dynamics
+        self.matrix_master = {}
+        self.matrix_distance = {}
         self.audit = {}
         torch.manual_seed(seed)
         model = Decoder(**specification)
@@ -94,6 +101,11 @@ class Learner:
             self.codes = Codes(model.to(device), self.scales, self.centers, BOUNDS, seed + 548000,
                                tensor_bounds=self.tensor_bounds)
         self.initial = self._initial_distribution()
+        if self.matrix_dynamics:
+            initial = self.codes.decode()
+            for name in self.tensor_bounds:
+                self.matrix_master[name] = initial[name]
+                del self.codes.q[name]
 
     @torch.no_grad()
     def _initial_distribution(self):
@@ -111,6 +123,15 @@ class Learner:
     def logits(self, tokens, weights=None, *, position_offset=0):
         options = {"position_offset": position_offset} if position_offset else {}
         if self.codes is not None:
+            if self.matrix_dynamics:
+                weights = self.discrete_weights(gradients=False) if weights is None else weights
+                if self.matrix_dynamics == "quantized-forward":
+                    weights = dict(weights)
+                    for name in self.matrix_master:
+                        source = weights[name]
+                        center, scale = self.centers.get(name, 0.), self.scales[name]
+                        q = encode(source, scale, center, self.tensor_bounds[name])
+                        weights[name] = q.float() * scale + center + (source - source.detach())
             return self.codes.logits(tokens, weights, **options)
         if self.qat:
             params = {}
@@ -121,14 +142,56 @@ class Learner:
             return torch.func.functional_call(self.model, params, (tokens,), options)
         return self.model(tokens, **options)
 
+    def discrete_weights(self, *, gradients):
+        weights = self.codes.decode(gradients=gradients)
+        if self.matrix_dynamics:
+            weights.update({name: master.detach().requires_grad_(gradients)
+                            for name, master in self.matrix_master.items()})
+            return {name: weights[name] for name in self.codes.layout}
+        return weights
+
+    @torch.no_grad()
+    def matrix_probe_step(self, name, source, rate, diagnostic):
+        master = self.matrix_master[name]
+        scale, center = self.scales[name], self.centers.get(name, 0.)
+        low, high = self.tensor_bounds[name]
+        change, rms = rms_displacement(source, scale * self.matrix_pulse["signal_scale_multiplier"],
+                                       rate, self.matrix_pulse["epsilon"])
+        displacement = change.clamp(-1, 1) * (scale * self.matrix_pulse["width"] / 4)
+        proposed = master + displacement
+        bounded = proposed.clamp(center + low * scale, center + high * scale)
+        actual = bounded - master
+        sums = torch.stack((actual.abs().sum(), actual.square().sum())).double()
+        if name not in self.matrix_distance:
+            self.matrix_distance[name] = torch.zeros_like(sums)
+        self.matrix_distance[name].add_(sums)
+        master.copy_(bounded)
+        # Keep subsequent vector draws in the same RNG positions as the integer comparison.
+        torch.rand(source.shape, generator=self.codes.rng, device=self.device)
+        if not diagnostic:
+            return {}
+        return dict(zip(("code_gradient_rms", "probability_clip_fraction", "boundary_clip_fraction",
+                         "real_mean_absolute_change", "real_change_rms",
+                         "cumulative_real_l1", "cumulative_real_squared"),
+                        torch.stack((rms, (change.abs() > 1).float().mean(), (proposed != bounded).float().mean(),
+                                     actual.abs().mean(), actual.square().mean().sqrt(),
+                                     *self.matrix_distance[name])).cpu().tolist(), strict=True))
+
     @torch.no_grad()
     def discrete_step(self, weights, rate, diagnostic=False):
         mode = "sr" if self.method == "D-SR" else "counter"
         records, names, extended = [], [], {}
-        signal_samples = {}
+        signal_samples, probe_metrics = {}, {}
         for name, w in weights.items():
             source = w.grad
             scale = self.scales[name]
+            if name in self.matrix_master:
+                if diagnostic:
+                    probe_metrics[name] = self.matrix_probe_step(name, source, rate, True)
+                else:
+                    self.matrix_probe_step(name, source, rate, False)
+                w.grad = None
+                continue
             q = self.codes.q[name]
             bounds = self.tensor_bounds.get(name, BOUNDS)
             signal_stats = {}
@@ -272,7 +335,7 @@ class Learner:
                                   for row in signal_samples.values()]).cpu().tolist()
             for name, row in zip(signal_samples, values, strict=True):
                 result[name].update(zip(keys, row, strict=True))
-        return result
+        return result | probe_metrics
 
     @torch.no_grad()
     def switch_matrix_pulse(self, new_width, *, reset=False):
@@ -311,7 +374,7 @@ class Learner:
             self.model.zero_grad(set_to_none=True)
             weights = dict(self.model.named_parameters())
         else:
-            weights = self.codes.decode(gradients=True)
+            weights = self.discrete_weights(gradients=True)
         summed = torch.zeros((), device=self.device)
         for x, y in zip(tokens.split(microbatch), labels.split(microbatch), strict=True):
             logits = self.logits(x.to(self.device), weights)
@@ -383,6 +446,10 @@ class Learner:
             if self.matrix_pulse is not None:
                 result["matrix_pulse"] = self.matrix_pulse
                 result["scales"] = self.scales
+            if self.matrix_dynamics:
+                result["matrix_dynamics"] = self.matrix_dynamics
+                result["matrix_master"] = self.matrix_master
+                result["matrix_distance"] = self.matrix_distance
             if self.signal_transform is not None:
                 result["matrix_signal"] = self.matrix_signal
                 result["signal_history"] = self.signal_transform.history
@@ -395,6 +462,11 @@ class Learner:
                     state["matrix_pulse"] != self.matrix_pulse or state["scales"] != self.scales):
                 raise ValueError("Matrix pulse settings or scales differ from the checkpoint")
             self.codes.restore(state)
+            if self.matrix_dynamics:
+                if state["matrix_dynamics"] != self.matrix_dynamics:
+                    raise ValueError("Continuous probe mode differs from checkpoint")
+                self.matrix_master = {name: value.to(self.device, copy=True) for name, value in state["matrix_master"].items()}
+                self.matrix_distance = {name: value.to(self.device, copy=True) for name, value in state["matrix_distance"].items()}
             if self.signal_transform is not None:
                 if state["matrix_signal"] != self.matrix_signal:
                     raise ValueError("Signal settings differ from the checkpoint")
@@ -415,7 +487,9 @@ class Learner:
                            "scales_offsets": scales, "buffers": self.codes.buffers,
                            "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 32 if self.residual else 4})
             result["integer_codes"]["logical_bits"] += 4 * sum(
-                self.codes.q[name].numel() for name in self.tensor_bounds)
+                self.codes.q[name].numel() for name in self.tensor_bounds if name in self.codes.q)
+            if self.matrix_dynamics:
+                result.update(memory({"matrix_master": self.matrix_master}))
             if self.signal_transform is not None:
                 result.update(memory({"matrix_history": self.signal_transform.history}))
             return result

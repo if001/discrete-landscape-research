@@ -43,7 +43,7 @@ def gpu_memory(device):
 def evaluate(learner, rows, eos, microbatch):
     total = torch.zeros((), device=learner.device, dtype=torch.float64)
     count = 0
-    weights = learner.codes.decode() if learner.codes is not None else None
+    weights = learner.discrete_weights(gradients=False) if learner.codes is not None else None
     for first in range(0, len(rows), microbatch):
         x, y, valid = batch_data(rows[first:first + microbatch], eos)
         logits = learner.logits(x.to(learner.device), weights)
@@ -104,10 +104,13 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     matrix_signal = train.get("matrix_signal")
     if matrix_signal is not None:
         identity["matrix_signal"] = matrix_signal
+    matrix_dynamics = train.get("matrix_dynamics")
+    if matrix_dynamics is not None:
+        identity["matrix_dynamics"] = matrix_dynamics
     width_switch = train.get("matrix_width_switch")
     if width_switch is not None:
-        if matrix_pulse is None:
-            raise ValueError("A width switch requires matrix pulse settings")
+        if matrix_pulse is None or matrix_dynamics is not None:
+            raise ValueError("A width switch requires integer matrix pulse settings")
         old_width = matrix_pulse["width"]
         new_width = width_switch["new_width"]
         reset = width_switch.get("reset_counter", False)
@@ -119,7 +122,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     switch_record = None
     learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
                       counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid, matrix_pulse=matrix_pulse,
-                      matrix_signal=matrix_signal)
+                      matrix_signal=matrix_signal, matrix_dynamics=matrix_dynamics)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
     step = tokens = position = 0
     curve, diagnostics = [], []
