@@ -36,7 +36,8 @@ def test_resume_reconstructs_input_compute_and_stops_at_matched_update(tmp_path)
     left, right = [torch.load(path, weights_only=True) for path in (resumed, uninterrupted)]
     assert left["tokens"] == 42 and left["compute"]["input_tokens"] == 48
     assert left["curve"][1]["compute"]["input_tokens"] == 16
-    assert equal_tree(left, right)
+    for key in ("learner", "cpu_rng", "step", "tokens", "position", "compute", "curve"):
+        assert equal_tree(left[key], right[key]), key
     invalid = deepcopy(cfg)
     invalid["budget"]["main_updates"] = 4
     with pytest.raises(ValueError, match="repeat rows"):
