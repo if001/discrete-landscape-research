@@ -17,7 +17,7 @@ from lowbit_learning.lm.memory_profile import ProfiledLearner
 from lowbit_learning.lm.runner import execute, write_json
 
 
-def run_case(args, plan, mode, *, updates=None, resume=None, instrument=True, matrix_pulse=None):
+def run_case(args, plan, mode, *, updates=None, resume=None, instrument=True, matrix_pulse=None, main_updates=None):
     base, source, config, method, rate = setup("P15", 8000000)
     train = config["train"]
     if matrix_pulse is not None:
@@ -27,6 +27,9 @@ def run_case(args, plan, mode, *, updates=None, resume=None, instrument=True, ma
     if args.stage == "verify":
         train["deterministic_replay"] = True
     config["budget"]["smoke_updates"] = plan["updates"] if updates is None else updates
+    if main_updates is not None:
+        max_inputs = main_updates * train["batch_sequences"] * config["model"]["context"]
+        config["budget"].update(main_updates=main_updates, main_tokens=max_inputs + 1)
     if mode == "bf16":
         train["accumulation_dtype"] = "bfloat16"
     samples = plan["samples"] if instrument else []
