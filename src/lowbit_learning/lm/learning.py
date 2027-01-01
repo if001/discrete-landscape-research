@@ -10,7 +10,7 @@ from ..accounting import memory
 from ..quantization import Codes, encode
 from ..signal_state import MatrixSignal
 from ..signals import update_signal
-from ..state_transition import convert_counter_width, residual_transition, transition
+from ..state_transition import convert_counter_width, fine_residual_transition, narrow_fine_residual, residual_transition, transition
 from ..strength import continuous_rms_delta, normalize_signal, rms_displacement
 from .model import Decoder
 
@@ -34,7 +34,7 @@ def calibrated(model):
 
 class Learner:
     def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False,
-                 matrix_pulse=None, matrix_signal=None, matrix_dynamics=None):
+                 matrix_pulse=None, matrix_signal=None, matrix_dynamics=None, matrix_residual=None):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
@@ -56,6 +56,10 @@ class Learner:
                 or matrix_pulse is None or matrix_signal is not None):
             raise ValueError("Continuous matrix probes require unmodified P15 RMS")
         self.matrix_pulse = matrix_pulse
+        if matrix_residual is not None and (matrix_residual not in ("Q-residual", "F32-residual")
+                                           or matrix_pulse is None or matrix_dynamics or matrix_signal):
+            raise ValueError("Fine residuals require the P15 matrix RMS rule")
+        self.matrix_residual = matrix_residual
         self.matrix_dynamics = matrix_dynamics
         self.matrix_master = {}
         self.matrix_distance = {}
@@ -181,7 +185,7 @@ class Learner:
     def discrete_step(self, weights, rate, diagnostic=False):
         mode = "sr" if self.method == "D-SR" else "counter"
         records, names, extended = [], [], {}
-        signal_samples, probe_metrics = {}, {}
+        signal_samples, probe_metrics, residual_boundary = {}, {}, {}
         for name, w in weights.items():
             source = w.grad
             scale = self.scales[name]
@@ -193,6 +197,7 @@ class Learner:
                 w.grad = None
                 continue
             q = self.codes.q[name]
+            fine_residual = self.matrix_residual if name in self.tensor_bounds else None
             bounds = self.tensor_bounds.get(name, BOUNDS)
             signal_stats = {}
             rms = None
@@ -226,10 +231,15 @@ class Learner:
             c = None
             if mode == "counter":
                 if name not in self.codes.counters:
-                    self.codes.counters[name] = torch.zeros_like(q, dtype=torch.float32 if self.residual else q.dtype)
+                    self.codes.counters[name] = torch.zeros_like(q, dtype=torch.float32 if self.residual or fine_residual == "F32-residual" else q.dtype)
                 c = self.codes.counters[name]
             observation = {} if diagnostic and self.counter_diagnostics and c is not None else None
-            if self.residual:
+            if fine_residual:
+                after = fine_residual_transition(q, change, self.codes.rng, bounds, c, width, fine_residual,
+                                                 observations=observation)
+                if observation is not None:
+                    residual_boundary[name] = observation.pop("boundary_evidence_units")
+            elif self.residual:
                 after = residual_transition(q, change, bounds, c, observations=observation)
             else:
                 after = transition(q, change, self.codes.rng, bounds, mode, c, observations=observation, width=width,
@@ -266,7 +276,10 @@ class Learner:
                 if observation is not None:
                     sample = change.flatten()[::stride].abs().clamp_max(1)
                     probabilities = torch.quantile(sample, sample.new_tensor([0.1, 0.5, 0.9]))
-                    if self.residual:
+                    if fine_residual:
+                        units = c.float() / (16 if fine_residual == "Q-residual" else 1)
+                        counts = units.histc(bins=7, min=-4, max=4)
+                    elif self.residual:
                         counts = c.float().histc(bins=7, min=-4, max=4)
                     elif torch.are_deterministic_algorithms_enabled():
                         counts = torch.stack([(c == value).count_nonzero() for value in range(-3, 4)])
@@ -335,6 +348,9 @@ class Learner:
                                   for row in signal_samples.values()]).cpu().tolist()
             for name, row in zip(signal_samples, values, strict=True):
                 result[name].update(zip(keys, row, strict=True))
+        if residual_boundary:
+            for name, units in zip(residual_boundary, torch.stack(list(residual_boundary.values())).cpu().tolist(), strict=True):
+                result[name]["boundary_evidence_units"] = units
         return result | probe_metrics
 
     @torch.no_grad()
@@ -348,6 +364,10 @@ class Learner:
                 after, counter = before, torch.zeros_like(first_counter)
                 lost = old_width * first_counter.to(torch.int16)
                 clamped = torch.zeros_like(before, dtype=torch.bool)
+            elif self.matrix_residual:
+                factor = 16 if self.matrix_residual == "Q-residual" else 1
+                after, counter, lost, clamped = narrow_fine_residual(before, first_counter, bounds, old_width, new_width, factor)
+                lost = lost / factor
             else:
                 after, counter, lost, clamped = convert_counter_width(before, first_counter, bounds, old_width, new_width)
             code_change = (after.to(torch.int16) - before).to(torch.int32)
@@ -446,6 +466,8 @@ class Learner:
             if self.matrix_pulse is not None:
                 result["matrix_pulse"] = self.matrix_pulse
                 result["scales"] = self.scales
+            if self.matrix_residual:
+                result["matrix_residual"] = self.matrix_residual
             if self.matrix_dynamics:
                 result["matrix_dynamics"] = self.matrix_dynamics
                 result["matrix_master"] = self.matrix_master
@@ -461,6 +483,8 @@ class Learner:
             if self.matrix_pulse is not None and (
                     state["matrix_pulse"] != self.matrix_pulse or state["scales"] != self.scales):
                 raise ValueError("Matrix pulse settings or scales differ from the checkpoint")
+            if self.matrix_residual and state["matrix_residual"] != self.matrix_residual:
+                raise ValueError("Matrix residual differs from checkpoint")
             self.codes.restore(state)
             if self.matrix_dynamics:
                 if state["matrix_dynamics"] != self.matrix_dynamics:
@@ -488,6 +512,10 @@ class Learner:
                            "rounding_rng": self.codes.rng.get_state()}, {"integer_codes": 4, "counter": 32 if self.residual else 4})
             result["integer_codes"]["logical_bits"] += 4 * sum(
                 self.codes.q[name].numel() for name in self.tensor_bounds if name in self.codes.q)
+            if self.matrix_residual:
+                bits = 32 if self.matrix_residual == "F32-residual" else 7
+                result["counter"]["logical_bits"] += (bits - 4) * sum(
+                    self.codes.counters[name].numel() for name in self.tensor_bounds if name in self.codes.counters)
             if self.matrix_dynamics:
                 result.update(memory({"matrix_master": self.matrix_master}))
             if self.signal_transform is not None:

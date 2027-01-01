@@ -107,6 +107,9 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     matrix_dynamics = train.get("matrix_dynamics")
     if matrix_dynamics is not None:
         identity["matrix_dynamics"] = matrix_dynamics
+    matrix_residual = train.get("matrix_residual")
+    if matrix_residual:
+        identity["matrix_residual"] = matrix_residual
     width_switch = train.get("matrix_width_switch")
     if width_switch is not None:
         if matrix_pulse is None or matrix_dynamics is not None:
@@ -122,7 +125,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     switch_record = None
     learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
                       counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid, matrix_pulse=matrix_pulse,
-                      matrix_signal=matrix_signal, matrix_dynamics=matrix_dynamics)
+                      matrix_signal=matrix_signal, matrix_dynamics=matrix_dynamics, matrix_residual=matrix_residual)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.
     step = tokens = position = 0
     curve, diagnostics = [], []

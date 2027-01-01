@@ -1,0 +1,13 @@
+{
+  "seeds": [5480, 5481],
+  "budgets": [8000000, 16000000],
+  "smoke_updates": 8,
+  "minimum_gain": 0.05,
+  "max_peak_allocated_ratio": 1.05,
+  "minimum_ppl_improvement": 0.05,
+  "minimum_gap_closure": 0.2,
+  "reference_adamw": {
+    "5480": "E548/20261229T110614Z-main-R0-5480-15786dbb",
+    "5481": "E548/20261229T111705Z-main-R0-5481-e5f3620e"
+  }
+}

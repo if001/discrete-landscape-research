@@ -75,3 +75,54 @@ def convert_counter_width(code, counter, bounds, old_width, new_width, threshold
     # The deficit is signed in code units multiplied by the threshold.
     lost = old_width * counter.to(torch.int16) - (updated - code) * threshold - new_width * pending
     return updated.to(code.dtype), pending.to(counter.dtype), lost, proposed != updated
+
+
+@torch.no_grad()
+def fine_residual_transition(code, displacement, rng, bounds, counter, width, mode, *, observations=None):
+    """Use real evidence or 1/16-unit stochastic evidence at the same pulse threshold."""
+    factor = 16 if mode == "Q-residual" else 1
+    evidence = displacement.clamp(-1., 1.)
+    if factor == 16:
+        magnitude = evidence.abs().mul_(factor)
+        floor = magnitude.floor()
+        draw = torch.rand(code.shape, device=code.device, generator=rng)
+        evidence = ((floor + (draw < magnitude - floor)) * evidence.sign()).to(torch.int16)
+        total = counter.to(torch.int16) + evidence
+    else:
+        # Match the random-stream positions of later vector tensors.
+        torch.rand(code.shape, device=code.device, generator=rng)
+        total = counter + evidence
+    threshold = 4 * factor
+    pulse = (total.abs() >= threshold) * total.sign()
+    residual = total - threshold * pulse
+    low, high = bounds
+    proposed = code.to(torch.int16) + width * pulse.to(torch.int16)
+    updated = proposed.clamp(low, high)
+    outward = ((updated == low) & (residual < 0)) | ((updated == high) & (residual > 0))
+    if observations is not None:
+        observations.update(evidence_count=evidence.count_nonzero(),
+                            cancelled_count=((counter * evidence) < 0).count_nonzero(),
+                            threshold_count=pulse.count_nonzero(),
+                            boundary_discard_count=outward.count_nonzero(),
+                            pulse_clamp_count=(proposed != updated).count_nonzero())
+        discarded = (proposed - updated).abs().double() * (threshold / width) + residual.abs().double() * outward
+        observations["boundary_evidence_units"] = discarded.sum() / factor
+    counter.copy_(residual.masked_fill_(outward, 0))
+    return updated.to(code.dtype)
+
+
+@torch.no_grad()
+def narrow_fine_residual(code, counter, bounds, old_width, new_width, factor):
+    if not 1 <= new_width < old_width <= 255 or old_width % new_width:
+        raise ValueError("Expected a smaller divisor of the old pulse width")
+    threshold = 4 * factor
+    widened = counter.to(torch.int32) if factor == 16 else counter
+    evidence = widened * (old_width // new_width)
+    pulses = torch.div(evidence, threshold, rounding_mode="trunc")
+    proposed = code.to(torch.int32) + pulses.to(torch.int32) * new_width
+    low, high = bounds
+    updated = proposed.clamp(low, high)
+    pending = evidence - pulses * threshold
+    pending.masked_fill_(((updated == low) & (pending < 0)) | ((updated == high) & (pending > 0)), 0)
+    lost = widened * old_width - (updated - code) * threshold - pending * new_width
+    return updated.to(code.dtype), pending.to(counter.dtype), lost, proposed != updated
