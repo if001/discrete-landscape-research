@@ -1,0 +1,19 @@
+{
+  "model": {"layers": 12, "width": 768, "ff_width": 3072, "heads": 12, "context": 512, "vocab": 8192},
+  "expected_parameters": 97647104,
+  "seed": 5480,
+  "confirmation_seed": 5481,
+  "smoke_updates": 8,
+  "budgets": [8000000, 16000000],
+  "relative_gap_reduction_for_confirmation": 0.2,
+  "references_16m": {
+    "5480": {
+      "P15": "E563/20261230T133620Z-main-D-counter-rms-5480-adbcdec1",
+      "R0": "E548/20261229T110614Z-main-R0-5480-15786dbb"
+    },
+    "5481": {
+      "P15": "E564/20261230T185828Z-main-D-counter-rms-5481-c043be4f",
+      "R0": "E548/20261229T111705Z-main-R0-5481-e5f3620e"
+    }
+  }
+}
