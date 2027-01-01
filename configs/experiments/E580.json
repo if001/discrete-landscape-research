@@ -1,0 +1,9 @@
+{
+  "seed": 5480,
+  "updates": 1304,
+  "smoke_updates": 8,
+  "expected_parameters": 16947200,
+  "vector_rate": 0.0003,
+  "matrix_rate": 0.05,
+  "required_nll_gain": 0.05
+}

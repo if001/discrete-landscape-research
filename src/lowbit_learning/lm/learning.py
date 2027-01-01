@@ -181,6 +181,9 @@ class Learner:
                                      actual.abs().mean(), actual.square().mean().sqrt(),
                                      *self.matrix_distance[name])).cpu().tolist(), strict=True))
 
+    def rounding_generator(self, name):
+        return self.codes.rng
+
     @torch.no_grad()
     def discrete_step(self, weights, rate, diagnostic=False):
         mode = "sr" if self.method == "D-SR" else "counter"
@@ -237,7 +240,7 @@ class Learner:
             if self.residual:
                 after = residual_transition(q, change, bounds, c, observations=observation)
             else:
-                after = transition(q, change, self.codes.rng, bounds, mode, c, threshold, observations=observation, width=width,
+                after = transition(q, change, self.rounding_generator(name), bounds, mode, c, threshold, observations=observation, width=width,
                                    measure_clamp=self.matrix_pulse is not None)
             if self.counter_diagnostics:
                 moved = (after != q).count_nonzero()
