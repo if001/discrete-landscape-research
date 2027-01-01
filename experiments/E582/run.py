@@ -46,8 +46,8 @@ def replay(sequence, rule):
     return trajectory
 
 
-def replay_checkpoint_signal(args, baseline, vector, plan):
-    """Freeze one real RMS signal and replay common Bernoulli evidence offline."""
+def frozen_signal(args, baseline, vector, plan, coordinates):
+    """Extract a fixed RMS observation using the next training batch of a saved state."""
     metadata = baseline["config"]["config"]
     train = metadata["train"]
     data = stage_data(args.drive / "data" / metadata["data"]["version"], args.cache)
@@ -71,9 +71,14 @@ def replay_checkpoint_signal(args, baseline, vector, plan):
     pulse = train["matrix_pulse"]
     signal, _ = rms_displacement(grad, model.scales[name]*pulse["signal_scale_multiplier"],
                                  plan["rate"], pulse["epsilon"])
-    stride = max(1, signal.numel() // 96)
-    sample = signal.detach().flatten()[::stride][:96].cpu().clamp(-1,1)
-    initial = model.codes.q[name].flatten()[::stride][:96].cpu()
+    stride = max(1, signal.numel() // coordinates)
+    sample = signal.detach().flatten()[::stride][:coordinates].cpu().clamp(-1,1)
+    initial = model.codes.q[name].flatten()[::stride][:coordinates].cpu()
+    return sample, initial
+
+
+def replay_checkpoint_signal(args, baseline, vector, plan):
+    sample, initial = frozen_signal(args, baseline, vector, plan, 96)
     rng = torch.Generator().manual_seed(6582)
     evidence = ((torch.rand(128, sample.numel(), generator=rng) < sample.abs()) *
                 sample.sign()).to(torch.int8)
