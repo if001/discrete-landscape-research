@@ -34,7 +34,7 @@ def calibrated(model):
 
 class Learner:
     def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False,
-                 matrix_pulse=None, matrix_signal=None, matrix_dynamics=None):
+                 matrix_pulse=None, matrix_signal=None, matrix_dynamics=None, qat_match_discrete_initialization=False):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
@@ -85,6 +85,10 @@ class Learner:
         self.sgd = method in ("SGD", "QAT-SGD")
         self.qat = method in ("R1", "QAT-SGD", "RMS-QAT")
         self.continuous = self.rms_continuous or method in ("R0", "R1", "SGD", "QAT-SGD")
+        if qat_match_discrete_initialization:
+            if method != "R1" or not finer_matrix_grid:
+                raise ValueError("Matching the discrete initialization requires fine-grid AdamW QAT")
+            model = model.to(device)
         if self.continuous:
             with torch.no_grad():
                 for name, p in model.named_parameters():
@@ -295,8 +299,8 @@ class Learner:
                         signal_stats.update(zip(
                             ("sample_completed_waits", "sample_completed_wait_steps", "sample_pending_wait_mean",
                              "sample_moves_matching_update_signal"),
-                            torch.stack((audit["wait_count"], audit["wait_sum"],
-                                         audit["wait_age"].double().mean(), matches)).cpu().tolist(), strict=True))
+                            (audit["wait_count"], audit["wait_sum"],
+                             audit["wait_age"].double().mean(), matches), strict=True))
             if diagnostic:
                 if signal_stats:
                     signal_stats.update(positive_update_fraction=(after > q).float().mean(),

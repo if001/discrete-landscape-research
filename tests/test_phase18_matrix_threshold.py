@@ -21,7 +21,8 @@ def test_matrix_threshold_does_not_change_bias_and_norm_thresholds():
     model = dict(layers=1, width=16, ff_width=32, heads=2, context=8, vocab=32)
     settings = dict(width=4, threshold=1, epsilon=.0048, signal_scale_multiplier=1.)
     learner = Learner(model, 5480, "D-counter-rms", .05, torch.device("cpu"),
-                      finer_matrix_grid=True, minimum_code_rms=.0048, matrix_pulse=settings)
+                      finer_matrix_grid=True, minimum_code_rms=.0048, matrix_pulse=settings,
+                      counter_diagnostics=True)
     weights = learner.discrete_weights(gradients=True)
     for name, value in weights.items():
         learner.codes.q[name].zero_()
@@ -30,7 +31,8 @@ def test_matrix_threshold_does_not_change_bias_and_norm_thresholds():
     # Check exact dispatch independently of random evidence in the real transition.
     from unittest.mock import patch
     with patch("lowbit_learning.lm.learning.transition", wraps=transition) as inspect:
-        learner.discrete_step(weights, .05)
+        diagnostics = learner.discrete_step(weights, .05, diagnostic=True)
     for name, call in zip(weights, inspect.call_args_list, strict=True):
         expected = 1 if name in learner.tensor_bounds else 4
         assert call.args[6] == expected
+    assert diagnostics["embedding.weight"]["sample_completed_waits"] >= 0

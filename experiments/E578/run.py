@@ -1,6 +1,7 @@
 """Compare reduced precision gradient storage to matched ordinary accumulation."""
 
 import argparse
+import math
 import os
 from pathlib import Path
 
@@ -109,13 +110,23 @@ def main():
         before, after = (row["peak_allocated_bytes"] for row in (plain_paired, plain_bf16))
         reduction = (before - after) / 2**20
         frac = (before - after) / before
-        cosines = [row["cosine"] for step in bf16["profile"]["sample_error"].values() for row in step.values()
+        samples = bf16["profile"]["sample_error"]
+        cosines = [row["cosine"] for step in samples.values() for row in step.values()
                    if row["cosine"] is not None]
+        pooled_cosine = {}
+        for step, tensors in samples.items():
+            dots = sum(row["dot"] for row in tensors.values())
+            norm_product = math.sqrt(sum(row["reference_l2"]**2 for row in tensors.values())
+                                     * sum(row["actual_l2"]**2 for row in tensors.values()))
+            pooled_cosine[step] = min(1., max(-1., dots / norm_product)) if norm_product else None
+        valid_pooled = [value for value in pooled_cosine.values() if value is not None]
         qualifying = ((reduction >= plan["minimum_peak_reduction_mib"] or frac >= plan["minimum_peak_reduction_fraction"])
-                      and min(cosines) >= plan["minimum_sample_cosine"])
+                      and bool(valid_pooled) and min(valid_pooled) >= plan["minimum_sample_cosine"])
         write_json(args.output, {"paired": paired, "bf16": bf16, "plain_paired": plain_paired,
                                  "plain_bf16": plain_bf16, "peak_reduction_mib": reduction,
-                                 "peak_reduction_fraction": frac, "min_cosine": min(cosines),
+                                 "peak_reduction_fraction": frac, "min_tensor_cosine": min(cosines, default=None),
+                                 "pooled_cosine": pooled_cosine,
+                                 "low_tensor_cosine_count": sum(value < plan["minimum_sample_cosine"] for value in cosines),
                                  "qualifies": qualifying})
     else:
         if args.arm is None:

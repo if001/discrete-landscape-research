@@ -6,6 +6,7 @@ from contextlib import ExitStack, nullcontext
 import torch
 from torch.nn import functional as F
 
+from ..strength import rms_displacement
 from .memory_profile import ProfiledLearner, SavedTensor, storages
 
 
@@ -100,23 +101,36 @@ class AccumulatingLearner(ProfiledLearner):
             self.snapshot("after batch update", weights, live)
             self.gradient_trace[self.iteration] = {name: values.cpu().tolist()
                                                    for name, values in comparison_gradients.items()}
-            self.sample_error[self.iteration] = gradient_error(expected, actual)
+            self.sample_error[self.iteration] = {
+                name: gradient_error(x, actual[name], *self.signal_settings(name, rate))
+                for name, x in expected.items()}
         return average_loss, records
 
 
+    def signal_settings(self, name, rate):
+        if name in self.tensor_bounds:
+            return (self.scales[name] * self.matrix_pulse["signal_scale_multiplier"],
+                    rate, self.matrix_pulse["epsilon"])
+        return self.scales[name], .05, self.minimum_code_rms
+
+
 @torch.no_grad()
-def gradient_error(expected, actual):
-    rows = {}
-    for name, x in expected.items():
-        y = actual[name]
-        x_norm, y_norm = torch.linalg.vector_norm(x), torch.linalg.vector_norm(y)
-        values = torch.stack(((x-y).norm(), x_norm, y_norm, torch.dot(x,y),
-                              ((x != 0) & (x.sign() == y.sign())).count_nonzero(),
-                              x.count_nonzero(), ((x != 0) & (y == 0)).count_nonzero()))
-        error, a, b, dot, sign, n, lost = values.cpu().tolist()
-        rows[name] = {"relative_l2": error / a if a else None,
-                      "cosine": min(1., max(-1., dot / (a * b))) if a and b else None,
-                      "sign_agreement": sign / n if n else None,
-                      "reference_nonzero": int(n), "nonzero_rounded_to_zero": int(lost),
-                      "sample_rms_relative_delta": (b - a) / a if a else None}
-    return rows
+def gradient_error(reference, actual, scale, strength, floor):
+    reference_signal, _ = rms_displacement(reference, scale, strength, floor)
+    actual_signal, _ = rms_displacement(actual, scale, strength, floor)
+    signal_difference = (actual_signal.clamp(-1, 1) - reference_signal.clamp(-1, 1)).abs()
+    x, y = reference.double(), actual.double()
+    values = torch.stack(((x-y).norm(), x.norm(), y.norm(), torch.dot(x, y),
+                          ((x != 0) & (x.sign() == y.sign())).count_nonzero(),
+                          x.count_nonzero(), ((x != 0) & (y == 0)).count_nonzero(),
+                          signal_difference.mean(), signal_difference.max(),
+                          ((reference_signal.abs() > 1) != (actual_signal.abs() > 1)).double().mean()))
+    error, a, b, dot, sign, n, lost, signal_mae, signal_max, clip = values.cpu().tolist()
+    return {"relative_l2": error / a if a else None,
+            "cosine": min(1., max(-1., dot / (a * b))) if a and b else None,
+            "sign_agreement": sign / n if n else None,
+            "reference_nonzero": int(n), "nonzero_rounded_to_zero": int(lost),
+            "reference_l2": a, "actual_l2": b, "dot": dot,
+            "sample_rms_relative_delta": (b - a) / a if a else None,
+            "sample_rms_signal_mae": signal_mae, "sample_rms_signal_max_abs_difference": signal_max,
+            "sample_rms_signal_clip_disagreement": clip}
