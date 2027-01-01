@@ -1,0 +1,8 @@
+{
+  "seed": 5480,
+  "updates": 1304,
+  "smoke_updates": 8,
+  "rate": 0.0003,
+  "clip_l1_threshold": 0.01,
+  "material_nll_difference": 0.05
+}

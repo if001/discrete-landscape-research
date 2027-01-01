@@ -25,7 +25,7 @@ def test_hybrid_keeps_matrix_update_and_rng_when_given_the_same_gradient():
         assert torch.equal(reference.codes.counters[name], hybrid.codes.counters[name])
         assert torch.equal(reference.generators[name].get_state(), hybrid.generators[name].get_state())
     assert all(name not in hybrid.codes.q and name not in hybrid.codes.counters
-               for name in hybrid.vector_master)
+               for name in hybrid.master_weights)
     clone = MatchedDiscreteLearner(*args, vector_rate=.0003, **settings)
     clone.restore(deepcopy(hybrid.state()))
     assert equal_tree(hybrid.state(), clone.state())
