@@ -13,6 +13,7 @@ from uuid import uuid4
 import torch
 from torch.nn import functional as F
 
+from .compute_accounting import DecoderCompute
 from .data import BatchStream, Packs, batch_data
 from .learning import Learner, WEIGHT_DECAY
 from .scheduling import matching_matrix_checkpoint, matching_schedule_checkpoint, strength_at
@@ -83,6 +84,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     eos = packs.manifest["eos"]
     train = config["train"]
     batch, micro = train["batch_sequences"], train["microbatch_sequences"]
+    compute = DecoderCompute.from_specification(config["model"]) if train.get("compute_accounting") else None
+    sequence_length = rows.shape[1] - 1
     identity = {"dataset_sha256": packs.identity, "model": config["model"],
                 "seed": seed, "method": method, "rate": rate, "batch": batch, "microbatch": micro,
                 "warmup": train["warmup_updates"], "environment": {k: v for k, v in hardware.items() if k != "platform"}}
@@ -147,7 +150,19 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         step, tokens, position = (checkpoint[key] for key in ("step", "tokens", "position"))
         curve, best = checkpoint["curve"], checkpoint["best"]
         diagnostics = checkpoint.get("diagnostic_history", [])
+    if compute is not None:
+        restored_compute = compute.snapshot(position, sequence_length)
+        if position != step * batch:
+            raise ValueError("Checkpoint input position differs from the fixed-batch shape")
+        if resume and checkpoint.get("compute", restored_compute) != restored_compute:
+            raise ValueError("Checkpoint compute accounting is inconsistent with the input shape")
+        curve = [point | {"compute": compute.snapshot(point["step"] * batch, sequence_length)}
+                 for point in curve]
     stream = BatchStream(rows, seed, position)
+
+    def compute_record():
+        return {"compute": compute.snapshot(stream.position, sequence_length)} if compute is not None else {}
+
     run_id = (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + stage + "-" + method +
               "-" + str(seed) + "-" + uuid4().hex[:8])
     run = runs / experiment / run_id
@@ -192,7 +207,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             clock = time.perf_counter()
             result = evaluate(learner, val, eos, micro)
             evaluation_seconds += time.perf_counter() - clock
-            point = {"step": step, "tokens": tokens, **result}
+            point = {"step": step, "tokens": tokens, **result, **compute_record()}
             curve.append(point)
             print(json.dumps(point), flush=True)
         new_best = "evaluate" in flags and (best is None or curve[-1]["nll"] < best["nll"])
@@ -203,7 +218,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
                 best = {**curve[-1], "path": str(path)}
             data = {"identity": identity, "step": step, "tokens": tokens, "position": stream.position,
                     "curve": curve, "best": best, "learner": learner.state(), "cpu_rng": torch.get_rng_state(),
-                    "diagnostic_history": diagnostics,
+                    "diagnostic_history": diagnostics, **compute_record(),
                     "cuda_rng": torch.cuda.get_rng_state(device) if cuda else None}
             if width_switch is not None:
                 data["matrix_switch_record"] = switch_record
@@ -244,6 +259,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
             before = tokens
             clock = time.perf_counter()
             x, y, valid = batch_data(stream.take(batch), eos)
+            if compute is not None and x.shape != (batch, sequence_length):
+                raise ValueError("Input shape differs from the fixed compute convention")
             reaches_eval = not smoke and any(before < n <= before + valid for n in evaluations)
             signal_sample = (step + 1) in sampled_steps or reaches_eval
             scheduled_rate = width_switch["new_strength"] if switch_record is not None else strength_at(
@@ -291,5 +308,5 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         "diagnostic_state_bytes": sum(value.numel() * value.element_size()
                                       for row in learner.audit.values() for value in row.values()),
         "fp32_workspace_tensor_sizes": fp32_workspace, "nominal_group_signal_bits": signal_bits,
-        "training_seconds": train_seconds, "wall_seconds": elapsed, "test_used": False})
+        "training_seconds": train_seconds, "wall_seconds": elapsed, "test_used": False, **compute_record()})
     return run
