@@ -1,0 +1,1661 @@
+{
+  "gains": {
+    "A": 0.00019453119934187413,
+    "B": 0.10536592420892621
+  },
+  "selected": "B",
+  "vector_condition": "B",
+  "fixed_sequences": {
+    "same": {
+      "p15": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16,
+        16,
+        32,
+        32,
+        32,
+        32,
+        48
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16,
+        16,
+        32,
+        32,
+        32,
+        32,
+        48
+      ],
+      "history": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16,
+        32,
+        32,
+        32,
+        48,
+        48,
+        48
+      ]
+    },
+    "alternate": {
+      "p15": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "zero_gap": {
+      "p15": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ],
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ]
+    },
+    "reversal": {
+      "p15": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -16
+      ],
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sparse": {
+      "p15": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ],
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ]
+    },
+    "same_distribution": {
+      "p15": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        32,
+        32
+      ],
+      "direction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "history": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ]
+    }
+  },
+  "checkpoint_signal": {
+    "source_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E580/20270101T185104Z-main-D-counter-rms-5480-cd8b6e6e/checkpoint-0001304.pt",
+    "coordinates": 96,
+    "evidence_steps": 128,
+    "measurements": {
+      "p15": {
+        "moves": 6,
+        "reversals": 0,
+        "code_distance_l1": 96
+      },
+      "direction": {
+        "moves": 6,
+        "reversals": 0,
+        "code_distance_l1": 96
+      },
+      "history": {
+        "moves": 7,
+        "reversals": 0,
+        "code_distance_l1": 112
+      }
+    }
+  },
+  "signal_diagnosis": {
+    "B": 0.23512171690059702,
+    "C": -0.21064209626122832,
+    "R": 0.3485612777028564
+  },
+  "rows": {
+    "R0": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E580/20270101T185104Z-main-D-counter-rms-5480-cd8b6e6e",
+      "done": {
+        "run_id": "20270101T185104Z-main-D-counter-rms-5480-cd8b6e6e",
+        "step": 1304,
+        "tokens": 8003964,
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.061515054592068,
+            "ppl": 8617.19629191447,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 0,
+              "input_tokens": 0,
+              "sequence_length": 512,
+              "core_flops": 0,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.6778359781821885,
+            "ppl": 2159.9405522266716,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 1956,
+              "input_tokens": 1001472,
+              "sequence_length": 512,
+              "core_flops": 89799061929984,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.658910484610598,
+            "ppl": 2119.447000059719,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 3912,
+              "input_tokens": 2002944,
+              "sequence_length": 512,
+              "core_flops": 179598123859968,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.436235905219228,
+            "ppl": 1696.352955440852,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 7824,
+              "input_tokens": 4005888,
+              "sequence_length": 512,
+              "core_flops": 359196247719936,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.741352813711114,
+            "ppl": 846.7053960895371,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 718392495439872,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          }
+        ],
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.741352813711114,
+          "ppl": 846.7053960895371,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 718392495439872,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          },
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E580/20270101T185104Z-main-D-counter-rms-5480-cd8b6e6e/checkpoint-0001304.pt"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E580/20270101T185104Z-main-D-counter-rms-5480-cd8b6e6e/checkpoint-0001304.pt",
+        "checkpoint_bytes": 34794851,
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 16908288,
+            "logical_bits": 135266304
+          },
+          "counter": {
+            "actual_bytes": 16908288,
+            "logical_bits": 67633152
+          },
+          "scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "parameter_rng": {
+            "actual_bytes": 1232,
+            "logical_bits": 9856
+          },
+          "vector_master": {
+            "actual_bytes": 155648,
+            "logical_bits": 1245184
+          },
+          "vector_optimizer": {
+            "actual_bytes": 311500,
+            "logical_bits": 2492000
+          }
+        },
+        "diagnostic_state_bytes": 7280,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "nominal_group_signal_bits": null,
+        "training_seconds": 336.72057498009235,
+        "wall_seconds": 350.8496789120036,
+        "test_used": false,
+        "compute": {
+          "input_sequences": 15648,
+          "input_tokens": 8011776,
+          "sequence_length": 512,
+          "core_flops": 718392495439872,
+          "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+        }
+      },
+      "environment": {
+        "device": "cuda",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "tf32_enabled": true,
+        "forward_dtype": "float32",
+        "gradient_dtype": "float32",
+        "accumulation_dtype": "float32",
+        "gpu": "Tesla T4",
+        "vram_bytes": 15637086208,
+        "capability": [
+          7,
+          5
+        ],
+        "tf32_supported": false
+      },
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ],
+        "matrix_pulse": {
+          "width": 16,
+          "signal_scale_multiplier": 1,
+          "epsilon": 0.0048
+        },
+        "memory_profile": "E580-B"
+      },
+      "configuration": {
+        "experiment": "E580",
+        "arm": "B",
+        "seed": 5480,
+        "vector_rate": 0.0003
+      },
+      "commit": "4fd292fe7fa1202ee464617ba55e59ffe3c8a2cd",
+      "parameters": 16947200,
+      "progress": {
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 334.51765938808967,
+        "training_memory_peaks": {
+          "allocated_bytes": 52201984,
+          "reserved_bytes": 788529152,
+          "peak_allocated_bytes": 699361792,
+          "peak_reserved_bytes": 788529152
+        },
+        "checkpoint_seconds": 1.1528604020058992,
+        "evaluation_seconds": 12.27224994799326
+      }
+    },
+    "A": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T191532Z-main-D-counter-rms-5480-74b37478",
+      "done": {
+        "run_id": "20270101T191532Z-main-D-counter-rms-5480-74b37478",
+        "step": 1304,
+        "tokens": 8003964,
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.061515054592068,
+            "ppl": 8617.19629191447,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 0,
+              "input_tokens": 0,
+              "sequence_length": 512,
+              "core_flops": 0,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.713822223744557,
+            "ppl": 2239.084203982776,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 1956,
+              "input_tokens": 1001472,
+              "sequence_length": 512,
+              "core_flops": 89799061929984,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.672923842552759,
+            "ppl": 2149.3566473523906,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 3912,
+              "input_tokens": 2002944,
+              "sequence_length": 512,
+              "core_flops": 179598123859968,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.402847187216316,
+            "ppl": 1640.6490212823269,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 7824,
+              "input_tokens": 4005888,
+              "sequence_length": 512,
+              "core_flops": 359196247719936,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.741158282511772,
+            "ppl": 846.5407014929846,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 718392495439872,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          }
+        ],
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.741158282511772,
+          "ppl": 846.5407014929846,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 718392495439872,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          },
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T191532Z-main-D-counter-rms-5480-74b37478/checkpoint-0001304.pt"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T191532Z-main-D-counter-rms-5480-74b37478/checkpoint-0001304.pt",
+        "checkpoint_bytes": 34634703,
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 16908288,
+            "logical_bits": 135266304
+          },
+          "counter": {
+            "actual_bytes": 16908288,
+            "logical_bits": 50724864
+          },
+          "scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "parameter_rng": {
+            "actual_bytes": 1232,
+            "logical_bits": 9856
+          },
+          "vector_master": {
+            "actual_bytes": 155648,
+            "logical_bits": 1245184
+          },
+          "vector_optimizer": {
+            "actual_bytes": 311500,
+            "logical_bits": 2492000
+          },
+          "matrix_diagnostic_samples": {
+            "actual_bytes": 17680,
+            "logical_bits": 141440
+          }
+        },
+        "diagnostic_state_bytes": 0,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "nominal_group_signal_bits": null,
+        "training_seconds": 344.09526828015805,
+        "wall_seconds": 358.15834661300323,
+        "test_used": false,
+        "compute": {
+          "input_sequences": 15648,
+          "input_tokens": 8011776,
+          "sequence_length": 512,
+          "core_flops": 718392495439872,
+          "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+        }
+      },
+      "environment": {
+        "device": "cuda",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "tf32_enabled": true,
+        "forward_dtype": "float32",
+        "gradient_dtype": "float32",
+        "accumulation_dtype": "float32",
+        "gpu": "Tesla T4",
+        "vram_bytes": 15637086208,
+        "capability": [
+          7,
+          5
+        ],
+        "tf32_supported": false
+      },
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ],
+        "matrix_pulse": {
+          "width": 16,
+          "signal_scale_multiplier": 1,
+          "epsilon": 0.0048
+        },
+        "memory_profile": "E582-A"
+      },
+      "configuration": {
+        "experiment": "E582",
+        "arm": "A",
+        "seed": 5480,
+        "finite_rule": "direction",
+        "vector": "B"
+      },
+      "commit": "2c4cc2372b2e1c2ea18a72656389feec2612180e",
+      "parameters": 16947200,
+      "progress": {
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 341.7120864891622,
+        "training_memory_peaks": {
+          "allocated_bytes": 52175360,
+          "reserved_bytes": 790626304,
+          "peak_allocated_bytes": 696320512,
+          "peak_reserved_bytes": 790626304
+        },
+        "checkpoint_seconds": 1.0697833490121411,
+        "evaluation_seconds": 12.414527661007014
+      },
+      "matrix_weight_and_state_bytes": 33816576
+    },
+    "B": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T192131Z-main-D-counter-rms-5480-f464d35b",
+      "done": {
+        "run_id": "20270101T192131Z-main-D-counter-rms-5480-f464d35b",
+        "step": 1304,
+        "tokens": 8003964,
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.061515054592068,
+            "ppl": 8617.19629191447,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 0,
+              "input_tokens": 0,
+              "sequence_length": 512,
+              "core_flops": 0,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.671341460301977,
+            "ppl": 2145.958233047375,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 1956,
+              "input_tokens": 1001472,
+              "sequence_length": 512,
+              "core_flops": 89799061929984,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.630953822754094,
+            "ppl": 2061.014925534996,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 3912,
+              "input_tokens": 2002944,
+              "sequence_length": 512,
+              "core_flops": 179598123859968,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.313848323278131,
+            "ppl": 1500.942200071545,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 7824,
+              "input_tokens": 4005888,
+              "sequence_length": 512,
+              "core_flops": 359196247719936,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.635986889502187,
+            "ppl": 762.0307349872678,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 718392495439872,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          }
+        ],
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 6.635986889502187,
+          "ppl": 762.0307349872678,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 718392495439872,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          },
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T192131Z-main-D-counter-rms-5480-f464d35b/checkpoint-0001304.pt"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T192131Z-main-D-counter-rms-5480-f464d35b/checkpoint-0001304.pt",
+        "checkpoint_bytes": 34671247,
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 16908288,
+            "logical_bits": 135266304
+          },
+          "counter": {
+            "actual_bytes": 16908288,
+            "logical_bits": 84541440
+          },
+          "scales_offsets": {
+            "actual_bytes": 720,
+            "logical_bits": 5760
+          },
+          "buffers": {
+            "actual_bytes": 786432,
+            "logical_bits": 6291456
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "parameter_rng": {
+            "actual_bytes": 1232,
+            "logical_bits": 9856
+          },
+          "vector_master": {
+            "actual_bytes": 155648,
+            "logical_bits": 1245184
+          },
+          "vector_optimizer": {
+            "actual_bytes": 311500,
+            "logical_bits": 2492000
+          },
+          "matrix_diagnostic_samples": {
+            "actual_bytes": 17680,
+            "logical_bits": 141440
+          }
+        },
+        "diagnostic_state_bytes": 0,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 67788800,
+          "gradient_bytes": 67788800
+        },
+        "nominal_group_signal_bits": null,
+        "training_seconds": 352.0592356350826,
+        "wall_seconds": 365.9855838950025,
+        "test_used": false,
+        "compute": {
+          "input_sequences": 15648,
+          "input_tokens": 8011776,
+          "sequence_length": 512,
+          "core_flops": 718392495439872,
+          "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+        }
+      },
+      "environment": {
+        "device": "cuda",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "tf32_enabled": true,
+        "forward_dtype": "float32",
+        "gradient_dtype": "float32",
+        "accumulation_dtype": "float32",
+        "gpu": "Tesla T4",
+        "vram_bytes": 15637086208,
+        "capability": [
+          7,
+          5
+        ],
+        "tf32_supported": false
+      },
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 6,
+          "width": 384,
+          "ff_width": 1536,
+          "heads": 6,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ],
+        "matrix_pulse": {
+          "width": 16,
+          "signal_scale_multiplier": 1,
+          "epsilon": 0.0048
+        },
+        "memory_profile": "E582-B"
+      },
+      "configuration": {
+        "experiment": "E582",
+        "arm": "B",
+        "seed": 5480,
+        "finite_rule": "history",
+        "vector": "B"
+      },
+      "commit": "2c4cc2372b2e1c2ea18a72656389feec2612180e",
+      "parameters": 16947200,
+      "progress": {
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 349.7465717440791,
+        "training_memory_peaks": {
+          "allocated_bytes": 52175360,
+          "reserved_bytes": 792723456,
+          "peak_allocated_bytes": 697696768,
+          "peak_reserved_bytes": 792723456
+        },
+        "checkpoint_seconds": 1.0536754799977643,
+        "evaluation_seconds": 12.328455957002006
+      },
+      "matrix_weight_and_state_bytes": 33816576
+    }
+  },
+  "raw": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/session-logs/E582-main-2c4cc23.json",
+  "matrix_diagnostics": {
+    "R0": {
+      "total_matrix_elements": 16908288,
+      "moves": 23955,
+      "pulses": 23955,
+      "evidence": 395365,
+      "opposite_evidence": null,
+      "sample_wait_count": null,
+      "sample_wait_steps": null,
+      "sample_reversals": null,
+      "boundary_discard": 270,
+      "pulse_clamp": 51,
+      "matrix_cumulative_real_l1": 342026.3788342342,
+      "matrix_cumulative_real_l2_squared": 4816.111534307668,
+      "history_histogram": null
+    },
+    "A": {
+      "total_matrix_elements": 16908288,
+      "moves": 24836,
+      "pulses": 24836,
+      "evidence": 400677,
+      "opposite_evidence": 191222,
+      "sample_wait_count": 5936,
+      "sample_wait_steps": 2219906,
+      "sample_reversals": 1770,
+      "boundary_discard": 896,
+      "pulse_clamp": 56,
+      "matrix_cumulative_real_l1": 349649.77183044463,
+      "matrix_cumulative_real_l2_squared": 4923.772993147807,
+      "history_histogram": null
+    },
+    "B": {
+      "total_matrix_elements": 16908288,
+      "moves": 25185,
+      "pulses": 25185,
+      "evidence": 396808,
+      "opposite_evidence": 150219,
+      "sample_wait_count": 6886,
+      "sample_wait_steps": 2385500,
+      "sample_reversals": 1472,
+      "boundary_discard": 785,
+      "pulse_clamp": 161,
+      "matrix_cumulative_real_l1": 370794.96332980244,
+      "matrix_cumulative_real_l2_squared": 5223.852104079213,
+      "history_histogram": [
+        5020283,
+        6870368,
+        5017637
+      ]
+    }
+  },
+  "mass_control": {
+    "tested": true,
+    "calibration": {
+      "target_weighted_real_l1": 244821.85208107214,
+      "p15_weighted_real_l1_at_original_strength": 205421.39542754,
+      "p15_weighted_real_l1_at_matched_strength": 245576.9140512816,
+      "coordinates": 1664,
+      "repeats": 16,
+      "steps": 256,
+      "multiplier": 1.18017578125,
+      "frozen_replay_points": {
+        "0.25": 33669.072051720956,
+        "1.0": 205421.39542754,
+        "4.0": 662201.1270419923,
+        "2.125": 425679.55183512816,
+        "1.1875": 247185.83073419123,
+        "0.71875": 141225.10553446098,
+        "0.953125": 195003.62732888016,
+        "1.0703125": 221458.3916919051,
+        "1.12890625": 234374.02068284157,
+        "1.158203125": 240624.97992857124,
+        "1.1728515625": 244049.64418439785,
+        "1.18017578125": 245576.9140512816
+      }
+    },
+    "candidate": "B",
+    "candidate_gain": 0.22592350906791925,
+    "rows": {
+      "mass_control": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T195730Z-main-D-counter-rms-5480-4442205d",
+        "done": {
+          "run_id": "20270101T195730Z-main-D-counter-rms-5480-4442205d",
+          "step": 1304,
+          "tokens": 8003964,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.061515054592068,
+              "ppl": 8617.19629191447,
+              "evaluation_tokens": 200487,
+              "compute": {
+                "input_sequences": 0,
+                "input_tokens": 0,
+                "sequence_length": 512,
+                "core_flops": 0,
+                "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+              }
+            },
+            {
+              "step": 163,
+              "tokens": 1000480,
+              "nll": 7.672366079611771,
+              "ppl": 2148.158150137267,
+              "evaluation_tokens": 200487,
+              "compute": {
+                "input_sequences": 1956,
+                "input_tokens": 1001472,
+                "sequence_length": 512,
+                "core_flops": 89799061929984,
+                "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+              }
+            },
+            {
+              "step": 326,
+              "tokens": 2001048,
+              "nll": 7.662936340830391,
+              "ppl": 2127.99678750735,
+              "evaluation_tokens": 200487,
+              "compute": {
+                "input_sequences": 3912,
+                "input_tokens": 2002944,
+                "sequence_length": 512,
+                "core_flops": 179598123859968,
+                "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+              }
+            },
+            {
+              "step": 652,
+              "tokens": 4002022,
+              "nll": 7.4918200889817665,
+              "ppl": 1793.3131127066551,
+              "evaluation_tokens": 200487,
+              "compute": {
+                "input_sequences": 7824,
+                "input_tokens": 4005888,
+                "sequence_length": 512,
+                "core_flops": 359196247719936,
+                "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+              }
+            },
+            {
+              "step": 1304,
+              "tokens": 8003964,
+              "nll": 6.861910398570107,
+              "ppl": 955.1901193971287,
+              "evaluation_tokens": 200487,
+              "compute": {
+                "input_sequences": 15648,
+                "input_tokens": 8011776,
+                "sequence_length": 512,
+                "core_flops": 718392495439872,
+                "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+              }
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 6.861910398570107,
+            "ppl": 955.1901193971287,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 718392495439872,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            },
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T195730Z-main-D-counter-rms-5480-4442205d/checkpoint-0001304.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/20270101T195730Z-main-D-counter-rms-5480-4442205d/checkpoint-0001304.pt",
+          "checkpoint_bytes": 34794851,
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 16908288,
+              "logical_bits": 135266304
+            },
+            "counter": {
+              "actual_bytes": 16908288,
+              "logical_bits": 67633152
+            },
+            "scales_offsets": {
+              "actual_bytes": 720,
+              "logical_bits": 5760
+            },
+            "buffers": {
+              "actual_bytes": 786432,
+              "logical_bits": 6291456
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            },
+            "parameter_rng": {
+              "actual_bytes": 1232,
+              "logical_bits": 9856
+            },
+            "vector_master": {
+              "actual_bytes": 155648,
+              "logical_bits": 1245184
+            },
+            "vector_optimizer": {
+              "actual_bytes": 311500,
+              "logical_bits": 2492000
+            }
+          },
+          "diagnostic_state_bytes": 7280,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 67788800,
+            "gradient_bytes": 67788800
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 336.7196779719088,
+          "wall_seconds": 350.8385901369984,
+          "test_used": false,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 718392495439872,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 6,
+            "width": 384,
+            "ff_width": 1536,
+            "heads": 6,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.059008789062500004,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "memory_profile": "E582-R-mass"
+        },
+        "configuration": {
+          "experiment": "E582",
+          "arm": "R-mass",
+          "seed": 5480,
+          "vector": "B",
+          "fitted_multiplier": 1.18017578125
+        },
+        "commit": "2cee595b64feb94161de8722e1eb6f2297ae6761",
+        "parameters": 16947200,
+        "progress": {
+          "timed_tokens_after_warmup": 7954861,
+          "training_seconds_after_warmup": 334.32388057690696,
+          "training_memory_peaks": {
+            "allocated_bytes": 52988416,
+            "reserved_bytes": 788529152,
+            "peak_allocated_bytes": 694970880,
+            "peak_reserved_bytes": 788529152
+          },
+          "checkpoint_seconds": 1.1529678950100788,
+          "evaluation_seconds": 12.254215603992634
+        }
+      }
+    },
+    "raw": "/content/drive/MyDrive/discrete-landscape-research/runs/E582/session-logs/E582-matched-control-2cee595.json",
+    "actual_cumulative_l1": 354552.36628256884
+  }
+}
