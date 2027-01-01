@@ -201,7 +201,9 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     budget = config["budget"]
     smoke = stage == "smoke"
     limit = budget[stage + "_tokens"] if not smoke else math.inf
-    max_steps = step + budget["smoke_updates"] if smoke else math.inf
+    max_steps = step + budget["smoke_updates"] if smoke else budget.get(stage + "_updates", math.inf)
+    if train.get("single_data_pass") and max_steps * batch > len(rows):
+        raise ValueError("The fixed-step budget would repeat rows from the training split")
     evaluations = train["pilot_validation_tokens"] if stage == "pilot" else train["validation_tokens"]
     checkpoints = train["checkpoint_interval_tokens"] if stage in ("main", "diagnosis") else math.inf
     final_checkpoint = str(resume) if resume else None

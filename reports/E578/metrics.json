@@ -1,0 +1,1814 @@
+{
+  "raw": {
+    "verify": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/session-logs/E578-f32-verify-a5f6067.json",
+    "smoke": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/session-logs/E578-bf16-smoke-a5f6067.json"
+  },
+  "verify": {
+    "comparisons": {
+      "paired_to_f32": {
+        "learner": true,
+        "step": true,
+        "tokens": true,
+        "position": true,
+        "cpu_rng": true,
+        "cuda_rng": true,
+        "nll_difference": 0,
+        "passed": true
+      },
+      "f32_replay": {
+        "learner": true,
+        "step": true,
+        "tokens": true,
+        "position": true,
+        "cpu_rng": true,
+        "cuda_rng": true,
+        "nll_difference": 0,
+        "passed": true
+      }
+    },
+    "matched_gradient_samples": true,
+    "runs": {
+      "ordinary": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133148Z-smoke-D-counter-rms-5480-9aea260e",
+        "step": 32,
+        "tokens": 196410,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false,
+          "deterministic_algorithms": true,
+          "cudnn_sdp": false,
+          "flash_sdp": false,
+          "mem_efficient_sdp": false,
+          "math_sdp": true,
+          "cublas_workspace_config": ":4096:8"
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false,
+            "deterministic_algorithms": true,
+            "cudnn_sdp": false,
+            "flash_sdp": false,
+            "mem_efficient_sdp": false,
+            "math_sdp": true,
+            "cublas_workspace_config": ":4096:8"
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-paired"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133148Z-smoke-D-counter-rms-5480-9aea260e/checkpoint-0000032.pt",
+        "checkpoint_bytes": 195932743,
+        "final": {
+          "step": 32,
+          "tokens": 196410,
+          "nll": 7.919197510896904,
+          "ppl": 2749.5636652694507,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 384,
+            "input_tokens": 196608,
+            "sequence_length": 512,
+            "core_flops": 113191849820160,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 53.56881952600452,
+        "timed_tokens_after_warmup": 147307,
+        "training_seconds_after_warmup": 38.41346639400581,
+        "peak_allocated_bytes": 2871839232,
+        "peak_reserved_bytes": 3047161856,
+        "trace_step_32": [
+          {
+            "step": 32,
+            "point": "before decode",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 0,
+              "gradients": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 88374784
+            },
+            "allocated": 285241856,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 2871839232,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "weights ready",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 90471936
+            },
+            "allocated": 677927424,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 703060480,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "saved_for_backward": 1590083588,
+              "other_allocated": 159679996
+            },
+            "allocated": 2337219072,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 2337219072,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 98336768
+            },
+            "allocated": 1076380672,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 2471420416,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 1590083588,
+              "other_allocated": 166757884
+            },
+            "allocated": 2734885376,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 2734885376,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 98336768
+            },
+            "allocated": 1076380672,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 2869086720,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 1590083588,
+              "other_allocated": 166757884
+            },
+            "allocated": 2734885376,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 2734885376,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 98336768
+            },
+            "allocated": 1076380672,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 2869086720,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "before batch update",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 98413056
+            },
+            "allocated": 1076456960,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 1076460544,
+            "preceding_interval_peak_reserved": 3047161856
+          },
+          {
+            "step": 32,
+            "point": "after batch update",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 91575296
+            },
+            "allocated": 679030784,
+            "reserved": 3047161856,
+            "preceding_interval_peak_allocated": 1234272768,
+            "preceding_interval_peak_reserved": 3047161856
+          }
+        ]
+      },
+      "f32": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133324Z-smoke-D-counter-rms-5480-de300721",
+        "step": 32,
+        "tokens": 196410,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false,
+          "deterministic_algorithms": true,
+          "cudnn_sdp": false,
+          "flash_sdp": false,
+          "mem_efficient_sdp": false,
+          "math_sdp": true,
+          "cublas_workspace_config": ":4096:8"
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false,
+            "deterministic_algorithms": true,
+            "cudnn_sdp": false,
+            "flash_sdp": false,
+            "mem_efficient_sdp": false,
+            "math_sdp": true,
+            "cublas_workspace_config": ":4096:8"
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-f32"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133324Z-smoke-D-counter-rms-5480-de300721/checkpoint-0000032.pt",
+        "checkpoint_bytes": 195932743,
+        "final": {
+          "step": 32,
+          "tokens": 196410,
+          "nll": 7.919197510896904,
+          "ppl": 2749.5636652694507,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 384,
+            "input_tokens": 196608,
+            "sequence_length": 512,
+            "core_flops": 113191849820160,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 53.275803590004216,
+        "timed_tokens_after_warmup": 147307,
+        "training_seconds_after_warmup": 38.80322427400097,
+        "peak_allocated_bytes": 2873018880,
+        "peak_reserved_bytes": 3072327680,
+        "trace_step_32": [
+          {
+            "step": 32,
+            "point": "before decode",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 0,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 88243712
+            },
+            "allocated": 285110784,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 2873018880,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "weights ready",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 91127296
+            },
+            "allocated": 678582784,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 703715840,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 1590083588,
+              "other_allocated": 159024636
+            },
+            "allocated": 2336563712,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 2336563712,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 99259392
+            },
+            "allocated": 1077303296,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 2470765056,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 390588416,
+              "saved_for_backward": 1590083588,
+              "other_allocated": 166369788
+            },
+            "allocated": 2734497280,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 2734497280,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 99259392
+            },
+            "allocated": 1077303296,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 2868698624,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 390588416,
+              "saved_for_backward": 1590083588,
+              "other_allocated": 166369788
+            },
+            "allocated": 2734497280,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 2734497280,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 89193472
+            },
+            "allocated": 676648960,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 2868698624,
+            "preceding_interval_peak_reserved": 3072327680
+          },
+          {
+            "step": 32,
+            "point": "after batch update",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 89193472
+            },
+            "allocated": 676648960,
+            "reserved": 3072327680,
+            "preceding_interval_peak_allocated": 676652544,
+            "preceding_interval_peak_reserved": 3072327680
+          }
+        ]
+      },
+      "prefix": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133457Z-smoke-D-counter-rms-5480-944d93d4",
+        "step": 16,
+        "tokens": 98210,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false,
+          "deterministic_algorithms": true,
+          "cudnn_sdp": false,
+          "flash_sdp": false,
+          "mem_efficient_sdp": false,
+          "math_sdp": true,
+          "cublas_workspace_config": ":4096:8"
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false,
+            "deterministic_algorithms": true,
+            "cudnn_sdp": false,
+            "flash_sdp": false,
+            "mem_efficient_sdp": false,
+            "math_sdp": true,
+            "cublas_workspace_config": ":4096:8"
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-f32"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133457Z-smoke-D-counter-rms-5480-944d93d4/checkpoint-0000016.pt",
+        "checkpoint_bytes": 195855559,
+        "final": {
+          "step": 16,
+          "tokens": 98210,
+          "nll": 8.163345427711647,
+          "ppl": 3509.9091316698305,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 192,
+            "input_tokens": 98304,
+            "sequence_length": 512,
+            "core_flops": 56595924910080,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 26.743973663997167,
+        "timed_tokens_after_warmup": 49107,
+        "training_seconds_after_warmup": 12.833655738992093,
+        "peak_allocated_bytes": 2865678848,
+        "peak_reserved_bytes": 3072327680,
+        "trace_step_32": []
+      },
+      "resumed": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133605Z-smoke-D-counter-rms-5480-a1f5dbf4",
+        "step": 32,
+        "tokens": 196410,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false,
+          "deterministic_algorithms": true,
+          "cudnn_sdp": false,
+          "flash_sdp": false,
+          "mem_efficient_sdp": false,
+          "math_sdp": true,
+          "cublas_workspace_config": ":4096:8"
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false,
+            "deterministic_algorithms": true,
+            "cudnn_sdp": false,
+            "flash_sdp": false,
+            "mem_efficient_sdp": false,
+            "math_sdp": true,
+            "cublas_workspace_config": ":4096:8"
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-f32"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133605Z-smoke-D-counter-rms-5480-a1f5dbf4/checkpoint-0000032.pt",
+        "checkpoint_bytes": 195933703,
+        "final": {
+          "step": 32,
+          "tokens": 196410,
+          "nll": 7.919197510896904,
+          "ppl": 2749.5636652694507,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 384,
+            "input_tokens": 196608,
+            "sequence_length": 512,
+            "core_flops": 113191849820160,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 25.758970525999757,
+        "timed_tokens_after_warmup": 98200,
+        "training_seconds_after_warmup": 25.758970525999757,
+        "peak_allocated_bytes": 2867382784,
+        "peak_reserved_bytes": 3042967552,
+        "trace_step_32": []
+      }
+    }
+  },
+  "smoke": {
+    "peak_reduction_mib": 181.2470703125,
+    "peak_reduction_fraction": 0.08556459136138646,
+    "min_tensor_cosine": 0.99999822983651,
+    "pooled_cosine": {
+      "1": 0.9999990872891386,
+      "8": 0.9999989822583628,
+      "16": 0.9999989602553451,
+      "32": 0.9999991353538753
+    },
+    "low_tensor_cosine_count": 0,
+    "qualifies": true,
+    "runs": {
+      "paired": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133657Z-smoke-D-counter-rms-5480-f3fafcee",
+        "step": 32,
+        "tokens": 196410,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-paired"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133657Z-smoke-D-counter-rms-5480-f3fafcee/checkpoint-0000032.pt",
+        "checkpoint_bytes": 195932551,
+        "final": {
+          "step": 32,
+          "tokens": 196410,
+          "nll": 7.9837284493508305,
+          "ppl": 2932.8456706955326,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 384,
+            "input_tokens": 196608,
+            "sequence_length": 512,
+            "core_flops": 113191849820160,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 48.57166426000185,
+        "timed_tokens_after_warmup": 147307,
+        "training_seconds_after_warmup": 35.35803740600386,
+        "peak_allocated_bytes": 2220882432,
+        "peak_reserved_bytes": 2359296000,
+        "trace_step_32": [
+          {
+            "step": 32,
+            "point": "before decode",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 0,
+              "gradients": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 38960640
+            },
+            "allocated": 235827712,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 2220882432,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "weights ready",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 41582080
+            },
+            "allocated": 629037568,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 654170624,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "saved_for_backward": 987283652,
+              "other_allocated": 111064380
+            },
+            "allocated": 1685803520,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 1685803520,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 47087616
+            },
+            "allocated": 1025131520,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 1820004864,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 987283652,
+              "other_allocated": 114210108
+            },
+            "allocated": 2079537664,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 2079537664,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 47087616
+            },
+            "allocated": 1025131520,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 2213739008,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 987283652,
+              "other_allocated": 114210108
+            },
+            "allocated": 2079537664,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 2079537664,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 47087616
+            },
+            "allocated": 1025131520,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 2213739008,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "before batch update",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 390588416,
+              "saved_for_backward": 0,
+              "other_allocated": 47163904
+            },
+            "allocated": 1025207808,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 1025211392,
+            "preceding_interval_peak_reserved": 2359296000
+          },
+          {
+            "step": 32,
+            "point": "after batch update",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 44192768
+            },
+            "allocated": 631648256,
+            "reserved": 2359296000,
+            "preceding_interval_peak_allocated": 1182499328,
+            "preceding_interval_peak_reserved": 2359296000
+          }
+        ]
+      },
+      "bf16": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133818Z-smoke-D-counter-rms-5480-16055adf",
+        "step": 32,
+        "tokens": 196410,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "bfloat16",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "bfloat16",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-bf16"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133818Z-smoke-D-counter-rms-5480-16055adf/checkpoint-0000032.pt",
+        "checkpoint_bytes": 195932551,
+        "final": {
+          "step": 32,
+          "tokens": 196410,
+          "nll": 7.916487917350938,
+          "ppl": 2742.1235497044195,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 384,
+            "input_tokens": 196608,
+            "sequence_length": 512,
+            "core_flops": 113191849820160,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 47.44320142201468,
+        "timed_tokens_after_warmup": 147307,
+        "training_seconds_after_warmup": 34.87228908700854,
+        "peak_allocated_bytes": 2025653760,
+        "peak_reserved_bytes": 2183135232,
+        "trace_step_32": [
+          {
+            "step": 32,
+            "point": "before decode",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 0,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 34176512
+            },
+            "allocated": 231043584,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 2025653760,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "weights ready",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 37125632
+            },
+            "allocated": 624581120,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 649714176,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 987283652,
+              "other_allocated": 105166140
+            },
+            "allocated": 1679905280,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 1679905280,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "microbatch 1 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 195294208,
+              "saved_for_backward": 0,
+              "other_allocated": 44143616
+            },
+            "allocated": 826893312,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 1814106624,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 195294208,
+              "saved_for_backward": 987283652,
+              "other_allocated": 111987004
+            },
+            "allocated": 1882020352,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 1882020352,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "microbatch 2 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 195294208,
+              "saved_for_backward": 0,
+              "other_allocated": 44667904
+            },
+            "allocated": 827417600,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 2016221696,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 forward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 195294208,
+              "saved_for_backward": 987283652,
+              "other_allocated": 112707900
+            },
+            "allocated": 1882741248,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 1882741248,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "microbatch 3 backward",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 40303616
+            },
+            "allocated": 627759104,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 2016942592,
+            "preceding_interval_peak_reserved": 2183135232
+          },
+          {
+            "step": 32,
+            "point": "after batch update",
+            "bytes": {
+              "persistent_gpu": 196867072,
+              "decoded_fp32": 390588416,
+              "gradients": 0,
+              "gradient_accumulators": 0,
+              "saved_for_backward": 0,
+              "other_allocated": 40303616
+            },
+            "allocated": 627759104,
+            "reserved": 2183135232,
+            "preceding_interval_peak_allocated": 627762688,
+            "preceding_interval_peak_reserved": 2183135232
+          }
+        ]
+      },
+      "plain_paired": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133938Z-smoke-D-counter-rms-5480-bb24c04d",
+        "step": 32,
+        "tokens": 196410,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "float32",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-paired"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T133938Z-smoke-D-counter-rms-5480-bb24c04d/checkpoint-0000032.pt",
+        "checkpoint_bytes": 195932551,
+        "final": {
+          "step": 32,
+          "tokens": 196410,
+          "nll": 7.9836327205364315,
+          "ppl": 2932.5649262945403,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 384,
+            "input_tokens": 196608,
+            "sequence_length": 512,
+            "core_flops": 113191849820160,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 47.622440828989056,
+        "timed_tokens_after_warmup": 147307,
+        "training_seconds_after_warmup": 35.131596902996534,
+        "peak_allocated_bytes": 2221144576,
+        "peak_reserved_bytes": 2390753280,
+        "trace_step_32": []
+      },
+      "plain_bf16": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T134059Z-smoke-D-counter-rms-5480-9ddb2443",
+        "step": 32,
+        "tokens": 196410,
+        "commit": "a5f6067bc2bc882dceae991bdf53b9fd9699b97f",
+        "environment": {
+          "device": "cuda",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "bfloat16",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "training_identity": {
+          "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+          "model": {
+            "layers": 12,
+            "width": 768,
+            "ff_width": 3072,
+            "heads": 12,
+            "context": 512,
+            "vocab": 8192
+          },
+          "seed": 5480,
+          "method": "D-counter-rms",
+          "rate": 0.05,
+          "batch": 12,
+          "microbatch": 4,
+          "warmup": 8,
+          "environment": {
+            "device": "cuda",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "tf32_enabled": true,
+            "forward_dtype": "float32",
+            "gradient_dtype": "float32",
+            "accumulation_dtype": "bfloat16",
+            "gpu": "Tesla T4",
+            "vram_bytes": 15637086208,
+            "capability": [
+              7,
+              5
+            ],
+            "tf32_supported": false
+          },
+          "minimum_code_rms": 0.0003,
+          "counter_diagnostics": true,
+          "matrix_grid": [
+            -128,
+            112
+          ],
+          "matrix_pulse": {
+            "width": 16,
+            "signal_scale_multiplier": 1,
+            "epsilon": 0.0048
+          },
+          "matrix_width_switch": {
+            "start_tokens": 8000000,
+            "new_width": 4,
+            "new_strength": 0.2
+          },
+          "memory_profile": "phase18-bf16"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/20270101T134059Z-smoke-D-counter-rms-5480-9ddb2443/checkpoint-0000032.pt",
+        "checkpoint_bytes": 195932551,
+        "final": {
+          "step": 32,
+          "tokens": 196410,
+          "nll": 7.916523450943827,
+          "ppl": 2742.2209889374576,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 384,
+            "input_tokens": 196608,
+            "sequence_length": 512,
+            "core_flops": 113191849820160,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          }
+        },
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "training_seconds": 46.6900503549914,
+        "timed_tokens_after_warmup": 147307,
+        "training_seconds_after_warmup": 34.51540009099335,
+        "peak_allocated_bytes": 2031093248,
+        "peak_reserved_bytes": 2181038080,
+        "trace_step_32": []
+      }
+    },
+    "sample_statistics": {
+      "1": {
+        "nonzero": 65644,
+        "nonzero_rounded_to_zero": 0,
+        "relative_l2": {
+          "min": 0.0010676026934774185,
+          "median": 0.0013475454335923288,
+          "max": 0.0018080467994268786
+        },
+        "sign_agreement": {
+          "min": 0.9960552268244576,
+          "median": 1,
+          "max": 1
+        },
+        "sample_rms_relative_delta": {
+          "min": 0.0000012166076166185511,
+          "median": 0.00008056280489029221,
+          "max": 0.0011893553360265297
+        },
+        "sample_rms_signal_mae": {
+          "min": 0.0000018044767102765036,
+          "median": 0.000038178026443347335,
+          "max": 0.00005044212957727723
+        },
+        "sample_rms_signal_max_abs_difference": {
+          "min": 0.000036347657442092896,
+          "median": 0.0002955310046672821,
+          "max": 0.0008921623229980469
+        },
+        "sample_rms_signal_clip_disagreement": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "cosine": {
+          "min": 0.999998611029474,
+          "median": 0.9999990992101122,
+          "max": 0.9999994645761657
+        }
+      },
+      "8": {
+        "nonzero": 65639,
+        "nonzero_rounded_to_zero": 1,
+        "relative_l2": {
+          "min": 0.001144621294194788,
+          "median": 0.0014420144478222768,
+          "max": 0.001823839776320723
+        },
+        "sign_agreement": {
+          "min": 0.9959758551307847,
+          "median": 1,
+          "max": 1
+        },
+        "sample_rms_relative_delta": {
+          "min": 8.827459521709105e-7,
+          "median": 0.00009351417386606559,
+          "max": 0.0007504436696206869
+        },
+        "sample_rms_signal_mae": {
+          "min": 0.000013362607205635868,
+          "median": 0.000045668559323530644,
+          "max": 0.000054967204050626606
+        },
+        "sample_rms_signal_max_abs_difference": {
+          "min": 0.00022943317890167236,
+          "median": 0.0004010051488876343,
+          "max": 0.0011582672595977783
+        },
+        "sample_rms_signal_clip_disagreement": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "cosine": {
+          "min": 0.999998388341032,
+          "median": 0.9999989680752175,
+          "max": 0.9999995637004044
+        }
+      },
+      "16": {
+        "nonzero": 65099,
+        "nonzero_rounded_to_zero": 0,
+        "relative_l2": {
+          "min": 0.0010992471952671991,
+          "median": 0.0014355996576633646,
+          "max": 0.0019463393010273014
+        },
+        "sign_agreement": {
+          "min": 0.9973958333333334,
+          "median": 1,
+          "max": 1
+        },
+        "sample_rms_relative_delta": {
+          "min": 2.601470647289741e-7,
+          "median": 0.0001039691121360994,
+          "max": 0.0005860152247937853
+        },
+        "sample_rms_signal_mae": {
+          "min": 0.000009890281944535673,
+          "median": 0.00004477474794839509,
+          "max": 0.00005636248897644691
+        },
+        "sample_rms_signal_max_abs_difference": {
+          "min": 0.0002393573522567749,
+          "median": 0.000395260751247406,
+          "max": 0.001070559024810791
+        },
+        "sample_rms_signal_clip_disagreement": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "cosine": {
+          "min": 0.99999822983651,
+          "median": 0.9999989763556636,
+          "max": 0.9999994485481033
+        }
+      },
+      "32": {
+        "nonzero": 60999,
+        "nonzero_rounded_to_zero": 0,
+        "relative_l2": {
+          "min": 0.0011502887472367293,
+          "median": 0.0015203520173722282,
+          "max": 0.0019407367288939907
+        },
+        "sign_agreement": {
+          "min": 0.9947916666666666,
+          "median": 1,
+          "max": 1
+        },
+        "sample_rms_relative_delta": {
+          "min": 0.0000012880485834881355,
+          "median": 0.00011008131931783978,
+          "max": 0.0009893033891703775
+        },
+        "sample_rms_signal_mae": {
+          "min": 0,
+          "median": 0.00004252572398399934,
+          "max": 0.00005751498247263953
+        },
+        "sample_rms_signal_max_abs_difference": {
+          "min": 0,
+          "median": 0.0004212111234664917,
+          "max": 0.0011380016803741455
+        },
+        "sample_rms_signal_clip_disagreement": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "cosine": {
+          "min": 0.9999982833845685,
+          "median": 0.9999988497650651,
+          "max": 0.9999994862194401
+        }
+      }
+    }
+  }
+}
