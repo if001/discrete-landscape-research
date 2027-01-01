@@ -16,9 +16,12 @@ from lowbit_learning.lm.memory_profile import ProfiledLearner
 from lowbit_learning.lm.runner import execute, write_json
 
 
-def run_case(args, plan, mode, *, updates=None, resume=None, instrument=True):
+def run_case(args, plan, mode, *, updates=None, resume=None, instrument=True, matrix_pulse=None):
     base, source, config, method, rate = setup("P15", 8000000)
     train = config["train"]
+    if matrix_pulse is not None:
+        train["matrix_pulse"].update(matrix_pulse)
+        train.pop("matrix_width_switch")
     train.update(compute_accounting=True, memory_profile=f"phase18-{mode}")
     if args.stage == "verify":
         train["deterministic_replay"] = True

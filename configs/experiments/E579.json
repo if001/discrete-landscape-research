@@ -1,0 +1,6 @@
+{
+  "quality_seed": 5480,
+  "independent_seed": 5481,
+  "pulse_nll_gain": 0.05,
+  "accumulation_max_ppl_ratio": 1.05
+}
