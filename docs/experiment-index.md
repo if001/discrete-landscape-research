@@ -100,5 +100,7 @@
 | E577 | 同一FLOPsでの16.9Mと97.6M | 完了 | H96 | [レポート](../reports/E577/report.md)（約4.613 PFLOPsで16.9MのAdamW 114.2、P15 219.2） |
 | E578 | 勾配のBF16分離累積 | 完了 | H97 | [レポート](../reports/E578/report.md)（FP32照合一致、BF16でピークallocatedを181.25 MiB削減） |
 | E579 | BF16累積の8M品質確認 | 完了 | H97、H98 | [レポート](../reports/E579/report.md)（PPL比1.003、ピークallocated削減185.68 MiB。独立seedと統合は見送り） |
+| E580 | Normとbiasの固定格子AdamW | 完了 | H99 | [レポート](../reports/E580/report.md)（8MでP15 997.9、Hybrid 846.7、全体QAT 597.5） |
+| E581 | AdamW信号と即時丸め・カウンタ | 完了 | H100、H101 | [レポート](../reports/E581/report.md)（8MでSR 669.3、カウンタ 1,045.2、Hybrid P15 846.7） |
 
 残りの実験は実験計画に基づき順次追加する。結果が存在する場合のみ、レポートへのリンクと主要結果を記入する。
