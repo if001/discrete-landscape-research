@@ -1,0 +1,7 @@
+{
+  "updates": 32,
+  "resume_prefix_updates": 16,
+  "ordinary_samples": [1, 2, 8, 16, 32],
+  "paired_samples": [1, 2, 8, 16, 32],
+  "maximum_sampled_gradient_error": 1e-6
+}

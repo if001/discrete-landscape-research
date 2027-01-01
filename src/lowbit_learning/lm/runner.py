@@ -54,7 +54,7 @@ def evaluate(learner, rows, eos, microbatch):
     return {"nll": nll, "ppl": math.exp(nll), "evaluation_tokens": count}
 
 
-def execute(config, experiment, dataset, runs, method, seed, rate, stage, device, resume=None):
+def execute(config, experiment, dataset, runs, method, seed, rate, stage, device, resume=None, *, learner_factory=Learner):
     device = torch.device(device)
     if device.type == "cpu":
         torch.set_num_threads(min(torch.get_num_threads(), 4))
@@ -119,8 +119,10 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
                 or width_switch["start_tokens"] <= 0 or not 0 < width_switch["new_strength"] <= 1):
             raise ValueError("Invalid matrix-width switch")
         identity["matrix_width_switch"] = width_switch
+    if "memory_profile" in train:
+        identity["memory_profile"] = train["memory_profile"]
     switch_record = None
-    learner = Learner(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
+    learner = learner_factory(config["model"], seed, method, rate, device, minimum_code_rms=rms_floor,
                       counter_diagnostics=observe_counter, finer_matrix_grid=finer_matrix_grid, matrix_pulse=matrix_pulse,
                       matrix_signal=matrix_signal, matrix_dynamics=matrix_dynamics)
     train_seconds = evaluation_seconds = checkpoint_seconds = 0.

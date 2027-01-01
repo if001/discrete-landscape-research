@@ -1,0 +1,1707 @@
+{
+  "A": {
+    "rows": {
+      "R0": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111159Z-smoke-R0-5480-ad3ec444",
+        "done": {
+          "run_id": "20270101T111159Z-smoke-R0-5480-ad3ec444",
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.184905565494894,
+              "ppl": 9748.859331383821,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.7202240425423465,
+              "ppl": 2253.4643959089044,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.7202240425423465,
+            "ppl": 2253.4643959089044,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111159Z-smoke-R0-5480-ad3ec444/checkpoint-0000032.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111159Z-smoke-R0-5480-ad3ec444/checkpoint-0000032.pt",
+          "checkpoint_bytes": 1173528912,
+          "capacity": {
+            "weights": {
+              "actual_bytes": 390588416,
+              "logical_bits": 3124707328
+            },
+            "optimizer": {
+              "actual_bytes": 781177428,
+              "logical_bits": 6249419424
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "qat_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            },
+            "rms_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            }
+          },
+          "diagnostic_state_bytes": 0,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 0,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 44.15052462300628,
+          "wall_seconds": 78.28210749100072,
+          "test_used": false
+        },
+        "peak_observed": {
+          "step": 2,
+          "point": "microbatch 2 backward",
+          "bytes": {
+            "persistent_gpu": 1173338708,
+            "decoded_fp32": 0,
+            "gradients": 390588416,
+            "saved_for_backward": 0,
+            "other_allocated": 30353836
+          },
+          "allocated": 1594280960,
+          "reserved": 2959081472,
+          "preceding_interval_peak_allocated": 2785247744,
+          "preceding_interval_peak_reserved": 2959081472
+        },
+        "peak_reserved": 2959081472,
+        "max_retained_gradient_bytes": 390588416,
+        "profile": {
+          "trace": [
+            {
+              "step": 32,
+              "point": "before decode",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 22226860
+              },
+              "allocated": 1195565568,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 2782888448,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "weights ready",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 22226860
+              },
+              "allocated": 1195565568,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 1195565568,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 forward",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 987283652,
+                "other_allocated": 91447016
+              },
+              "allocated": 2252069376,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 2252069376,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 backward",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 28518828
+              },
+              "allocated": 1592445952,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 2386270720,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 forward",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 390588416,
+                "saved_for_backward": 987283652,
+                "other_allocated": 97476328
+              },
+              "allocated": 2648687104,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 2648687104,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 backward",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 28518828
+              },
+              "allocated": 1592445952,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 2782888448,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 forward",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 390588416,
+                "saved_for_backward": 987283652,
+                "other_allocated": 97476328
+              },
+              "allocated": 2648687104,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 2648687104,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 backward",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 28518828
+              },
+              "allocated": 1592445952,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 2782888448,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "before batch update",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 28595116
+              },
+              "allocated": 1592522240,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 1592525824,
+              "preceding_interval_peak_reserved": 2959081472
+            },
+            {
+              "step": 32,
+              "point": "after batch update",
+              "bytes": {
+                "persistent_gpu": 1173338708,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 22303660
+              },
+              "allocated": 1195642368,
+              "reserved": 2959081472,
+              "preceding_interval_peak_allocated": 1592522240,
+              "preceding_interval_peak_reserved": 2959081472
+            }
+          ]
+        }
+      },
+      "P15": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111320Z-smoke-D-counter-rms-5480-a66114a8",
+        "done": {
+          "run_id": "20270101T111320Z-smoke-D-counter-rms-5480-a66114a8",
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.187124888007078,
+              "ppl": 9770.519220615683,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.96977036696893,
+              "ppl": 2892.1931448816676,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.96977036696893,
+            "ppl": 2892.1931448816676,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111320Z-smoke-D-counter-rms-5480-a66114a8/checkpoint-0000032.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111320Z-smoke-D-counter-rms-5480-a66114a8/checkpoint-0000032.pt",
+          "checkpoint_bytes": 195885813,
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 97647104,
+              "logical_bits": 780658688
+            },
+            "counter": {
+              "actual_bytes": 97647104,
+              "logical_bits": 390588416
+            },
+            "scales_offsets": {
+              "actual_bytes": 1392,
+              "logical_bits": 11136
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            }
+          },
+          "diagnostic_state_bytes": 41720,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 390588416,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 48.92316906000269,
+          "wall_seconds": 79.04532319899954,
+          "test_used": false
+        },
+        "peak_observed": {
+          "step": 32,
+          "point": "before decode",
+          "bytes": {
+            "persistent_gpu": 196867072,
+            "decoded_fp32": 0,
+            "gradients": 0,
+            "saved_for_backward": 0,
+            "other_allocated": 35618304
+          },
+          "allocated": 232485376,
+          "reserved": 2411724800,
+          "preceding_interval_peak_allocated": 2220882432,
+          "preceding_interval_peak_reserved": 2411724800
+        },
+        "peak_reserved": 2411724800,
+        "max_retained_gradient_bytes": 390588416,
+        "profile": {
+          "trace": [
+            {
+              "step": 32,
+              "point": "before decode",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 35618304
+              },
+              "allocated": 232485376,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 2220882432,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "weights ready",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 38239744
+              },
+              "allocated": 625695232,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 650828288,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 987283652,
+                "other_allocated": 106149180
+              },
+              "allocated": 1680888320,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 1680888320,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 47153152
+              },
+              "allocated": 1025197056,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 1815089664,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 987283652,
+                "other_allocated": 115062076
+              },
+              "allocated": 2080389632,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 2080389632,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 47153152
+              },
+              "allocated": 1025197056,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 2214590976,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 987283652,
+                "other_allocated": 115062076
+              },
+              "allocated": 2080389632,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 2080389632,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 47153152
+              },
+              "allocated": 1025197056,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 2214590976,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "before batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 47229440
+              },
+              "allocated": 1025273344,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 1025276928,
+              "preceding_interval_peak_reserved": 2411724800
+            },
+            {
+              "step": 32,
+              "point": "after batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 40282624
+              },
+              "allocated": 627738112,
+              "reserved": 2411724800,
+              "preceding_interval_peak_allocated": 1182564352,
+              "preceding_interval_peak_reserved": 2411724800
+            }
+          ]
+        }
+      }
+    }
+  },
+  "B": {
+    "rows": {
+      "paired": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111445Z-smoke-D-counter-rms-5480-3e38911f",
+        "done": {
+          "run_id": "20270101T111445Z-smoke-D-counter-rms-5480-3e38911f",
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.187124829555657,
+              "ppl": 9770.518649514963,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.919197510896904,
+              "ppl": 2749.5636652694507,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.919197510896904,
+            "ppl": 2749.5636652694507,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111445Z-smoke-D-counter-rms-5480-3e38911f/checkpoint-0000032.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111445Z-smoke-D-counter-rms-5480-3e38911f/checkpoint-0000032.pt",
+          "checkpoint_bytes": 195932423,
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 97647104,
+              "logical_bits": 780658688
+            },
+            "counter": {
+              "actual_bytes": 97647104,
+              "logical_bits": 390588416
+            },
+            "scales_offsets": {
+              "actual_bytes": 1392,
+              "logical_bits": 11136
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            },
+            "profile_rng": {
+              "actual_bytes": 2384,
+              "logical_bits": 19072
+            }
+          },
+          "diagnostic_state_bytes": 41720,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 390588416,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 55.42462075900767,
+          "wall_seconds": 92.71305662799932,
+          "test_used": false
+        },
+        "peak_observed": {
+          "step": 32,
+          "point": "before decode",
+          "bytes": {
+            "persistent_gpu": 196867072,
+            "decoded_fp32": 0,
+            "gradients": 0,
+            "saved_for_backward": 0,
+            "other_allocated": 88374784
+          },
+          "allocated": 285241856,
+          "reserved": 3047161856,
+          "preceding_interval_peak_allocated": 2871839232,
+          "preceding_interval_peak_reserved": 3047161856
+        },
+        "peak_reserved": 3047161856,
+        "max_retained_gradient_bytes": 390588416,
+        "profile": {
+          "trace": [
+            {
+              "step": 32,
+              "point": "before decode",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 88374784
+              },
+              "allocated": 285241856,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 2871839232,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "weights ready",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 90471936
+              },
+              "allocated": 677927424,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 703060480,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 159679996
+              },
+              "allocated": 2337219072,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 2337219072,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 98336768
+              },
+              "allocated": 1076380672,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 2471420416,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 166757884
+              },
+              "allocated": 2734885376,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 2734885376,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 98336768
+              },
+              "allocated": 1076380672,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 2869086720,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 166757884
+              },
+              "allocated": 2734885376,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 2734885376,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 98336768
+              },
+              "allocated": 1076380672,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 2869086720,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "before batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 98413056
+              },
+              "allocated": 1076456960,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 1076460544,
+              "preceding_interval_peak_reserved": 3047161856
+            },
+            {
+              "step": 32,
+              "point": "after batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 91575296
+              },
+              "allocated": 679030784,
+              "reserved": 3047161856,
+              "preceding_interval_peak_allocated": 1234272768,
+              "preceding_interval_peak_reserved": 3047161856
+            }
+          ]
+        }
+      },
+      "stream": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111620Z-smoke-D-counter-rms-5480-aa50b7ff",
+        "done": {
+          "run_id": "20270101T111620Z-smoke-D-counter-rms-5480-aa50b7ff",
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.187124829555657,
+              "ppl": 9770.518649514963,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.919197510896904,
+              "ppl": 2749.5636652694507,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.919197510896904,
+            "ppl": 2749.5636652694507,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111620Z-smoke-D-counter-rms-5480-aa50b7ff/checkpoint-0000032.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111620Z-smoke-D-counter-rms-5480-aa50b7ff/checkpoint-0000032.pt",
+          "checkpoint_bytes": 195932423,
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 97647104,
+              "logical_bits": 780658688
+            },
+            "counter": {
+              "actual_bytes": 97647104,
+              "logical_bits": 390588416
+            },
+            "scales_offsets": {
+              "actual_bytes": 1392,
+              "logical_bits": 11136
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            },
+            "profile_rng": {
+              "actual_bytes": 2384,
+              "logical_bits": 19072
+            }
+          },
+          "diagnostic_state_bytes": 41720,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 390588416,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 52.8230460349987,
+          "wall_seconds": 90.83487662199877,
+          "test_used": false
+        },
+        "peak_observed": {
+          "step": 32,
+          "point": "before decode",
+          "bytes": {
+            "persistent_gpu": 196867072,
+            "decoded_fp32": 0,
+            "gradients": 0,
+            "saved_for_backward": 0,
+            "other_allocated": 88243712
+          },
+          "allocated": 285110784,
+          "reserved": 3072327680,
+          "preceding_interval_peak_allocated": 2873018880,
+          "preceding_interval_peak_reserved": 3072327680
+        },
+        "peak_reserved": 3072327680,
+        "max_retained_gradient_bytes": 390588416,
+        "profile": {
+          "trace": [
+            {
+              "step": 32,
+              "point": "before decode",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 88243712
+              },
+              "allocated": 285110784,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2873018880,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "weights ready",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 91127296
+              },
+              "allocated": 678582784,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 703715840,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 159024636
+              },
+              "allocated": 2336563712,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2336563712,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 98992128
+              },
+              "allocated": 1077036032,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2470765056,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 166102524
+              },
+              "allocated": 2734230016,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2734230016,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 98992128
+              },
+              "allocated": 1077036032,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2868431360,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 166102524
+              },
+              "allocated": 2734230016,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2734230016,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 88658944
+              },
+              "allocated": 676114432,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2868431360,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "before batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 88658944
+              },
+              "allocated": 676114432,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 676118016,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 32,
+              "point": "after batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 88658944
+              },
+              "allocated": 676114432,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 676114432,
+              "preceding_interval_peak_reserved": 3072327680
+            }
+          ]
+        }
+      },
+      "prefix": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111753Z-smoke-D-counter-rms-5480-15fc8956",
+        "done": {
+          "run_id": "20270101T111753Z-smoke-D-counter-rms-5480-15fc8956",
+          "step": 16,
+          "tokens": 98210,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.187124829555657,
+              "ppl": 9770.518649514963,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 16,
+              "tokens": 98210,
+              "nll": 8.163345427711647,
+              "ppl": 3509.9091316698305,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 16,
+            "tokens": 98210,
+            "nll": 8.163345427711647,
+            "ppl": 3509.9091316698305,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111753Z-smoke-D-counter-rms-5480-15fc8956/checkpoint-0000016.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111753Z-smoke-D-counter-rms-5480-15fc8956/checkpoint-0000016.pt",
+          "checkpoint_bytes": 195855303,
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 97647104,
+              "logical_bits": 780658688
+            },
+            "counter": {
+              "actual_bytes": 97647104,
+              "logical_bits": 390588416
+            },
+            "scales_offsets": {
+              "actual_bytes": 1392,
+              "logical_bits": 11136
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            },
+            "profile_rng": {
+              "actual_bytes": 2384,
+              "logical_bits": 19072
+            }
+          },
+          "diagnostic_state_bytes": 41720,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 390588416,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 26.864498210998136,
+          "wall_seconds": 64.97837196599903,
+          "test_used": false
+        },
+        "peak_observed": {
+          "step": 16,
+          "point": "microbatch 2 backward",
+          "bytes": {
+            "persistent_gpu": 196867072,
+            "decoded_fp32": 390588416,
+            "gradients": 390588416,
+            "saved_for_backward": 0,
+            "other_allocated": 95059968
+          },
+          "allocated": 1073103872,
+          "reserved": 3072327680,
+          "preceding_interval_peak_allocated": 2865678848,
+          "preceding_interval_peak_reserved": 3072327680
+        },
+        "peak_reserved": 3072327680,
+        "max_retained_gradient_bytes": 390588416,
+        "profile": {
+          "trace": [
+            {
+              "step": 16,
+              "point": "before decode",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 84049408
+              },
+              "allocated": 280916480,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2864630272,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "weights ready",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 87981568
+              },
+              "allocated": 675437056,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 700570112,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "microbatch 1 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 156665340
+              },
+              "allocated": 2334204416,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2334204416,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "microbatch 1 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 95059968
+              },
+              "allocated": 1073103872,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2468405760,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "microbatch 2 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 163350012
+              },
+              "allocated": 2731477504,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2731477504,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "microbatch 2 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 95059968
+              },
+              "allocated": 1073103872,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2865678848,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "microbatch 3 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 163350012
+              },
+              "allocated": 2731477504,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2731477504,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "microbatch 3 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 83022848
+              },
+              "allocated": 670478336,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 2865678848,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "before batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 83022848
+              },
+              "allocated": 670478336,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 670481920,
+              "preceding_interval_peak_reserved": 3072327680
+            },
+            {
+              "step": 16,
+              "point": "after batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 83022848
+              },
+              "allocated": 670478336,
+              "reserved": 3072327680,
+              "preceding_interval_peak_allocated": 670478336,
+              "preceding_interval_peak_reserved": 3072327680
+            }
+          ]
+        }
+      },
+      "resumed": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111900Z-smoke-D-counter-rms-5480-40913e6a",
+        "done": {
+          "run_id": "20270101T111900Z-smoke-D-counter-rms-5480-40913e6a",
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.187124829555657,
+              "ppl": 9770.518649514963,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 16,
+              "tokens": 98210,
+              "nll": 8.163345427711647,
+              "ppl": 3509.9091316698305,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.919197510896904,
+              "ppl": 2749.5636652694507,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.919197510896904,
+            "ppl": 2749.5636652694507,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111900Z-smoke-D-counter-rms-5480-40913e6a/checkpoint-0000032.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111900Z-smoke-D-counter-rms-5480-40913e6a/checkpoint-0000032.pt",
+          "checkpoint_bytes": 195933319,
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 97647104,
+              "logical_bits": 780658688
+            },
+            "counter": {
+              "actual_bytes": 97647104,
+              "logical_bits": 390588416
+            },
+            "scales_offsets": {
+              "actual_bytes": 1392,
+              "logical_bits": 11136
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            },
+            "profile_rng": {
+              "actual_bytes": 2384,
+              "logical_bits": 19072
+            }
+          },
+          "diagnostic_state_bytes": 41720,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 390588416,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 25.83776181099347,
+          "wall_seconds": 45.14335614099946,
+          "test_used": false
+        },
+        "peak_observed": {
+          "step": 32,
+          "point": "before decode",
+          "bytes": {
+            "persistent_gpu": 196867072,
+            "decoded_fp32": 0,
+            "gradients": 0,
+            "saved_for_backward": 0,
+            "other_allocated": 82214400
+          },
+          "allocated": 279081472,
+          "reserved": 3042967552,
+          "preceding_interval_peak_allocated": 2867382784,
+          "preceding_interval_peak_reserved": 3042967552
+        },
+        "peak_reserved": 3042967552,
+        "max_retained_gradient_bytes": 390588416,
+        "profile": {
+          "trace": [
+            {
+              "step": 32,
+              "point": "before decode",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 0,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 82214400
+              },
+              "allocated": 279081472,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 2867382784,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "weights ready",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 86605312
+              },
+              "allocated": 674060800,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 699193856,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 153716220
+              },
+              "allocated": 2331255296,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 2331255296,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "microbatch 1 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 92897280
+              },
+              "allocated": 1070941184,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 2465456640,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 160007676
+              },
+              "allocated": 2728135168,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 2728135168,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "microbatch 2 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 0,
+                "other_allocated": 92897280
+              },
+              "allocated": 1070941184,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 2862336512,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 forward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 390588416,
+                "saved_for_backward": 1590083588,
+                "other_allocated": 160007676
+              },
+              "allocated": 2728135168,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 2728135168,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "microbatch 3 backward",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 85709824
+              },
+              "allocated": 673165312,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 2862336512,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "before batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 85709824
+              },
+              "allocated": 673165312,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 673168896,
+              "preceding_interval_peak_reserved": 3042967552
+            },
+            {
+              "step": 32,
+              "point": "after batch update",
+              "bytes": {
+                "persistent_gpu": 196867072,
+                "decoded_fp32": 390588416,
+                "gradients": 0,
+                "saved_for_backward": 0,
+                "other_allocated": 85709824
+              },
+              "allocated": 673165312,
+              "reserved": 3042967552,
+              "preceding_interval_peak_allocated": 673165312,
+              "preceding_interval_peak_reserved": 3042967552
+            }
+          ]
+        }
+      }
+    },
+    "ordinary_and_stream": {
+      "learner": true,
+      "step": true,
+      "tokens": true,
+      "position": true,
+      "cpu_rng": true,
+      "cuda_rng": true,
+      "nll_difference": 0.0
+    },
+    "stream_replay": {
+      "learner": true,
+      "step": true,
+      "tokens": true,
+      "position": true,
+      "cpu_rng": true,
+      "cuda_rng": true,
+      "nll_difference": 0.0
+    },
+    "max_sampled_gradient_difference": 0.0,
+    "passed": true
+  },
+  "A-control": {
+    "rows": {
+      "R0": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111957Z-smoke-R0-5480-6994ee1b",
+        "done": {
+          "run_id": "20270101T111957Z-smoke-R0-5480-6994ee1b",
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.184905565494894,
+              "ppl": 9748.859331383821,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.720231271034718,
+              "ppl": 2253.4806851179733,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.720231271034718,
+            "ppl": 2253.4806851179733,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111957Z-smoke-R0-5480-6994ee1b/checkpoint-0000032.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111957Z-smoke-R0-5480-6994ee1b/checkpoint-0000032.pt",
+          "checkpoint_bytes": 1173528848,
+          "capacity": {
+            "weights": {
+              "actual_bytes": 390588416,
+              "logical_bits": 3124707328
+            },
+            "optimizer": {
+              "actual_bytes": 781177428,
+              "logical_bits": 6249419424
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "qat_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            },
+            "rms_scales_offsets": {
+              "actual_bytes": 0,
+              "logical_bits": 0
+            }
+          },
+          "diagnostic_state_bytes": 0,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 0,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 43.27106647200526,
+          "wall_seconds": 77.34407524599919,
+          "test_used": false
+        },
+        "progress": {
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.184905565494894,
+              "ppl": 9748.859331383821,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.720231271034718,
+              "ppl": 2253.4806851179733,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.720231271034718,
+            "ppl": 2253.4806851179733,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111957Z-smoke-R0-5480-6994ee1b/checkpoint-0000032.pt"
+          },
+          "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T111957Z-smoke-R0-5480-6994ee1b/checkpoint-0000032.pt",
+          "training_seconds": 43.27106647200526,
+          "evaluation_seconds": 29.41135963600027,
+          "checkpoint_seconds": 4.598835492999569,
+          "memory_before_training": {
+            "allocated_bytes": 392685568,
+            "reserved_bytes": 583008256,
+            "peak_allocated_bytes": 538318848,
+            "peak_reserved_bytes": 583008256
+          },
+          "memory_after_warmup": {
+            "allocated_bytes": 1195565568,
+            "reserved_bytes": 2959081472,
+            "peak_allocated_bytes": 2785247744,
+            "peak_reserved_bytes": 2959081472
+          },
+          "training_memory_peaks": {
+            "allocated_bytes": 1195565568,
+            "reserved_bytes": 2959081472,
+            "peak_allocated_bytes": 2785247744,
+            "peak_reserved_bytes": 2959081472
+          },
+          "timed_tokens_after_warmup": 147307,
+          "training_seconds_after_warmup": 31.868926964005368
+        }
+      },
+      "P15": {
+        "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T112117Z-smoke-D-counter-rms-5480-774dccb7",
+        "done": {
+          "run_id": "20270101T112117Z-smoke-D-counter-rms-5480-774dccb7",
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.187124888007078,
+              "ppl": 9770.519220615683,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.96977036696893,
+              "ppl": 2892.1931448816676,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.96977036696893,
+            "ppl": 2892.1931448816676,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T112117Z-smoke-D-counter-rms-5480-774dccb7/checkpoint-0000032.pt"
+          },
+          "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T112117Z-smoke-D-counter-rms-5480-774dccb7/checkpoint-0000032.pt",
+          "checkpoint_bytes": 195885749,
+          "capacity": {
+            "integer_codes": {
+              "actual_bytes": 97647104,
+              "logical_bits": 780658688
+            },
+            "counter": {
+              "actual_bytes": 97647104,
+              "logical_bits": 390588416
+            },
+            "scales_offsets": {
+              "actual_bytes": 1392,
+              "logical_bits": 11136
+            },
+            "buffers": {
+              "actual_bytes": 1572864,
+              "logical_bits": 12582912
+            },
+            "rounding_rng": {
+              "actual_bytes": 16,
+              "logical_bits": 128
+            }
+          },
+          "diagnostic_state_bytes": 41720,
+          "fp32_workspace_tensor_sizes": {
+            "decoded_weight_bytes": 390588416,
+            "gradient_bytes": 390588416
+          },
+          "nominal_group_signal_bits": null,
+          "training_seconds": 48.88500666499749,
+          "wall_seconds": 79.17828126200038,
+          "test_used": false
+        },
+        "progress": {
+          "step": 32,
+          "tokens": 196410,
+          "curve": [
+            {
+              "step": 0,
+              "tokens": 0,
+              "nll": 9.187124888007078,
+              "ppl": 9770.519220615683,
+              "evaluation_tokens": 200487
+            },
+            {
+              "step": 32,
+              "tokens": 196410,
+              "nll": 7.96977036696893,
+              "ppl": 2892.1931448816676,
+              "evaluation_tokens": 200487
+            }
+          ],
+          "best_trained_checkpoint": {
+            "step": 32,
+            "tokens": 196410,
+            "nll": 7.96977036696893,
+            "ppl": 2892.1931448816676,
+            "evaluation_tokens": 200487,
+            "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T112117Z-smoke-D-counter-rms-5480-774dccb7/checkpoint-0000032.pt"
+          },
+          "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E574/20270101T112117Z-smoke-D-counter-rms-5480-774dccb7/checkpoint-0000032.pt",
+          "training_seconds": 48.88500666499749,
+          "evaluation_seconds": 29.72366314899955,
+          "checkpoint_seconds": 0.49283567699967534,
+          "memory_before_training": {
+            "allocated_bytes": 120737792,
+            "reserved_bytes": 587202560,
+            "peak_allocated_bytes": 1195565568,
+            "peak_reserved_bytes": 2959081472
+          },
+          "memory_after_warmup": {
+            "allocated_bytes": 234058240,
+            "reserved_bytes": 2344615936,
+            "peak_allocated_bytes": 2214263296,
+            "peak_reserved_bytes": 2344615936
+          },
+          "training_memory_peaks": {
+            "allocated_bytes": 234451456,
+            "reserved_bytes": 2411724800,
+            "peak_allocated_bytes": 2220882432,
+            "peak_reserved_bytes": 2411724800
+          },
+          "timed_tokens_after_warmup": 147307,
+          "training_seconds_after_warmup": 35.27715066199562
+        }
+      }
+    }
+  }
+}
