@@ -46,8 +46,8 @@ def replay(sequence, rule):
     return trajectory
 
 
-def replay_checkpoint_signal(args, baseline, vector, plan):
-    """Freeze one real RMS signal and replay common Bernoulli evidence offline."""
+def frozen_signal(args, baseline, vector, plan, coordinates, *, all_matrices=False):
+    """Extract a fixed RMS observation using the next training batch of a saved state."""
     metadata = baseline["config"]["config"]
     train = metadata["train"]
     data = stage_data(args.drive / "data" / metadata["data"]["version"], args.cache)
@@ -66,14 +66,26 @@ def replay_checkpoint_signal(args, baseline, vector, plan):
     for a,b in zip(x.split(micro), y.split(micro), strict=True):
         logits = model.logits(a.to(device), weights)
         (F.cross_entropy(logits.flatten(0,1), b.to(device).flatten(), reduction="sum") / count).backward()
-    name = "embedding.weight"
-    grad = weights[name].grad
     pulse = train["matrix_pulse"]
-    signal, _ = rms_displacement(grad, model.scales[name]*pulse["signal_scale_multiplier"],
-                                 plan["rate"], pulse["epsilon"])
-    stride = max(1, signal.numel() // 96)
-    sample = signal.detach().flatten()[::stride][:96].cpu().clamp(-1,1)
-    initial = model.codes.q[name].flatten()[::stride][:96].cpu()
+    names = list(model.tensor_bounds) if all_matrices else ["embedding.weight"]
+    samples, initial_codes, contributions = [], [], []
+    for name in names:
+        grad = weights[name].grad
+        scale = model.scales[name]
+        signal, _ = rms_displacement(grad, scale*pulse["signal_scale_multiplier"],
+                                     plan["rate"], pulse["epsilon"])
+        stride = max(1, signal.numel() // coordinates)
+        sample = signal.detach().flatten()[::stride][:coordinates].cpu().clamp(-1,1)
+        initial = model.codes.q[name].flatten()[::stride][:coordinates].cpu()
+        samples.append(sample)
+        initial_codes.append(initial)
+        contributions.append(torch.full((sample.numel(),), scale*signal.numel()/sample.numel(),
+                                        dtype=torch.float64))
+    return torch.cat(samples), torch.cat(initial_codes), torch.cat(contributions)
+
+
+def replay_checkpoint_signal(args, baseline, vector, plan):
+    sample, initial, _ = frozen_signal(args, baseline, vector, plan, 96)
     rng = torch.Generator().manual_seed(6582)
     evidence = ((torch.rand(128, sample.numel(), generator=rng) < sample.abs()) *
                 sample.sign()).to(torch.int8)
