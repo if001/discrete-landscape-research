@@ -104,6 +104,9 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         identity["matrix_grid"] = [-128, 112]
     matrix_pulse = train.get("matrix_pulse")
     if matrix_pulse is not None:
+        threshold = matrix_pulse.get("threshold", 4)
+        if type(threshold) is not int or not 1 <= threshold <= 7:
+            raise ValueError("Invalid matrix counter threshold")
         identity["matrix_pulse"] = matrix_pulse
     matrix_signal = train.get("matrix_signal")
     if matrix_signal is not None:
@@ -119,7 +122,7 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
         new_width = width_switch["new_width"]
         reset = width_switch.get("reset_counter", False)
         valid_width = 1 <= new_width <= old_width and (new_width < old_width or reset)
-        if (strength_schedule is not None or not valid_width or old_width % new_width
+        if (matrix_pulse.get("threshold", 4) != 4 or strength_schedule is not None or not valid_width or old_width % new_width
                 or width_switch["start_tokens"] <= 0 or not 0 < width_switch["new_strength"] <= 1):
             raise ValueError("Invalid matrix-width switch")
         identity["matrix_width_switch"] = width_switch
@@ -170,6 +173,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     run.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     update_rule = {"bounds": [-8, 7], "counter_threshold": 4}
+    if matrix_pulse is not None and "threshold" in matrix_pulse:
+        update_rule["matrix_counter_threshold"] = matrix_pulse["threshold"]
     if finer_matrix_grid:
         update_rule.update(matrix_bounds=[-128, 112], matrix_scale_divisor=16,
                            initial_matrix_error=learner.initial_grid_errors)
