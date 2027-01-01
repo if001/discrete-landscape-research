@@ -34,7 +34,7 @@ def calibrated(model):
 
 class Learner:
     def __init__(self, specification, seed, method, rate, device, *, minimum_code_rms=None, counter_diagnostics=False, finer_matrix_grid=False,
-                 matrix_pulse=None, matrix_signal=None, matrix_dynamics=None):
+                 matrix_pulse=None, matrix_signal=None, matrix_dynamics=None, qat_match_discrete_initialization=False):
         if method not in METHODS:
             raise ValueError(method)
         self.method, self.device = method, device
@@ -85,6 +85,10 @@ class Learner:
         self.sgd = method in ("SGD", "QAT-SGD")
         self.qat = method in ("R1", "QAT-SGD", "RMS-QAT")
         self.continuous = self.rms_continuous or method in ("R0", "R1", "SGD", "QAT-SGD")
+        if qat_match_discrete_initialization:
+            if method != "R1" or not finer_matrix_grid:
+                raise ValueError("Matching the discrete initialization requires fine-grid AdamW QAT")
+            model = model.to(device)
         if self.continuous:
             with torch.no_grad():
                 for name, p in model.named_parameters():
@@ -196,7 +200,7 @@ class Learner:
             bounds = self.tensor_bounds.get(name, BOUNDS)
             signal_stats = {}
             rms = None
-            width = 1
+            width, threshold = 1, 4
             if self.method == "sign-group":
                 change = update_signal(source, scale, rate, {"signal": "group"})
             elif self.method == "D-counter-rms" or self.residual:
@@ -211,6 +215,7 @@ class Learner:
                     signal_scale *= self.matrix_pulse["signal_scale_multiplier"]
                     floor = self.matrix_pulse["epsilon"]
                     width = self.matrix_pulse["width"]
+                    threshold = self.matrix_pulse.get("threshold", 4)
                 if self.signal_transform is not None and name in self.tensor_bounds:
                     raw = -source / signal_scale
                     if diagnostic:
@@ -232,7 +237,7 @@ class Learner:
             if self.residual:
                 after = residual_transition(q, change, bounds, c, observations=observation)
             else:
-                after = transition(q, change, self.codes.rng, bounds, mode, c, observations=observation, width=width,
+                after = transition(q, change, self.codes.rng, bounds, mode, c, threshold, observations=observation, width=width,
                                    measure_clamp=self.matrix_pulse is not None)
             if self.counter_diagnostics:
                 moved = (after != q).count_nonzero()
@@ -254,7 +259,8 @@ class Learner:
                 stride = max(1, math.ceil(q.numel() / 128))
                 sample_pulse = after.flatten()[::stride] != q.flatten()[::stride]
                 audit["ever_changed"].logical_or_(sample_pulse)
-                if self.residual:
+                track_waits = self.residual or (name in self.tensor_bounds and "threshold" in (self.matrix_pulse or {}))
+                if track_waits:
                     if "wait_age" not in audit:
                         audit["wait_age"] = torch.zeros_like(sample_pulse, dtype=torch.int64)
                         audit["wait_sum"] = moved.new_zeros(())
@@ -286,6 +292,15 @@ class Learner:
                     metrics = torch.cat((torch.stack([value.double() for value in scalars]),
                                          probabilities, counts))
                     extended[name] = (q.numel(), metrics)
+                    if track_waits and not self.residual:
+                        delta = after.flatten()[::stride].to(torch.int16) - q.flatten()[::stride]
+                        target = change.flatten()[::stride].sign()
+                        matches = ((delta.sign() == target) & sample_pulse).count_nonzero()
+                        signal_stats.update(zip(
+                            ("sample_completed_waits", "sample_completed_wait_steps", "sample_pending_wait_mean",
+                             "sample_moves_matching_update_signal"),
+                            (audit["wait_count"], audit["wait_sum"],
+                             audit["wait_age"].double().mean(), matches), strict=True))
             if diagnostic:
                 if signal_stats:
                     signal_stats.update(positive_update_fraction=(after > q).float().mean(),

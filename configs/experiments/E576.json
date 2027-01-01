@@ -1,0 +1,10 @@
+{
+  "seed": 5480,
+  "confirmation_seed": 5481,
+  "tokens": 8000000,
+  "nll_improvement": 0.05,
+  "arms": {
+    "B": {"width": 8, "threshold": 2},
+    "C": {"width": 4, "threshold": 1}
+  }
+}

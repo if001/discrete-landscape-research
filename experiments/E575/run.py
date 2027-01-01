@@ -2,6 +2,7 @@
 
 import argparse
 import math
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -15,11 +16,14 @@ from lowbit_learning.lm.learning import Learner, encode
 from lowbit_learning.lm.runner import execute, write_json
 
 
+QATLearner = partial(Learner, qat_match_discrete_initialization=True)
+
+
 def verify_initial_grid(model, seed, rate, p15_config, device):
     settings = p15_config["train"]
     p15 = Learner(model, seed, "D-counter-rms", .05, device, finer_matrix_grid=True,
                  minimum_code_rms=settings["minimum_code_rms"], matrix_pulse=settings["matrix_pulse"])
-    qat = Learner(model, seed, "R1", rate, device, finer_matrix_grid=True)
+    qat = QATLearner(model, seed, "R1", rate, device, finer_matrix_grid=True)
     assert qat.scales == p15.scales and qat.centers == p15.centers
     assert qat.tensor_bounds == p15.tensor_bounds
     matrices = vectors = 0
@@ -98,7 +102,8 @@ def main():
     config.pop("phase17_scale")
     config["phase18_qat"] = plan
     torch.cuda.empty_cache()
-    run = execute(config, "E575", data, runs, "R1", plan["seed"], plan["rate"], args.stage, args.device, args.resume)
+    run = execute(config, "E575", data, runs, "R1", plan["seed"], plan["rate"], args.stage, args.device, args.resume,
+                  learner_factory=QATLearner)
     result = {"stage": args.stage, "grid": grid, "run": str(run), "done": read(run / "done.json")}
     if args.stage == "main":
         result["comparison"] = compare(runs, plan, reference_plan, run)

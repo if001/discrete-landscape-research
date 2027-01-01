@@ -84,6 +84,7 @@ class ProfiledLearner(Learner):
             "persistent_gpu": storages(persistent),
             "decoded_fp32": storages(weights) if self.codes is not None else {},
             "gradients": storages([w.grad for w in weights.values()]),
+            **self.additional_storages(),
             "saved_for_backward": {ptr: size for ptr, (size, _) in live.items()},
         }
         counts, seen = {}, set()
@@ -98,6 +99,9 @@ class ProfiledLearner(Learner):
             "preceding_interval_peak_reserved": cuda.max_memory_reserved(self.device),
         })
         cuda.reset_peak_memory_stats(self.device)
+
+    def additional_storages(self):
+        return {}
 
     def param_step(self, name, weight, rate, diagnostic):
         generator = self.codes.rng
