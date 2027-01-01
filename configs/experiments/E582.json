@@ -1,0 +1,8 @@
+{
+  "seed": 5480,
+  "updates": 1304,
+  "smoke_updates": 8,
+  "rate": 0.05,
+  "minimum_gain": 0.05,
+  "rules": {"A": "direction", "B": "history"}
+}
