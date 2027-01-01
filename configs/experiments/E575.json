@@ -1,0 +1,8 @@
+{
+  "seed": 5480,
+  "tokens": 8000000,
+  "rate": 0.0003,
+  "near_adamw_ppl_ratio": 1.10,
+  "expected_packs_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+  "expected_parameters": 97647104
+}
