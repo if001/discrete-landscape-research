@@ -1,0 +1,680 @@
+{
+  "selected_pulse": null,
+  "selected_accumulator": "bf16",
+  "pulse_improvements": {},
+  "accumulation_source": "/content/drive/MyDrive/discrete-landscape-research/runs/E578/session-logs/E578-bf16-smoke-a5f6067.json",
+  "target_compute": {
+    "input_sequences": 15648,
+    "input_tokens": 8011776,
+    "sequence_length": 512,
+    "core_flops": 4612567880171520,
+    "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+  },
+  "target_updates": 1304,
+  "finished": true,
+  "accumulation": {
+    "ppl_ratio": 1.0030424463733016,
+    "delta_nll": 0.0030378274994138366,
+    "peak_reduction_mib": 185.6845703125,
+    "peak_reduction_fraction": 0.0874710783189577,
+    "passes": true
+  },
+  "rng_matches": {
+    "per_parameter_rounding_state": true,
+    "cpu_rng": true,
+    "cuda_rng": true
+  },
+  "runs": {
+    "reference": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T153932Z-main-D-counter-rms-5480-b095abb8",
+      "commit": "631962381cc431de4a4ee4b619ce9da6b77857cf",
+      "parameters": 97647104,
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 12,
+          "width": 768,
+          "ff_width": 3072,
+          "heads": 12,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "float32",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ],
+        "matrix_pulse": {
+          "width": 16,
+          "signal_scale_multiplier": 1,
+          "epsilon": 0.0048
+        },
+        "matrix_width_switch": {
+          "start_tokens": 8000000,
+          "new_width": 4,
+          "new_strength": 0.2
+        },
+        "memory_profile": "phase18-paired"
+      },
+      "environment": {
+        "device": "cuda",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "tf32_enabled": true,
+        "forward_dtype": "float32",
+        "gradient_dtype": "float32",
+        "accumulation_dtype": "float32",
+        "gpu": "Tesla T4",
+        "vram_bytes": 15637086208,
+        "capability": [
+          7,
+          5
+        ],
+        "tf32_supported": false
+      },
+      "done": {
+        "run_id": "20270101T153932Z-main-D-counter-rms-5480-b095abb8",
+        "step": 1304,
+        "tokens": 8003964,
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.187124888007078,
+            "ppl": 9770.519220615683,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 0,
+              "input_tokens": 0,
+              "sequence_length": 512,
+              "core_flops": 0,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.707894572614122,
+            "ppl": 2225.8509537633,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 1956,
+              "input_tokens": 1001472,
+              "sequence_length": 512,
+              "core_flops": 576570985021440,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.6698530825486815,
+            "ppl": 2142.7666123116473,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 3912,
+              "input_tokens": 2002944,
+              "sequence_length": 512,
+              "core_flops": 1153141970042880,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.662013280864221,
+            "ppl": 2126.033425154662,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 7824,
+              "input_tokens": 4005888,
+              "sequence_length": 512,
+              "core_flops": 2306283940085760,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 7.652923159450488,
+            "ppl": 2106.7950950408626,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 4612567880171520,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          }
+        ],
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.652923159450488,
+          "ppl": 2106.7950950408626,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 4612567880171520,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          },
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T153932Z-main-D-counter-rms-5480-b095abb8/checkpoint-0001304.pt"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T153932Z-main-D-counter-rms-5480-b095abb8/checkpoint-0001304.pt",
+        "checkpoint_bytes": 197706887,
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "diagnostic_state_bytes": 41720,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 390588416,
+          "gradient_bytes": 390588416
+        },
+        "nominal_group_signal_bits": null,
+        "training_seconds": 1816.9934223420132,
+        "wall_seconds": 1897.4687664900011,
+        "test_used": false,
+        "compute": {
+          "input_sequences": 15648,
+          "input_tokens": 8011776,
+          "sequence_length": 512,
+          "core_flops": 4612567880171520,
+          "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+        }
+      },
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.187124888007078,
+            "ppl": 9770.519220615683,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 0,
+              "input_tokens": 0,
+              "sequence_length": 512,
+              "core_flops": 0,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.707894572614122,
+            "ppl": 2225.8509537633,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 1956,
+              "input_tokens": 1001472,
+              "sequence_length": 512,
+              "core_flops": 576570985021440,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.6698530825486815,
+            "ppl": 2142.7666123116473,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 3912,
+              "input_tokens": 2002944,
+              "sequence_length": 512,
+              "core_flops": 1153141970042880,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.662013280864221,
+            "ppl": 2126.033425154662,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 7824,
+              "input_tokens": 4005888,
+              "sequence_length": 512,
+              "core_flops": 2306283940085760,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 7.652923159450488,
+            "ppl": 2106.7950950408626,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 4612567880171520,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          }
+        ],
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.652923159450488,
+          "ppl": 2106.7950950408626,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 4612567880171520,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          },
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T153932Z-main-D-counter-rms-5480-b095abb8/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T153932Z-main-D-counter-rms-5480-b095abb8/checkpoint-0001304.pt",
+        "training_seconds": 1816.9934223420132,
+        "evaluation_seconds": 73.53526436800166,
+        "checkpoint_seconds": 4.716454984998563,
+        "memory_before_training": {
+          "allocated_bytes": 103698432,
+          "reserved_bytes": 583008256,
+          "peak_allocated_bytes": 538318848,
+          "peak_reserved_bytes": 583008256
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 235893248,
+          "reserved_bytes": 2359296000,
+          "peak_allocated_bytes": 2217474560,
+          "peak_reserved_bytes": 2359296000
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 239563264,
+          "reserved_bytes": 2426404864,
+          "peak_allocated_bytes": 2225928704,
+          "peak_reserved_bytes": 2426404864
+        },
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 1803.920212387009
+      },
+      "peak_allocated_bytes": 2225928704,
+      "peak_reserved_bytes": 2426404864
+    },
+    "candidate": {
+      "run": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T161111Z-main-D-counter-rms-5480-a0c2656c",
+      "commit": "631962381cc431de4a4ee4b619ce9da6b77857cf",
+      "parameters": 97647104,
+      "identity": {
+        "dataset_sha256": "6f5431dbee7e336e4a4bd246e1e69a8a479b52014e82cf3d5b2316df0c92f1c7",
+        "model": {
+          "layers": 12,
+          "width": 768,
+          "ff_width": 3072,
+          "heads": 12,
+          "context": 512,
+          "vocab": 8192
+        },
+        "seed": 5480,
+        "method": "D-counter-rms",
+        "rate": 0.05,
+        "batch": 12,
+        "microbatch": 4,
+        "warmup": 8,
+        "environment": {
+          "device": "cuda",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "tf32_enabled": true,
+          "forward_dtype": "float32",
+          "gradient_dtype": "float32",
+          "accumulation_dtype": "bfloat16",
+          "gpu": "Tesla T4",
+          "vram_bytes": 15637086208,
+          "capability": [
+            7,
+            5
+          ],
+          "tf32_supported": false
+        },
+        "minimum_code_rms": 0.0003,
+        "counter_diagnostics": true,
+        "matrix_grid": [
+          -128,
+          112
+        ],
+        "matrix_pulse": {
+          "width": 16,
+          "signal_scale_multiplier": 1,
+          "epsilon": 0.0048
+        },
+        "matrix_width_switch": {
+          "start_tokens": 8000000,
+          "new_width": 4,
+          "new_strength": 0.2
+        },
+        "memory_profile": "phase18-bf16"
+      },
+      "environment": {
+        "device": "cuda",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "tf32_enabled": true,
+        "forward_dtype": "float32",
+        "gradient_dtype": "float32",
+        "accumulation_dtype": "bfloat16",
+        "gpu": "Tesla T4",
+        "vram_bytes": 15637086208,
+        "capability": [
+          7,
+          5
+        ],
+        "tf32_supported": false
+      },
+      "done": {
+        "run_id": "20270101T161111Z-main-D-counter-rms-5480-a0c2656c",
+        "step": 1304,
+        "tokens": 8003964,
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.187124888007078,
+            "ppl": 9770.519220615683,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 0,
+              "input_tokens": 0,
+              "sequence_length": 512,
+              "core_flops": 0,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.690051048938024,
+            "ppl": 2186.486177176652,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 1956,
+              "input_tokens": 1001472,
+              "sequence_length": 512,
+              "core_flops": 576570985021440,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.676585668194821,
+            "ppl": 2157.2416445692957,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 3912,
+              "input_tokens": 2002944,
+              "sequence_length": 512,
+              "core_flops": 1153141970042880,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.6758582451340365,
+            "ppl": 2155.672987857056,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 7824,
+              "input_tokens": 4005888,
+              "sequence_length": 512,
+              "core_flops": 2306283940085760,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 7.655960986949902,
+            "ppl": 2113.20490613706,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 4612567880171520,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          }
+        ],
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.655960986949902,
+          "ppl": 2113.20490613706,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 4612567880171520,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          },
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T161111Z-main-D-counter-rms-5480-a0c2656c/checkpoint-0001304.pt"
+        },
+        "final_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T161111Z-main-D-counter-rms-5480-a0c2656c/checkpoint-0001304.pt",
+        "checkpoint_bytes": 197706887,
+        "capacity": {
+          "integer_codes": {
+            "actual_bytes": 97647104,
+            "logical_bits": 780658688
+          },
+          "counter": {
+            "actual_bytes": 97647104,
+            "logical_bits": 390588416
+          },
+          "scales_offsets": {
+            "actual_bytes": 1392,
+            "logical_bits": 11136
+          },
+          "buffers": {
+            "actual_bytes": 1572864,
+            "logical_bits": 12582912
+          },
+          "rounding_rng": {
+            "actual_bytes": 16,
+            "logical_bits": 128
+          },
+          "profile_rng": {
+            "actual_bytes": 2384,
+            "logical_bits": 19072
+          }
+        },
+        "diagnostic_state_bytes": 41720,
+        "fp32_workspace_tensor_sizes": {
+          "decoded_weight_bytes": 390588416,
+          "gradient_bytes": 390588416
+        },
+        "nominal_group_signal_bits": null,
+        "training_seconds": 1789.9100651209192,
+        "wall_seconds": 1870.945140246,
+        "test_used": false,
+        "compute": {
+          "input_sequences": 15648,
+          "input_tokens": 8011776,
+          "sequence_length": 512,
+          "core_flops": 4612567880171520,
+          "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+        }
+      },
+      "progress": {
+        "step": 1304,
+        "tokens": 8003964,
+        "curve": [
+          {
+            "step": 0,
+            "tokens": 0,
+            "nll": 9.187124888007078,
+            "ppl": 9770.519220615683,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 0,
+              "input_tokens": 0,
+              "sequence_length": 512,
+              "core_flops": 0,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 163,
+            "tokens": 1000480,
+            "nll": 7.690051048938024,
+            "ppl": 2186.486177176652,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 1956,
+              "input_tokens": 1001472,
+              "sequence_length": 512,
+              "core_flops": 576570985021440,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 326,
+            "tokens": 2001048,
+            "nll": 7.676585668194821,
+            "ppl": 2157.2416445692957,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 3912,
+              "input_tokens": 2002944,
+              "sequence_length": 512,
+              "core_flops": 1153141970042880,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 652,
+            "tokens": 4002022,
+            "nll": 7.6758582451340365,
+            "ppl": 2155.672987857056,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 7824,
+              "input_tokens": 4005888,
+              "sequence_length": 512,
+              "core_flops": 2306283940085760,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          },
+          {
+            "step": 1304,
+            "tokens": 8003964,
+            "nll": 7.655960986949902,
+            "ppl": 2113.20490613706,
+            "evaluation_tokens": 200487,
+            "compute": {
+              "input_sequences": 15648,
+              "input_tokens": 8011776,
+              "sequence_length": 512,
+              "core_flops": 4612567880171520,
+              "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+            }
+          }
+        ],
+        "best_trained_checkpoint": {
+          "step": 1304,
+          "tokens": 8003964,
+          "nll": 7.655960986949902,
+          "ppl": 2113.20490613706,
+          "evaluation_tokens": 200487,
+          "compute": {
+            "input_sequences": 15648,
+            "input_tokens": 8011776,
+            "sequence_length": 512,
+            "core_flops": 4612567880171520,
+            "convention": "decoder-linear-and-causal-attention-fwd-bwd-v1"
+          },
+          "path": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T161111Z-main-D-counter-rms-5480-a0c2656c/checkpoint-0001304.pt"
+        },
+        "last_checkpoint": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/20270101T161111Z-main-D-counter-rms-5480-a0c2656c/checkpoint-0001304.pt",
+        "training_seconds": 1789.9100651209192,
+        "evaluation_seconds": 73.97966469200037,
+        "checkpoint_seconds": 4.673608007004077,
+        "memory_before_training": {
+          "allocated_bytes": 120737792,
+          "reserved_bytes": 591396864,
+          "peak_allocated_bytes": 556406784,
+          "peak_reserved_bytes": 2426404864
+        },
+        "memory_after_warmup": {
+          "allocated_bytes": 226980352,
+          "reserved_bytes": 2181038080,
+          "peak_allocated_bytes": 2023687680,
+          "peak_reserved_bytes": 2181038080
+        },
+        "training_memory_peaks": {
+          "allocated_bytes": 235696640,
+          "reserved_bytes": 2181038080,
+          "peak_allocated_bytes": 2031224320,
+          "peak_reserved_bytes": 2181038080
+        },
+        "timed_tokens_after_warmup": 7954861,
+        "training_seconds_after_warmup": 1777.7091833609156
+      },
+      "peak_allocated_bytes": 2031224320,
+      "peak_reserved_bytes": 2181038080
+    }
+  },
+  "raw": "/content/drive/MyDrive/discrete-landscape-research/runs/E579/session-logs/E579-main-6319623.json"
+}
