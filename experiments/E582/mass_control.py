@@ -17,28 +17,29 @@ from lowbit_learning.state_transition import transition
 
 
 @torch.no_grad()
-def calibrate(signal, code, rule, *, repeats=16, steps=256):
+def calibrate(signal, code, contributions, rule, *, repeats=16, steps=256):
     probabilities = signal.repeat(repeats)
     start = code.repeat(repeats)
     rng = torch.Generator().manual_seed(219582)
     draws = torch.rand(steps, probabilities.numel(), generator=rng)
     signs = probabilities.sign()
+    weights = contributions.repeat(repeats)
 
     def displacement(multiplier, use_history):
         q = start.clone()
         state = torch.full_like(q, 13 if use_history and rule == "history" else 0)
         generator = torch.Generator().manual_seed(9582)
         cutoffs = (probabilities.abs() * multiplier).clamp_max(1)
-        total = 0
+        totals = torch.zeros_like(q, dtype=torch.int32)
         for draw in draws:
             ev = ((draw < cutoffs) * signs).to(torch.int8)
             if use_history:
                 after, _ = finite_transition(q, state, ev, 16, (-128,112), rule)
             else:
                 after = transition(q, ev.float(), generator, (-128,112), "counter", state, 4, width=16)
-            total += int((after.to(torch.int16)-q).abs().sum())
+            totals.add_((after.to(torch.int16)-q).abs())
             q = after
-        return total
+        return torch.dot(totals.double(), weights).item() / repeats
 
     target = displacement(1., True)
     if not target:
@@ -53,8 +54,8 @@ def calibrate(signal, code, rule, *, repeats=16, steps=256):
         else:
             high = middle
     selected = min(points, key=lambda v: (abs(points[v] - target), abs(v-1.)))
-    return {"target_code_l1": target, "p15_code_l1_at_original_strength": points[1.],
-            "p15_code_l1_at_matched_strength": points[selected], "coordinates": signal.numel(),
+    return {"target_weighted_real_l1": target, "p15_weighted_real_l1_at_original_strength": points[1.],
+            "p15_weighted_real_l1_at_matched_strength": points[selected], "coordinates": signal.numel(),
             "repeats": repeats, "steps": steps, "multiplier": selected,
             "frozen_replay_points": points}
 
@@ -74,11 +75,11 @@ def main():
         write_json(args.output, {"tested": False})
         return
     vector = sel["vector_condition"]
-    signal, code = frozen_signal(args, sel["rows"]["R0"], vector, plan, 1024)
+    signal, code, contributions = frozen_signal(args, sel["rows"]["R0"], vector, plan, 64, all_matrices=True)
     threads = torch.get_num_threads()
     try:
         torch.set_num_threads(2)
-        fit = calibrate(signal, code, plan["rules"][arm])
+        fit = calibrate(signal, code, contributions, plan["rules"][arm])
     finally:
         torch.set_num_threads(threads)
     source, cfg = configuration("E582", "R-mass", plan["updates"], plan["seed"])
