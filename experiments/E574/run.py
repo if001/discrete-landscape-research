@@ -62,11 +62,25 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--drive", type=Path, required=True)
     cli.add_argument("--cache", type=Path, required=True)
-    cli.add_argument("--stage", choices=("A", "B"), required=True)
+    cli.add_argument("--stage", choices=("A", "B", "A-control"), required=True)
     cli.add_argument("--output", type=Path, required=True)
     args = cli.parse_args()
     plan = read(ROOT / "configs/experiments/E574.json")
     updates = plan["updates"]
+    if args.stage == "A-control":
+        rows = {}
+        for arm in ("R0", "P15"):
+            scale, src, cfg, method, rate = setup(arm, 8000000)
+            cfg["budget"]["smoke_updates"] = updates
+            data = stage_data(args.drive / "data" / cfg["data"]["version"], args.cache)
+            if data.name != src["dataset_sha256"]:
+                raise ValueError("Wrong dataset manifest")
+            torch.cuda.empty_cache()
+            folder = execute(cfg, "E574", data, args.drive / "runs", method, scale["seed"], rate, "smoke", "cuda")
+            rows[arm] = {"run": str(folder), "done": read(folder / "done.json"),
+                         "progress": read(folder / "progress.json")}
+        write_json(args.output, {"rows": rows})
+        return
     if args.stage == "A":
         rows = {arm: train(args, plan, arm, "profile", updates) for arm in ("R0", "P15")}
         write_json(args.output, {"rows": rows})
