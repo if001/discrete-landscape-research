@@ -31,12 +31,12 @@ def matching_runs(runs, experiment, config, stage):
             yield path.parent
 
 
-def launch_case(args, experiment, source, config, method, seed, rate, factory):
+def launch_case(args, experiment, source, config, method, seed, rate, factory, *, initial_resume=None):
     data = stage_data(args.drive / "data" / config["data"]["version"], args.cache)
     if data.name != source["dataset_sha256"]:
         raise ValueError("Wrong data manifest")
     runs = args.drive / "runs"
-    resume, furthest = None, -1
+    resume, furthest = initial_resume, -1
     for folder in matching_runs(runs, experiment, config, args.stage):
         if (folder / "done.json").exists():
             return folder

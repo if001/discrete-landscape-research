@@ -1,0 +1,11 @@
+{
+  "seed": 5480,
+  "independent_seed": 5481,
+  "short_updates": 1304,
+  "confirmation_updates": 2607,
+  "long_updates": 8373,
+  "switch_tokens": 8000000,
+  "minimum_nll_gain": 0.05,
+  "qat_nll_window": 0.15,
+  "qat_gap_fraction_reduction": 0.5
+}
