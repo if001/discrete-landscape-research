@@ -56,10 +56,18 @@ class FiniteStateLearner(MatchedDiscreteLearner):
                 "cumulative_code_distance", "cumulative_squared_code_distance",
                 "sample_completed_waits", "sample_completed_wait_steps", "sample_reverse_count")
         row = dict(zip(keys, torch.stack([v.double() for v in metrics]).cpu().tolist(), strict=True))
-        row["counter_histogram"] = counter.float().histc(bins=9, min=-4, max=4).cpu().tolist()
+        row["counter_histogram"] = self.histogram(counter, -4, 4)
         if history is not None:
-            row["history_histogram"] = history.float().histc(bins=3, min=-1, max=1).cpu().tolist()
+            row["history_histogram"] = self.histogram(history, -1, 1)
         return row
+
+    @staticmethod
+    def histogram(values, low, high):
+        if torch.are_deterministic_algorithms_enabled():
+            counts = torch.stack([(values == item).count_nonzero() for item in range(low, high + 1)])
+        else:
+            counts = values.float().histc(bins=high-low+1, min=low, max=high)
+        return counts.cpu().tolist()
 
     @torch.no_grad()
     def discrete_step(self, weights, rate, diagnostic=False):
