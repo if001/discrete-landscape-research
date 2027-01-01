@@ -295,8 +295,8 @@ class Learner:
                         signal_stats.update(zip(
                             ("sample_completed_waits", "sample_completed_wait_steps", "sample_pending_wait_mean",
                              "sample_moves_matching_update_signal"),
-                            torch.stack((audit["wait_count"], audit["wait_sum"],
-                                         audit["wait_age"].double().mean(), matches)).cpu().tolist(), strict=True))
+                            (audit["wait_count"], audit["wait_sum"],
+                             audit["wait_age"].double().mean(), matches), strict=True))
             if diagnostic:
                 if signal_stats:
                     signal_stats.update(positive_update_fraction=(after > q).float().mean(),
