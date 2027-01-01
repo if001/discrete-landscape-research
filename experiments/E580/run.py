@@ -89,7 +89,7 @@ def check_grid(config, plan, device):
         if not torch.equal(source, wb[name]) or not torch.equal(source, dict(q.model.named_parameters())[name]):
             raise ValueError(f"Initial decoded values differ in {name}")
     return {"matrix_tensors": len(a.tensor_bounds), "parameters": a.parameters,
-            "vector_elements": sum(v.numel() for v in b.vector_master.values())}
+            "vector_elements": sum(v.numel() for v in b.master_weights.values())}
 
 
 def arguments(description):
