@@ -65,7 +65,8 @@ def execute(config, experiment, dataset, runs, method, seed, rate, stage, device
     torch.backends.cudnn.benchmark = False
     hardware = {"device": str(device), "platform": platform.platform(), "torch": str(torch.__version__),
                 "cuda": torch.version.cuda, "tf32_enabled": torch.backends.cuda.matmul.allow_tf32,
-                "forward_dtype": "float32", "gradient_dtype": "float32", "accumulation_dtype": "float32"}
+                "forward_dtype": "float32", "gradient_dtype": "float32",
+                "accumulation_dtype": config["train"].get("accumulation_dtype", "float32")}
     if cuda:
         props = torch.cuda.get_device_properties(device)
         hardware.update(gpu=props.name, vram_bytes=props.total_memory, capability=[props.major, props.minor],
