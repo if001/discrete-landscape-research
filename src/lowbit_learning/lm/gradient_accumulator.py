@@ -97,6 +97,7 @@ class AccumulatingLearner(ProfiledLearner):
         average_loss = float(summed / valid)
         if not math.isfinite(average_loss) or not bool(torch.isfinite(torch.stack(norms)).all()):
             return None, {}
+        records.update(self.finish_effective_update(rate, diagnostic))
         if observed:
             self.snapshot("after batch update", weights, live)
             self.gradient_trace[self.iteration] = {name: values.cpu().tolist()
@@ -106,6 +107,9 @@ class AccumulatingLearner(ProfiledLearner):
                 for name, x in expected.items()}
         return average_loss, records
 
+
+    def finish_effective_update(self, rate, diagnostic):
+        return {}
 
     def signal_settings(self, name, rate):
         if name in self.tensor_bounds:
